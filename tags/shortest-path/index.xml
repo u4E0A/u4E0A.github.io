@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>最短路 on u4E0A</title>
+    <title>u4E0A · 最短路</title>
     <link>https://u4e0a.github.io/tags/shortest-path/</link>
-    <description>Recent content in 最短路 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 08 Mar 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/shortest-path/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的最短路</description>
+    <atom:link href="https://u4e0a.github.io/tags/shortest-path/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 08 Mar 2023 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>蓝桥杯 1001 跳马</title>
       <link>https://u4e0a.github.io/lanqiao/1001/</link>
-      <pubDate>Wed, 08 Mar 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/lanqiao/1001/</guid>
-      <description>题目 在 $8\times8$ 的棋盘上，马从 $(a,b)$ 跳到 $(c,d)$ 最少需要几步？输入四个坐标，范围均为 1 到 8。若无法到达，输出 -1。 输入输出样例 输入 1 1 2 3 输出 1 题解 我最初想从位移方程入手，但每一</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/1001/</guid>
+      <pubDate>Wed, 08 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>把棋盘看成一张无权图。马的每一次合法跳跃对应一条边，问题就是求起点到终点的最短路。</description>
     </item>
-    
   </channel>
 </rss>

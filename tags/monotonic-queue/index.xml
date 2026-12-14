@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>单调队列 on u4E0A</title>
+    <title>u4E0A · 单调队列</title>
     <link>https://u4e0a.github.io/tags/monotonic-queue/</link>
-    <description>Recent content in 单调队列 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 05 Feb 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/monotonic-queue/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的单调队列</description>
+    <atom:link href="https://u4e0a.github.io/tags/monotonic-queue/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 05 Feb 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 1696 跳跃游戏 VI</title>
       <link>https://u4e0a.github.io/leetcode/1696/</link>
-      <pubDate>Mon, 05 Feb 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/1696/</guid>
-      <description>题目 给你一个下标从 0 开始的整数数组 nums 和一个整数 k。 一开始你在下标 0 处。每一步，你最多可以往前跳 k 步，但你不能跳出数组的边界。也就是说，你可以从下标 i 跳到 [i + 1，</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/1696/</guid>
+      <pubDate>Mon, 05 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>每一步只能从前 k 个位置跳过来。用单调队列维护这段区间里的最高得分，窗口移动时就不用从头扫描。</description>
     </item>
-    
   </channel>
 </rss>

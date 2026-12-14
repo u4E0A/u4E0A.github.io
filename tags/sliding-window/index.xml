@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>滑动窗口 on u4E0A</title>
+    <title>u4E0A · 滑动窗口</title>
     <link>https://u4e0a.github.io/tags/sliding-window/</link>
-    <description>Recent content in 滑动窗口 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 08 Apr 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/sliding-window/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的滑动窗口</description>
+    <atom:link href="https://u4e0a.github.io/tags/sliding-window/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 08 Apr 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 2009 使数组连续的最少操作数</title>
       <link>https://u4e0a.github.io/leetcode/2009/</link>
-      <pubDate>Mon, 08 Apr 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/2009/</guid>
-      <description>题目 给你一个整数数组 nums。每一次操作中，你可以将 nums 中 任意 一个元素替换成 任意 整数。 如果 nums 满足以下条件，那么它是 连续的 ： nums 中所有元素都是 互不相同 的。 nums 中 最大 元素</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2009/</guid>
+      <pubDate>Mon, 08 Apr 2024 00:00:00 &#43;0000</pubDate>
+      <description>结果是一段长度固定的连续整数。先找出最多能留下多少个不同的原数，就知道最少要替换几个。</description>
     </item>
-    
   </channel>
 </rss>

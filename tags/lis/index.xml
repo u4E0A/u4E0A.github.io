@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>最长上升子序列 on u4E0A</title>
+    <title>u4E0A · 最长上升子序列</title>
     <link>https://u4e0a.github.io/tags/lis/</link>
-    <description>Recent content in 最长上升子序列 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 16 Mar 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/lis/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的最长上升子序列</description>
+    <atom:link href="https://u4e0a.github.io/tags/lis/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 16 Mar 2023 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>蓝桥杯 839 B 君的希望</title>
       <link>https://u4e0a.github.io/lanqiao/839/</link>
-      <pubDate>Thu, 16 Mar 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/lanqiao/839/</guid>
-      <description>题目 按给定顺序选出尽可能多的山，要求每座都比前一座高。第一行给出山的数量和最大高度，第二行给出各座山的高度。山的数量不超过 1000，高度不超过 8848。 输入输出</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/839/</guid>
+      <pubDate>Thu, 16 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>山的相对顺序已经固定，关键是记住每条上升子序列最后停在哪座山上。</description>
     </item>
-    
   </channel>
 </rss>

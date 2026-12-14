@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>分治 on u4E0A</title>
+    <title>u4E0A · 分治</title>
     <link>https://u4e0a.github.io/tags/divide-and-conquer/</link>
-    <description>Recent content in 分治 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 22 Feb 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/divide-and-conquer/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的分治</description>
+    <atom:link href="https://u4e0a.github.io/tags/divide-and-conquer/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 22 Feb 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 889 根据前序和后序遍历构造二叉树</title>
       <link>https://u4e0a.github.io/leetcode/889/</link>
-      <pubDate>Thu, 22 Feb 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/889/</guid>
-      <description>题目 给定两个整数数组，preorder 和 postorder，其中 preorder 是一个具有 无重复 值的二叉树的前序遍历，postorder 是同一棵树的后序遍历，重构并返回二叉树</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/889/</guid>
+      <pubDate>Thu, 22 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>前序遍历给出子树的根，后序遍历标出这棵子树的终点。两者合起来，刚好能确定递归的分界。</description>
     </item>
-    
   </channel>
 </rss>

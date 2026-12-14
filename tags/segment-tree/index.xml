@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>线段树 on u4E0A</title>
+    <title>u4E0A · 线段树</title>
     <link>https://u4e0a.github.io/tags/segment-tree/</link>
-    <description>Recent content in 线段树 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 15 May 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/segment-tree/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的线段树</description>
+    <atom:link href="https://u4e0a.github.io/tags/segment-tree/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 15 May 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 2589 完成所有任务的最少时间</title>
       <link>https://u4e0a.github.io/leetcode/2589/</link>
-      <pubDate>Wed, 15 May 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/2589/</guid>
-      <description>题目 你有一台电脑，它可以 同时 运行无数个任务。给你一个二维整数数组 tasks，其中 tasks[i] = [start[i], end[i], duration[i]] 表示第 i 个任务需要在 闭区间 时间段 [start[i], end[i]] 内运行 duration[i] 个整数时间点（但不需要连续</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2589/</guid>
+      <pubDate>Wed, 15 May 2024 00:00:00 &#43;0000</pubDate>
+      <description>按结束时间处理任务。需要补开机时长时，尽量选靠后的时刻，让后面的任务也有机会用上。</description>
     </item>
-    
   </channel>
 </rss>

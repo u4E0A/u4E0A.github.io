@@ -1,29 +1,25 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>完全背包 on u4E0A</title>
+    <title>u4E0A · 完全背包</title>
     <link>https://u4e0a.github.io/tags/unbounded-knapsack/</link>
-    <description>Recent content in 完全背包 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 25 Mar 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/unbounded-knapsack/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的完全背包</description>
+    <atom:link href="https://u4e0a.github.io/tags/unbounded-knapsack/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 25 Mar 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 518 零钱兑换 II</title>
       <link>https://u4e0a.github.io/leetcode/518/</link>
-      <pubDate>Mon, 25 Mar 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/518/</guid>
-      <description>题目 给你一个整数数组 coins 表示不同面额的硬币，另给一个整数 amount 表示总金额。 请你计算并返回可以凑成总金额的硬币组合数。如果任何硬币组合都无法凑出总金额，返回 0。 假设每一</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/518/</guid>
+      <pubDate>Mon, 25 Mar 2024 00:00:00 &#43;0000</pubDate>
+      <description>先枚举硬币还是先枚举金额？只交换两层循环，就会把同一组硬币的不同排列也算进去。</description>
     </item>
-    
     <item>
       <title>蓝桥杯 857 完全背包问题</title>
       <link>https://u4e0a.github.io/lanqiao/857/</link>
-      <pubDate>Tue, 21 Mar 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/lanqiao/857/</guid>
-      <description>题目 背包容量为 $M$，有 $N$ 种物品。每种物品可以取任意件，求总体积不超过 $M$ 的最大总价值。输入首行为 $N,M$，随后每行是体积 $w_i$ 和价值 $v_i$，$N,M\le10</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/857/</guid>
+      <pubDate>Tue, 21 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>同一种物品可以反复选。先枚举件数，再把重复的计算合并到当前行，最后只保留一行状态。</description>
     </item>
-    
   </channel>
 </rss>

@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>基础 on u4E0A</title>
+    <title>u4E0A · 基础</title>
     <link>https://u4e0a.github.io/tags/basics/</link>
-    <description>Recent content in 基础 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 06 Apr 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/basics/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的基础</description>
+    <atom:link href="https://u4e0a.github.io/tags/basics/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 06 Apr 2023 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>蓝桥杯 835 盾神与格子游戏</title>
       <link>https://u4e0a.github.io/lanqiao/835/</link>
-      <pubDate>Thu, 06 Apr 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/lanqiao/835/</guid>
-      <description>题目 一枚石子放在第 $n$ 格。两人轮流从给定的 $m$ 种步长中任选一种，将石子向前移动，移出棋盘的人获胜。输出能保证获胜的最小首步，若先手必败则输出 poor dun。输入首行为 $n</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/835/</guid>
+      <pubDate>Thu, 06 Apr 2023 00:00:00 &#43;0000</pubDate>
+      <description>先看一步能不能取胜，再看能不能把对手送到必败的位置。按步长从小到大检查，就能找到最小的必胜首步。</description>
     </item>
-    
   </channel>
 </rss>

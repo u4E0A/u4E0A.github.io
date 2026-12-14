@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>环论 on u4E0A</title>
+    <title>u4E0A · 环论</title>
     <link>https://u4e0a.github.io/tags/ring-theory/</link>
-    <description>Recent content in 环论 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 03 Nov 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/ring-theory/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的环论</description>
+    <atom:link href="https://u4e0a.github.io/tags/ring-theory/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>信息安全数学基础 第四章 环与域</title>
       <link>https://u4e0a.github.io/math/rings-and-fields/</link>
-      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/math/rings-and-fields/</guid>
-      <description>环的运算 环 对 $+$ 交换群 对 $\cdot$ 满足结合律 $(a\cdot b)\cdot c=a\cdot (b\cdot c)$ $\cdot$ 对 $+$ 满足左右分配律 $a\cdot (b+c)=a\cdot b+a\cdot c,(b+c)\cdot a=b\cdot a+c\cdot a$ 环 $R$ 性质，$a,b \in R ,m,n \in Z^+,ma=a+a+\cdots+a,a^m=a \cdot a\cdot \ \cdots \ \cdot a$ $a\cdot 0=0\cdot a=0$ $a \cdot (-b)=(-a)\cdot b=-(ab)$ $n(a+b)=na+nb$ $m(ab)=(ma)b=a(mb)$ $a^ma^n=a^{(m+n)}$ $(a^m)^n=a^{mn}$ 环中一定有零元素（</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/math/rings-and-fields/</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</pubDate>
+      <description>从加法和乘法各自满足的条件入手，区分环、整环、除环和域，再看理想与商环。</description>
     </item>
-    
   </channel>
 </rss>

@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>前缀和 on u4E0A</title>
+    <title>u4E0A · 前缀和</title>
     <link>https://u4e0a.github.io/tags/prefix-sum/</link>
-    <description>Recent content in 前缀和 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 21 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/prefix-sum/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的前缀和</description>
+    <atom:link href="https://u4e0a.github.io/tags/prefix-sum/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 21 Jan 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 410 分割数组的最大值</title>
       <link>https://u4e0a.github.io/leetcode/410/</link>
-      <pubDate>Sun, 21 Jan 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/410/</guid>
-      <description>题目 给定一个非负整数数组 nums 和一个整数 k，你需要将这个数组分成 k 个非空的连续子数组。 设计一个算法使得这 k 个子数组各自和的最大值最小。 示例与数据范围 示例 1 输入：nu</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/410/</guid>
+      <pubDate>Sun, 21 Jan 2024 00:00:00 &#43;0000</pubDate>
+      <description>固定最后一个切分点可以做动态规划。反过来固定每段的和上限，就可以用贪心判断这个上限是否可行。</description>
     </item>
-    
   </channel>
 </rss>

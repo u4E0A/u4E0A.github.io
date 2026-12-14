@@ -1,56 +1,46 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>数学 on u4E0A</title>
+    <title>u4E0A · 数学</title>
     <link>https://u4e0a.github.io/tags/math/</link>
-    <description>Recent content in 数学 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 27 Feb 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/math/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的数学</description>
+    <atom:link href="https://u4e0a.github.io/tags/math/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 27 Feb 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 2867 统计树中的合法路径数目</title>
       <link>https://u4e0a.github.io/leetcode/2867/</link>
-      <pubDate>Tue, 27 Feb 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/2867/</guid>
-      <description>题目 给你一棵 n 个节点的无向树，节点编号为 1 到 n。给你一个整数 n 和一个长度为 n - 1 的二维整数数组 edges，其中 edges[i] = [u[i], v[i]] 表示节点 u[i] 和 v[i] 在树中有一条边。 请你返回树中</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2867/</guid>
+      <pubDate>Tue, 27 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>每条合法路径只有一个质数节点。把它当作连接点，分别统计以它为端点和经过它的路径。</description>
     </item>
-    
     <item>
       <title>力扣 1690 石子游戏 VII</title>
       <link>https://u4e0a.github.io/leetcode/1690/</link>
-      <pubDate>Sat, 03 Feb 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/1690/</guid>
-      <description>题目 石子游戏中，爱丽丝和鲍勃轮流进行自己的回合，爱丽丝先开始。 有 n 块石子排成一排。每个玩家的回合中，可以从行中 移除 最左边的石头或最右边的石头，并获得与该行中剩余</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/1690/</guid>
+      <pubDate>Sat, 03 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>每拿走一块石子，剩下的区间就交给对手。用双方的分差定义状态，两位玩家可以共用同一条转移式。</description>
     </item>
-    
     <item>
       <title>力扣 LCP 24 数字游戏</title>
       <link>https://u4e0a.github.io/leetcode/lcp-24/</link>
-      <pubDate>Thu, 01 Feb 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/lcp-24/</guid>
-      <description>题目 小扣在秋日市集入口处发现了一个数字游戏。主办方共有 N 个计数器，计数器编号为 0 ~ N-1。每个计数器上分别显示了一个数字，小扣按计数器编号升序将所显示的数字记于</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/lcp-24/</guid>
+      <pubDate>Thu, 01 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>每个数减去自己的下标后，连续递增的目标就变成了所有数相等。用两个堆维护每个前缀的中位数。</description>
     </item>
-    
     <item>
       <title>力扣 2171 拿出最少数目的魔法豆</title>
       <link>https://u4e0a.github.io/leetcode/2171/</link>
-      <pubDate>Thu, 18 Jan 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/2171/</guid>
-      <description>题目 给定一个 正整数 数组 beans，其中每个整数表示一个袋子里装的魔法豆的数目。 请你从每个袋子中 拿出 一些豆子（也可以 不拿出），使得剩下的 非空 袋子中（即 至少还有一颗</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2171/</guid>
+      <pubDate>Thu, 18 Jan 2024 00:00:00 &#43;0000</pubDate>
+      <description>选定非空袋子最后剩下的豆子数后，能保留的豆子总量也就确定了。排序后只需枚举每个后缀的起点。</description>
     </item>
-    
     <item>
       <title>蓝桥杯 999 数的潜能</title>
       <link>https://u4e0a.github.io/lanqiao/999/</link>
-      <pubDate>Thu, 09 Mar 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/lanqiao/999/</guid>
-      <description>题目 把正整数 $N$ 拆成若干正整数之和，求这些数的最大乘积对 5218 取模的结果。允许只取一项，$1\le N&amp;lt;10^{18}$。 输入输出样例 输入 10 输出 36 题解 先列出几个小</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/999/</guid>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>把整数拆成若干正整数之和，怎样让乘积最大？从小数值的分解中，可以看出为什么要尽量多用 3。</description>
     </item>
-    
   </channel>
 </rss>

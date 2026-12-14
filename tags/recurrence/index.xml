@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>递推 on u4E0A</title>
+    <title>u4E0A · 递推</title>
     <link>https://u4e0a.github.io/tags/recurrence/</link>
-    <description>Recent content in 递推 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 09 Mar 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/recurrence/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的递推</description>
+    <atom:link href="https://u4e0a.github.io/tags/recurrence/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 09 Mar 2023 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>蓝桥杯 981 过河马</title>
       <link>https://u4e0a.github.io/lanqiao/981/</link>
-      <pubDate>Thu, 09 Mar 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/lanqiao/981/</guid>
-      <description>题目 在 $n\times m$ 的棋盘上，马从左下角跳到右上角，每步必须向上。输入行数和列数，二者均不超过 100。输出路径数对 $10^9+7$ 取模的结果。 输入输出样例 输入 4 4 输出 2 题解 把左下角记作</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/981/</guid>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>马每跳一步都要向上，所以不会绕回已经走过的格子。按行累加四个可能来源的方案数即可。</description>
     </item>
-    
   </channel>
 </rss>

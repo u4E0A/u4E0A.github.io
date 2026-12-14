@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>字符串 on u4E0A</title>
+    <title>u4E0A · 字符串</title>
     <link>https://u4e0a.github.io/tags/string/</link>
-    <description>Recent content in 字符串 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 29 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/string/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的字符串</description>
+    <atom:link href="https://u4e0a.github.io/tags/string/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 29 Jan 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 514 自由之路</title>
       <link>https://u4e0a.github.io/leetcode/514/</link>
-      <pubDate>Mon, 29 Jan 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/514/</guid>
-      <description>题目 电子游戏“辐射4”中，任务 “通向自由” 要求玩家到达名为 “Freedom Trail Ring” 的金属表盘，并使用表盘拼写特定关键词才能开门。 给定一个字符串 ring，表示</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/514/</guid>
+      <pubDate>Mon, 29 Jan 2024 00:00:00 &#43;0000</pubDate>
+      <description>同一个字母在转盘上可能出现多次。把每个可能的停留位置都记下来，才能比较后续的旋转代价。</description>
     </item>
-    
   </channel>
 </rss>

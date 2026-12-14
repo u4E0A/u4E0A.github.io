@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>换根 on u4E0A</title>
+    <title>u4E0A · 换根</title>
     <link>https://u4e0a.github.io/tags/rerooting/</link>
-    <description>Recent content in 换根 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 29 Feb 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/rerooting/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的换根</description>
+    <atom:link href="https://u4e0a.github.io/tags/rerooting/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 29 Feb 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 2581 统计可能的树根数目</title>
       <link>https://u4e0a.github.io/leetcode/2581/</link>
-      <pubDate>Thu, 29 Feb 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/2581/</guid>
-      <description>题目 Alice 有一棵 n 个节点的树，节点编号为 0 到 n - 1。树用一个长度为 n - 1 的二维整数数组 edges 表示，其中 edges[i] = [ai, bi]，表示树中节点 ai 和 bi 之间有一条边。 Alice 想要 Bob 找到这棵树的</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2581/</guid>
+      <pubDate>Thu, 29 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>把树根从一个节点移到它的邻居，只有连接两者的那条边会反向。利用这个变化，可以在一次遍历中更新各个根的得分。</description>
     </item>
-    
   </channel>
 </rss>

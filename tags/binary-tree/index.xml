@@ -1,38 +1,32 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>二叉树 on u4E0A</title>
+    <title>u4E0A · 二叉树</title>
     <link>https://u4e0a.github.io/tags/binary-tree/</link>
-    <description>Recent content in 二叉树 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 24 Apr 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/binary-tree/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的二叉树</description>
+    <atom:link href="https://u4e0a.github.io/tags/binary-tree/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 24 Apr 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>力扣 2385 感染二叉树需要的总时间</title>
       <link>https://u4e0a.github.io/leetcode/2385/</link>
-      <pubDate>Wed, 24 Apr 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/2385/</guid>
-      <description>题目 给你一棵二叉树的根节点 root，二叉树中节点的值 互不相同。另给你一个整数 start。在第 0 分钟，感染 将会从值为 start 的节点开始爆发。 每分钟，如果节点满足以下全部</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2385/</guid>
+      <pubDate>Wed, 24 Apr 2024 00:00:00 &#43;0000</pubDate>
+      <description>感染可以沿父子关系双向传播。从起点逐层搜索，最后一层的距离就是感染整棵树的时间。</description>
     </item>
-    
     <item>
       <title>力扣 2673 使二叉树所有路径值相等的最小代价</title>
       <link>https://u4e0a.github.io/leetcode/2673/</link>
-      <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/2673/</guid>
-      <description>题目 给你一个整数 n 表示一棵 满二叉树 里面节点的数目，节点编号从 1 到 n。根节点编号为 1，树中每个非叶子节点 i 都有两个孩子，分别是左孩子 2 * i 和右孩子 2 * i + 1。 树中</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2673/</guid>
+      <pubDate>Wed, 28 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>从兄弟节点开始配平路径。较短的一侧补齐差额后，两棵子树就可以合并成一个值交给父节点。</description>
     </item>
-    
     <item>
       <title>力扣 889 根据前序和后序遍历构造二叉树</title>
       <link>https://u4e0a.github.io/leetcode/889/</link>
-      <pubDate>Thu, 22 Feb 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/889/</guid>
-      <description>题目 给定两个整数数组，preorder 和 postorder，其中 preorder 是一个具有 无重复 值的二叉树的前序遍历，postorder 是同一棵树的后序遍历，重构并返回二叉树</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/889/</guid>
+      <pubDate>Thu, 22 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>前序遍历给出子树的根，后序遍历标出这棵子树的终点。两者合起来，刚好能确定递归的分界。</description>
     </item>
-    
   </channel>
 </rss>

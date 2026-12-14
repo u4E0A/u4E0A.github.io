@@ -1,20 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>快速幂 on u4E0A</title>
+    <title>u4E0A · 快速幂</title>
     <link>https://u4e0a.github.io/tags/binary-exponentiation/</link>
-    <description>Recent content in 快速幂 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 09 Mar 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/binary-exponentiation/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的快速幂</description>
+    <atom:link href="https://u4e0a.github.io/tags/binary-exponentiation/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 09 Mar 2023 00:00:00 &#43;0000</lastBuildDate>
     <item>
       <title>蓝桥杯 999 数的潜能</title>
       <link>https://u4e0a.github.io/lanqiao/999/</link>
-      <pubDate>Thu, 09 Mar 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/lanqiao/999/</guid>
-      <description>题目 把正整数 $N$ 拆成若干正整数之和，求这些数的最大乘积对 5218 取模的结果。允许只取一项，$1\le N&amp;lt;10^{18}$。 输入输出样例 输入 10 输出 36 题解 先列出几个小</description>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/999/</guid>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>把整数拆成若干正整数之和，怎样让乘积最大？从小数值的分解中，可以看出为什么要尽量多用 3。</description>
     </item>
-    
   </channel>
 </rss>

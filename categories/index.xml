@@ -1,38 +1,277 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>分类 on u4E0A</title>
+    <title>u4E0A · 分类</title>
     <link>https://u4e0a.github.io/categories/</link>
-    <description>Recent content in 分类 on u4E0A</description>
-    <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 16 May 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/categories/index.xml" rel="self" type="application/rss+xml" />
+    <description>u4E0A 的分类</description>
+    <atom:link href="https://u4e0a.github.io/categories/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 16 May 2024 00:00:00 &#43;0000</lastBuildDate>
     <item>
-      <title>力扣</title>
-      <link>https://u4e0a.github.io/leetcode/</link>
-      <pubDate>Thu, 16 May 2024 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/leetcode/</guid>
-      <description></description>
+      <title>力扣 1953 你可以工作的最大周数</title>
+      <link>https://u4e0a.github.io/leetcode/1953/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/1953/</guid>
+      <pubDate>Thu, 16 May 2024 00:00:00 &#43;0000</pubDate>
+      <description>把其他项目的工作周当成间隔，看看最长的那个项目有多少周可以穿插进去。</description>
     </item>
-    
     <item>
-      <title>数学</title>
-      <link>https://u4e0a.github.io/math/</link>
-      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/math/</guid>
-      <description></description>
+      <title>力扣 2589 完成所有任务的最少时间</title>
+      <link>https://u4e0a.github.io/leetcode/2589/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2589/</guid>
+      <pubDate>Wed, 15 May 2024 00:00:00 &#43;0000</pubDate>
+      <description>按结束时间处理任务。需要补开机时长时，尽量选靠后的时刻，让后面的任务也有机会用上。</description>
     </item>
-    
     <item>
-      <title>蓝桥杯</title>
-      <link>https://u4e0a.github.io/lanqiao/</link>
-      <pubDate>Thu, 06 Apr 2023 00:00:00 +0000</pubDate>
-      
-      <guid>https://u4e0a.github.io/lanqiao/</guid>
-      <description></description>
+      <title>力扣 2385 感染二叉树需要的总时间</title>
+      <link>https://u4e0a.github.io/leetcode/2385/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2385/</guid>
+      <pubDate>Wed, 24 Apr 2024 00:00:00 &#43;0000</pubDate>
+      <description>感染可以沿父子关系双向传播。从起点逐层搜索，最后一层的距离就是感染整棵树的时间。</description>
     </item>
-    
+    <item>
+      <title>力扣 2009 使数组连续的最少操作数</title>
+      <link>https://u4e0a.github.io/leetcode/2009/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2009/</guid>
+      <pubDate>Mon, 08 Apr 2024 00:00:00 &#43;0000</pubDate>
+      <description>结果是一段长度固定的连续整数。先找出最多能留下多少个不同的原数，就知道最少要替换几个。</description>
+    </item>
+    <item>
+      <title>力扣 1483 树节点的第 K 个祖先</title>
+      <link>https://u4e0a.github.io/leetcode/1483/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/1483/</guid>
+      <pubDate>Sun, 07 Apr 2024 00:00:00 &#43;0000</pubDate>
+      <description>把向上走 k 步拆成若干次长度为 2 的幂的跳跃，就能用一张祖先表回答多次查询。</description>
+    </item>
+    <item>
+      <title>力扣 2952 需要添加的硬币的最小数量</title>
+      <link>https://u4e0a.github.io/leetcode/2952/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2952/</guid>
+      <pubDate>Sat, 30 Mar 2024 00:00:00 &#43;0000</pubDate>
+      <description>如果已经能拼出从 0 到 s − 1 的所有金额，下一枚硬币只需看它能否接上 s 这个缺口。</description>
+    </item>
+    <item>
+      <title>力扣 518 零钱兑换 II</title>
+      <link>https://u4e0a.github.io/leetcode/518/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/518/</guid>
+      <pubDate>Mon, 25 Mar 2024 00:00:00 &#43;0000</pubDate>
+      <description>先枚举硬币还是先枚举金额？只交换两层循环，就会把同一组硬币的不同排列也算进去。</description>
+    </item>
+    <item>
+      <title>力扣 1793 好子数组的最大分数</title>
+      <link>https://u4e0a.github.io/leetcode/1793/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/1793/</guid>
+      <pubDate>Tue, 19 Mar 2024 00:00:00 &#43;0000</pubDate>
+      <description>固定区间内允许的最小值，从 k 向两边扩展。只有下一次能纳入新元素时，才需要重新计算分数。</description>
+    </item>
+    <item>
+      <title>力扣 2386 找出数组的第 K 大和</title>
+      <link>https://u4e0a.github.io/leetcode/2386/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2386/</guid>
+      <pubDate>Sat, 09 Mar 2024 00:00:00 &#43;0000</pubDate>
+      <description>从所有正数的和出发，每放弃一个正数或选入一个负数，都会损失它的绝对值。第 k 大的和对应第 k 小的损失。</description>
+    </item>
+    <item>
+      <title>力扣 2369 检查数组是否存在有效划分</title>
+      <link>https://u4e0a.github.io/leetcode/2369/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2369/</guid>
+      <pubDate>Fri, 01 Mar 2024 00:00:00 &#43;0000</pubDate>
+      <description>最后一组只能有两个或三个数。枚举它的长度，再检查前面的部分能否合法划分。</description>
+    </item>
+    <item>
+      <title>力扣 2581 统计可能的树根数目</title>
+      <link>https://u4e0a.github.io/leetcode/2581/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2581/</guid>
+      <pubDate>Thu, 29 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>把树根从一个节点移到它的邻居，只有连接两者的那条边会反向。利用这个变化，可以在一次遍历中更新各个根的得分。</description>
+    </item>
+    <item>
+      <title>力扣 2673 使二叉树所有路径值相等的最小代价</title>
+      <link>https://u4e0a.github.io/leetcode/2673/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2673/</guid>
+      <pubDate>Wed, 28 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>从兄弟节点开始配平路径。较短的一侧补齐差额后，两棵子树就可以合并成一个值交给父节点。</description>
+    </item>
+    <item>
+      <title>力扣 2867 统计树中的合法路径数目</title>
+      <link>https://u4e0a.github.io/leetcode/2867/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2867/</guid>
+      <pubDate>Tue, 27 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>每条合法路径只有一个质数节点。把它当作连接点，分别统计以它为端点和经过它的路径。</description>
+    </item>
+    <item>
+      <title>力扣 889 根据前序和后序遍历构造二叉树</title>
+      <link>https://u4e0a.github.io/leetcode/889/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/889/</guid>
+      <pubDate>Thu, 22 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>前序遍历给出子树的根，后序遍历标出这棵子树的终点。两者合起来，刚好能确定递归的分界。</description>
+    </item>
+    <item>
+      <title>力扣 1696 跳跃游戏 VI</title>
+      <link>https://u4e0a.github.io/leetcode/1696/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/1696/</guid>
+      <pubDate>Mon, 05 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>每一步只能从前 k 个位置跳过来。用单调队列维护这段区间里的最高得分，窗口移动时就不用从头扫描。</description>
+    </item>
+    <item>
+      <title>力扣 1690 石子游戏 VII</title>
+      <link>https://u4e0a.github.io/leetcode/1690/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/1690/</guid>
+      <pubDate>Sat, 03 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>每拿走一块石子，剩下的区间就交给对手。用双方的分差定义状态，两位玩家可以共用同一条转移式。</description>
+    </item>
+    <item>
+      <title>力扣 LCP 24 数字游戏</title>
+      <link>https://u4e0a.github.io/leetcode/lcp-24/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/lcp-24/</guid>
+      <pubDate>Thu, 01 Feb 2024 00:00:00 &#43;0000</pubDate>
+      <description>每个数减去自己的下标后，连续递增的目标就变成了所有数相等。用两个堆维护每个前缀的中位数。</description>
+    </item>
+    <item>
+      <title>力扣 514 自由之路</title>
+      <link>https://u4e0a.github.io/leetcode/514/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/514/</guid>
+      <pubDate>Mon, 29 Jan 2024 00:00:00 &#43;0000</pubDate>
+      <description>同一个字母在转盘上可能出现多次。把每个可能的停留位置都记下来，才能比较后续的旋转代价。</description>
+    </item>
+    <item>
+      <title>力扣 410 分割数组的最大值</title>
+      <link>https://u4e0a.github.io/leetcode/410/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/410/</guid>
+      <pubDate>Sun, 21 Jan 2024 00:00:00 &#43;0000</pubDate>
+      <description>固定最后一个切分点可以做动态规划。反过来固定每段的和上限，就可以用贪心判断这个上限是否可行。</description>
+    </item>
+    <item>
+      <title>力扣 2809 使数组和小于等于 x 的最少时间</title>
+      <link>https://u4e0a.github.io/leetcode/2809/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2809/</guid>
+      <pubDate>Fri, 19 Jan 2024 00:00:00 &#43;0000</pubDate>
+      <description>同样一次清零，留到后面能消去更多累积增量。按增长速度排序后，再决定选哪些位置。</description>
+    </item>
+    <item>
+      <title>力扣 2171 拿出最少数目的魔法豆</title>
+      <link>https://u4e0a.github.io/leetcode/2171/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/leetcode/2171/</guid>
+      <pubDate>Thu, 18 Jan 2024 00:00:00 &#43;0000</pubDate>
+      <description>选定非空袋子最后剩下的豆子数后，能保留的豆子总量也就确定了。排序后只需枚举每个后缀的起点。</description>
+    </item>
+    <item>
+      <title>信息安全数学基础 第七章 椭圆曲线</title>
+      <link>https://u4e0a.github.io/math/elliptic-curves/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/math/elliptic-curves/</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</pubDate>
+      <description>从有限域上的曲线方程出发，分别看点的加法、倍点、标量乘法和点数。</description>
+    </item>
+    <item>
+      <title>信息安全数学基础 第六章 有限域</title>
+      <link>https://u4e0a.github.io/math/finite-fields/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/math/finite-fields/</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</pubDate>
+      <description>一个有限域有多少个元素？从素域和不可约多项式出发，整理有限域的阶、特征和构造。</description>
+    </item>
+    <item>
+      <title>信息安全数学基础 第五章 多项式环</title>
+      <link>https://u4e0a.github.io/math/polynomial-rings/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/math/polynomial-rings/</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</pubDate>
+      <description>多项式也能做带余除法。把整数中的整除与素数换成多项式的整除与不可约性，就能看清商环的构造。</description>
+    </item>
+    <item>
+      <title>信息安全数学基础 第四章 环与域</title>
+      <link>https://u4e0a.github.io/math/rings-and-fields/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/math/rings-and-fields/</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</pubDate>
+      <description>从加法和乘法各自满足的条件入手，区分环、整环、除环和域，再看理想与商环。</description>
+    </item>
+    <item>
+      <title>信息安全数学基础 第三章 群</title>
+      <link>https://u4e0a.github.io/math/groups/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/math/groups/</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</pubDate>
+      <description>从群的运算规则出发，整理子群、陪集、同态与循环群，最后回到离散对数。</description>
+    </item>
+    <item>
+      <title>信息安全数学基础 第二章 同余</title>
+      <link>https://u4e0a.github.io/math/congruences/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/math/congruences/</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</pubDate>
+      <description>同余把整数按余数分组。沿着剩余类、逆元和欧拉函数这条线，可以把一次同余方程与中国剩余定理串起来。</description>
+    </item>
+    <item>
+      <title>信息安全数学基础 第一章 整除</title>
+      <link>https://u4e0a.github.io/math/divisibility/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/math/divisibility/</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 &#43;0000</pubDate>
+      <description>从带余除法出发，整理辗转相除法、裴蜀等式和素因数分解之间的联系。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 835 盾神与格子游戏</title>
+      <link>https://u4e0a.github.io/lanqiao/835/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/835/</guid>
+      <pubDate>Thu, 06 Apr 2023 00:00:00 &#43;0000</pubDate>
+      <description>先看一步能不能取胜，再看能不能把对手送到必败的位置。按步长从小到大检查，就能找到最小的必胜首步。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 3 K 好数</title>
+      <link>https://u4e0a.github.io/lanqiao/3/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/3/</guid>
+      <pubDate>Thu, 23 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>从短的数位串向前添一位，只需检查新添的数字与原首位之差。前导零的限制留到最后处理。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 2 最大最小公倍数</title>
+      <link>https://u4e0a.github.io/lanqiao/2/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/2/</guid>
+      <pubDate>Thu, 23 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>三个数的乘积给出了最小公倍数的上界。要接近这个上界，需要在靠近 N 的几个数里挑出两两互素的组合。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 857 完全背包问题</title>
+      <link>https://u4e0a.github.io/lanqiao/857/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/857/</guid>
+      <pubDate>Tue, 21 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>同一种物品可以反复选。先枚举件数，再把重复的计算合并到当前行，最后只保留一行状态。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 839 B 君的希望</title>
+      <link>https://u4e0a.github.io/lanqiao/839/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/839/</guid>
+      <pubDate>Thu, 16 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>山的相对顺序已经固定，关键是记住每条上升子序列最后停在哪座山上。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 964 筛法</title>
+      <link>https://u4e0a.github.io/lanqiao/964/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/964/</guid>
+      <pubDate>Sat, 11 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>我最初想先筛出素数，再逐个分解求欧拉函数。超时后才发现，线性筛标记合数时已经知道了它的一个质因子。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 999 数的潜能</title>
+      <link>https://u4e0a.github.io/lanqiao/999/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/999/</guid>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>把整数拆成若干正整数之和，怎样让乘积最大？从小数值的分解中，可以看出为什么要尽量多用 3。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 981 过河马</title>
+      <link>https://u4e0a.github.io/lanqiao/981/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/981/</guid>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>马每跳一步都要向上，所以不会绕回已经走过的格子。按行累加四个可能来源的方案数即可。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 1001 跳马</title>
+      <link>https://u4e0a.github.io/lanqiao/1001/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/1001/</guid>
+      <pubDate>Wed, 08 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>把棋盘看成一张无权图。马的每一次合法跳跃对应一条边，问题就是求起点到终点的最短路。</description>
+    </item>
+    <item>
+      <title>蓝桥杯 1006 拿金币</title>
+      <link>https://u4e0a.github.io/lanqiao/1006/</link>
+      <guid isPermaLink="true">https://u4e0a.github.io/lanqiao/1006/</guid>
+      <pubDate>Thu, 02 Mar 2023 00:00:00 &#43;0000</pubDate>
+      <description>走到一个格子之前，只可能在它的上方或左侧。按行扫描时，可以直接把经过的格子改成到达这里的最大收益。</description>
+    </item>
   </channel>
 </rss>
