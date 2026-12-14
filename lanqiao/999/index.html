@@ -1,0 +1,183 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>蓝桥杯 999 数的潜能 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/lanqiao/999/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="把整数拆成若干正整数之和，怎样让乘积最大？从小数值的分解中，可以看出为什么要尽量多用 3。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>蓝桥杯 999 数的潜能</h1>
+    <div class="meta">
+      <time datetime="2023-03-09">2023.03.09</time>
+      
+      
+      <a href="/tags/math/"># 数学</a><a href="/tags/binary-exponentiation/"># 快速幂</a>
+    </div>
+    <p class="abstract">把整数拆成若干正整数之和，怎样让乘积最大？从小数值的分解中，可以看出为什么要尽量多用 3。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>把正整数 $N$ 拆成若干正整数之和，求这些数的最大乘积对 5218 取模的结果。允许只取一项，$1\le N&lt;10^{18}$。</p>
+<details>
+<summary>输入输出样例</summary>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入
+</span></span><span style="display:flex;"><span>10
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>输出
+</span></span><span style="display:flex;"><span>36
+</span></span></code></pre></div></details>
+<h2 id="题解">题解</h2>
+<p>先列出几个小数的最优拆法。</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>一种最优拆法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4，或者是2+2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2+3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3+3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4+3=2+2+3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2+3+3</td>
+</tr>
+<tr>
+<td>9</td>
+<td>3+3+3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2+2+3+3</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2+3+3+3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>3+3+3+3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2+2+3+3+3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>2+3+3+3+3</td>
+</tr>
+</tbody>
+</table>
+<p>对于 $x\ge5$，把它拆成 3 和 $x-3$ 后，乘积 $3(x-3)$ 比 $x$ 大。三个 2 又可以换成两个 3，让乘积从 8 增加到 9。因此只需按除以 3 的余数处理。</p>
+<ul>
+<li>余 0，全部拆成 3。</li>
+<li>余 1，把最后的 $3+1$ 换成 $2+2$。</li>
+<li>余 2，保留一个 2，其余拆成 3。</li>
+</ul>
+<p>$N\le3$ 时直接返回原数。先确定最优分解，再用快速幂计算模 5218 的结果，避免直接计算大整数乘积。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.BufferedReader</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.IOException</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.InputStreamReader</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Main</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">void</span> <span style="color:#06287e">main</span><span style="color:#666">(</span>String<span style="color:#666">[]</span> args<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        BufferedReader bufferedReader <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> BufferedReader<span style="color:#666">(</span><span style="color:#007020;font-weight:bold">new</span> InputStreamReader<span style="color:#666">(</span>System<span style="color:#666">.</span><span style="color:#4070a0">in</span><span style="color:#666">));</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">long</span> N<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">try</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            N <span style="color:#666">=</span> Long<span style="color:#666">.</span><span style="color:#4070a0">parseLong</span><span style="color:#666">(</span>bufferedReader<span style="color:#666">.</span><span style="color:#4070a0">readLine</span><span style="color:#666">());</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span> <span style="color:#007020;font-weight:bold">catch</span> <span style="color:#666">(</span>IOException e<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">throw</span> <span style="color:#007020;font-weight:bold">new</span> RuntimeException<span style="color:#666">(</span>e<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>N <span style="color:#666">&lt;</span> 4<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            System<span style="color:#666">.</span><span style="color:#4070a0">out</span><span style="color:#666">.</span><span style="color:#4070a0">println</span><span style="color:#666">(</span>N<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">return</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> rest <span style="color:#666">=</span> <span style="color:#666">(</span><span style="color:#902000">int</span><span style="color:#666">)</span> <span style="color:#666">(</span>N <span style="color:#666">%</span> 3<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> result <span style="color:#666">=</span> 0<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>rest <span style="color:#666">==</span> 0<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            N <span style="color:#666">/=</span> 3<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            result <span style="color:#666">=</span> qpow<span style="color:#666">(</span>3<span style="color:#666">,</span> N<span style="color:#666">,</span> 5218<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span> <span style="color:#007020;font-weight:bold">else</span> <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>rest <span style="color:#666">==</span> 1<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            N <span style="color:#666">=</span> <span style="color:#666">(</span>N <span style="color:#666">-</span> 4<span style="color:#666">)</span> <span style="color:#666">/</span> 3<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            result <span style="color:#666">=</span> <span style="color:#666">(</span>qpow<span style="color:#666">(</span>3<span style="color:#666">,</span> N<span style="color:#666">,</span> 5218<span style="color:#666">)</span> <span style="color:#666">*</span> 4<span style="color:#666">)</span> <span style="color:#666">%</span> 5218<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span> <span style="color:#007020;font-weight:bold">else</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            N <span style="color:#666">=</span> <span style="color:#666">(</span>N <span style="color:#666">-</span> 2<span style="color:#666">)</span> <span style="color:#666">/</span> 3<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            result <span style="color:#666">=</span> <span style="color:#666">(</span>qpow<span style="color:#666">(</span>3<span style="color:#666">,</span> N<span style="color:#666">,</span> 5218<span style="color:#666">)</span> <span style="color:#666">*</span> 2<span style="color:#666">)</span> <span style="color:#666">%</span> 5218<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        System<span style="color:#666">.</span><span style="color:#4070a0">out</span><span style="color:#666">.</span><span style="color:#4070a0">println</span><span style="color:#666">(</span>result<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">int</span> <span style="color:#06287e">qpow</span><span style="color:#666">(</span><span style="color:#902000">long</span> b<span style="color:#666">,</span> <span style="color:#902000">long</span> e<span style="color:#666">,</span> <span style="color:#902000">int</span> mod<span style="color:#666">)</span> <span style="color:#666">{</span>  <span style="color:#60a0b0;font-style:italic">// 快速幂
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>        <span style="color:#902000">int</span> result <span style="color:#666">=</span> 1<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">while</span> <span style="color:#666">(</span>e <span style="color:#666">!=</span> 0<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">((</span>e <span style="color:#666">&amp;</span> 1<span style="color:#666">)</span> <span style="color:#666">==</span> 1<span style="color:#666">)</span>
+</span></span><span style="display:flex;"><span>                result <span style="color:#666">=</span> <span style="color:#666">(</span><span style="color:#902000">int</span><span style="color:#666">)</span> <span style="color:#666">((</span>result <span style="color:#666">*</span> <span style="color:#666">(</span>b <span style="color:#666">%</span> mod<span style="color:#666">))</span> <span style="color:#666">%</span> mod<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>            b <span style="color:#666">=</span> <span style="color:#666">(</span>b <span style="color:#666">*</span> b<span style="color:#666">)</span> <span style="color:#666">%</span> mod<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            e <span style="color:#666">&gt;&gt;=</span> 1<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> result<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

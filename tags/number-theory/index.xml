@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>数论 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/number-theory/</link>
+    <description>Recent content in 数论 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 27 Feb 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/number-theory/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>力扣 2867 统计树中的合法路径数目</title>
+      <link>https://u4e0a.github.io/leetcode/2867/</link>
+      <pubDate>Tue, 27 Feb 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2867/</guid>
+      <description>题目 给你一棵 n 个节点的无向树，节点编号为 1 到 n。给你一个整数 n 和一个长度为 n - 1 的二维整数数组 edges，其中 edges[i] = [u[i], v[i]] 表示节点 u[i] 和 v[i] 在树中有一条边。 请你返回树中</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 2 最大最小公倍数</title>
+      <link>https://u4e0a.github.io/lanqiao/2/</link>
+      <pubDate>Thu, 23 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/2/</guid>
+      <description>题目 给定正整数 $N\le10^6$，从 1 到 $N$ 中选三个数，求它们的最小公倍数能达到的最大值。 输入输出样例 输入 9 输出 504 题解 先从最大的三个数往下试。相邻两数一定互素，</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 964 筛法</title>
+      <link>https://u4e0a.github.io/lanqiao/964/</link>
+      <pubDate>Sat, 11 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/964/</guid>
+      <description>题目 给定 $n\le500000$，依次输出从 1 到 $n$ 的欧拉函数值，每行一个。 输入输出样例 输入 2 输出 1 1 题解 设 $p_1,\ldots,p_r$ 是 $n$ 的不同质因子，则 $$ \varphi(n)=n\prod_{i=1}^{r}\left(1-\frac{1}{p_i}\right) $$ 用线性筛时，从小到大枚举质</description>
+    </item>
+    
+  </channel>
+</rss>

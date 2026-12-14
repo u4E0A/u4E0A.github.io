@@ -1,0 +1,112 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 2385 感染二叉树需要的总时间 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/2385/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="感染可以沿父子关系双向传播。从起点逐层搜索，最后一层的距离就是感染整棵树的时间。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 2385 感染二叉树需要的总时间</h1>
+    <div class="meta">
+      <time datetime="2024-04-24">2024.04.24</time>
+      <a href="https://leetcode.cn/problems/amount-of-time-for-binary-tree-to-be-infected/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/amount-of-time-for-binary-tree-to-be-infected/solutions/2750528/gan-ran-er-cha-shu-xu-yao-de-zong-shi-ji-awgp/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/tree/"># 树</a><a href="/tags/dfs/"># 深度优先搜索</a><a href="/tags/bfs/"># 广度优先搜索</a><a href="/tags/binary-tree/"># 二叉树</a>
+    </div>
+    <p class="abstract">感染可以沿父子关系双向传播。从起点逐层搜索，最后一层的距离就是感染整棵树的时间。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给你一棵二叉树的根节点 <code>root</code>，二叉树中节点的值 互不相同。另给你一个整数 <code>start</code>。在第 <code>0</code> 分钟，感染 将会从值为 <code>start</code> 的节点开始爆发。</p>
+<p>每分钟，如果节点满足以下全部条件，就会被感染：</p>
+<ul>
+<li>节点此前还没有感染。</li>
+<li>节点与一个已感染节点相邻。</li>
+</ul>
+<p>返回感染整棵树需要的分钟数*。*</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<p><a href="https://assets.leetcode.com/uploads/2022/06/25/image-20220625231744-1.png">查看原题配图 ↗</a></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：root = [1,5,3,null,4,10,6,9,2], start = 3
+</span></span><span style="display:flex;"><span>输出：4
+</span></span><span style="display:flex;"><span>解释：节点按以下过程被感染：
+</span></span><span style="display:flex;"><span>- 第 0 分钟：节点 3
+</span></span><span style="display:flex;"><span>- 第 1 分钟：节点 1、10、6
+</span></span><span style="display:flex;"><span>- 第 2 分钟：节点5
+</span></span><span style="display:flex;"><span>- 第 3 分钟：节点 4
+</span></span><span style="display:flex;"><span>- 第 4 分钟：节点 9 和 2
+</span></span><span style="display:flex;"><span>感染整棵树需要 4 分钟，所以返回 4。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<p><a href="https://assets.leetcode.com/uploads/2022/06/25/image-20220625231812-2.png">查看原题配图 ↗</a></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：root = [1], start = 1
+</span></span><span style="display:flex;"><span>输出：0
+</span></span><span style="display:flex;"><span>解释：第 0 分钟，树中唯一一个节点处于感染状态，返回 0。
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li>树中节点的数目在范围 <code>[1, 10^5]</code> 内</li>
+<li><code>1 &lt;= Node.val &lt;= 10^5</code></li>
+<li>每个节点的值 互不相同</li>
+<li>树中必定存在值为 <code>start</code> 的节点</li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<p>根据题意，需求出值为 $\textit{start}$ 的节点到其他节点最远的距离。树中的最远距离可以用广度优先搜索来求解。但是 $\textit{start}$ 不一定为根节点，我们需要先将树的结构用深度优先搜索解析成无向图，再用广度优先搜索来求最长距离。代码中 $\textit{graph}$ 即为邻接表，用一个哈希表来表示。哈希表的键为节点值，值为其相邻节点的值组成的列表。建完表后用广度优先搜索求最长距离。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> Optional
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">collections</span> <span style="color:#007020;font-weight:bold">import</span> deque, defaultdict
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">amountOfTime</span>(self, root: Optional[TreeNode], start: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        graph <span style="color:#666">=</span> defaultdict(<span style="color:#007020">list</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">dfs</span>(node: TreeNode) <span style="color:#666">-&gt;</span> <span style="color:#007020;font-weight:bold">None</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> child <span style="color:#007020;font-weight:bold">in</span> [node<span style="color:#666">.</span>left, node<span style="color:#666">.</span>right]:
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> child:
+</span></span><span style="display:flex;"><span>                    graph[node<span style="color:#666">.</span>val]<span style="color:#666">.</span>append(child<span style="color:#666">.</span>val)
+</span></span><span style="display:flex;"><span>                    graph[child<span style="color:#666">.</span>val]<span style="color:#666">.</span>append(node<span style="color:#666">.</span>val)
+</span></span><span style="display:flex;"><span>                    dfs(child)
+</span></span><span style="display:flex;"><span>        dfs(root)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        q <span style="color:#666">=</span> deque([[start, <span style="color:#40a070">0</span>]])
+</span></span><span style="display:flex;"><span>        visited <span style="color:#666">=</span> <span style="color:#007020">set</span>([start])
+</span></span><span style="display:flex;"><span>        time <span style="color:#666">=</span> <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">while</span> q:
+</span></span><span style="display:flex;"><span>            nodeVal, time <span style="color:#666">=</span> q<span style="color:#666">.</span>popleft()
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> childVal <span style="color:#007020;font-weight:bold">in</span> graph[nodeVal]:
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> childVal <span style="color:#007020;font-weight:bold">not</span> <span style="color:#007020;font-weight:bold">in</span> visited:
+</span></span><span style="display:flex;"><span>                    q<span style="color:#666">.</span>append([childVal, time <span style="color:#666">+</span> <span style="color:#40a070">1</span>])
+</span></span><span style="display:flex;"><span>                    visited<span style="color:#666">.</span>add(childVal)
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> time
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

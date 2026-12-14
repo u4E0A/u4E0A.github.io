@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>状态搜索 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/state-search/</link>
+    <description>Recent content in 状态搜索 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 08 Mar 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/state-search/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>蓝桥杯 1001 跳马</title>
+      <link>https://u4e0a.github.io/lanqiao/1001/</link>
+      <pubDate>Wed, 08 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/1001/</guid>
+      <description>题目 在 $8\times8$ 的棋盘上，马从 $(a,b)$ 跳到 $(c,d)$ 最少需要几步？输入四个坐标，范围均为 1 到 8。若无法到达，输出 -1。 输入输出样例 输入 1 1 2 3 输出 1 题解 我最初想从位移方程入手，但每一</description>
+    </item>
+    
+  </channel>
+</rss>

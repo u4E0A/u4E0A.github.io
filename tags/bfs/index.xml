@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>广度优先搜索 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/bfs/</link>
+    <description>Recent content in 广度优先搜索 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 24 Apr 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/bfs/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>力扣 2385 感染二叉树需要的总时间</title>
+      <link>https://u4e0a.github.io/leetcode/2385/</link>
+      <pubDate>Wed, 24 Apr 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2385/</guid>
+      <description>题目 给你一棵二叉树的根节点 root，二叉树中节点的值 互不相同。另给你一个整数 start。在第 0 分钟，感染 将会从值为 start 的节点开始爆发。 每分钟，如果节点满足以下全部</description>
+    </item>
+    
+    <item>
+      <title>力扣 1483 树节点的第 K 个祖先</title>
+      <link>https://u4e0a.github.io/leetcode/1483/</link>
+      <pubDate>Sun, 07 Apr 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/1483/</guid>
+      <description>题目 给你一棵树，树上有 n 个节点，按从 0 到 n-1 编号。树以父节点数组的形式给出，其中 parent[i] 是节点 i 的父节点。树的根节点是编号为 0 的节点。 树节点的第 k 个祖先节点是从该节点到</description>
+    </item>
+    
+    <item>
+      <title>力扣 514 自由之路</title>
+      <link>https://u4e0a.github.io/leetcode/514/</link>
+      <pubDate>Mon, 29 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/514/</guid>
+      <description>题目 电子游戏“辐射4”中，任务 “通向自由” 要求玩家到达名为 “Freedom Trail Ring” 的金属表盘，并使用表盘拼写特定关键词才能开门。 给定一个字符串 ring，表示</description>
+    </item>
+    
+  </channel>
+</rss>

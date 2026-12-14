@@ -1,0 +1,106 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 514 自由之路 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/514/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="同一个字母在转盘上可能出现多次。把每个可能的停留位置都记下来，才能比较后续的旋转代价。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 514 自由之路</h1>
+    <div class="meta">
+      <time datetime="2024-01-29">2024.01.29</time>
+      <a href="https://leetcode.cn/problems/freedom-trail/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/freedom-trail/solutions/480315/zi-you-zhi-lu-by-leetcode-solution/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/dfs/"># 深度优先搜索</a><a href="/tags/bfs/"># 广度优先搜索</a><a href="/tags/string/"># 字符串</a><a href="/tags/dynamic-programming/"># 动态规划</a>
+    </div>
+    <p class="abstract">同一个字母在转盘上可能出现多次。把每个可能的停留位置都记下来，才能比较后续的旋转代价。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>电子游戏“辐射4”中，任务 “通向自由” 要求玩家到达名为 “Freedom Trail Ring” 的金属表盘，并使用表盘拼写特定关键词才能开门。</p>
+<p>给定一个字符串 <code>ring</code>，表示刻在外环上的编码；给定另一个字符串 <code>key</code>，表示需要拼写的关键词。您需要算出能够拼写关键词中所有字符的最少步数。</p>
+<p>最初，ring 的第一个字符与 <code>12:00</code> 方向对齐。您需要顺时针或逆时针旋转 <code>ring</code> 以使 key 的一个字符在 <code>12:00</code> 方向对齐，然后按下中心按钮，以此逐个拼写完 <code>key</code> 中的所有字符。</p>
+<p>旋转 <code>ring</code> 拼出 key 字符 <code>key[i]</code> 的阶段中：</p>
+<ol>
+<li>您可以将 ring 顺时针或逆时针旋转 一个位置，计为1步。旋转的最终目的是将字符串 <code>ring</code> 的一个字符与 <code>12:00</code> 方向对齐，并且这个字符必须等于字符 <code>key[i]</code>。</li>
+<li>如果字符 <code>key[i]</code> 已经对齐到12:00方向，您需要按下中心按钮进行拼写，这也将算作 1 步。按完之后，您可以开始拼写 key 的下一个字符（下一阶段）, 直至完成所有拼写。</li>
+</ol>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<p><a href="https://assets.leetcode.com/uploads/2018/10/22/ring.jpg">查看原题配图 ↗</a></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入: ring = &#34;godding&#34;, key = &#34;gd&#34;
+</span></span><span style="display:flex;"><span>输出: 4
+</span></span><span style="display:flex;"><span>解释:
+</span></span><span style="display:flex;"><span> 对于 key 的第一个字符 &#39;g&#39;，已经在正确的位置, 我们只需要1步来拼写这个字符。
+</span></span><span style="display:flex;"><span> 对于 key 的第二个字符 &#39;d&#39;，我们需要逆时针旋转 ring &#34;godding&#34; 2步使它变成 &#34;ddinggo&#34;。
+</span></span><span style="display:flex;"><span> 当然, 我们还需要1步进行拼写。
+</span></span><span style="display:flex;"><span> 因此最终的输出是 4。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入: ring = &#34;godding&#34;, key = &#34;godding&#34;
+</span></span><span style="display:flex;"><span>输出: 13
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>1 &lt;= ring.length, key.length &lt;= 100</code></li>
+<li><code>ring</code> 和 <code>key</code> 只包含小写英文字母</li>
+<li>保证 字符串 <code>key</code> 一定可以由字符串  <code>ring</code> 旋转拼出</li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<p>定义 $\textit{dp}[i][j]$ 表示从前往后拼写出 $\textit{key}$ 的第 $i$ 个字符， $\textit{ring}$ 的第 $j$ 个字符与 12:00 方向对齐的最少步数（下标均从 $0$ 开始）。</p>
+<p>显然，只有当字符串 $\textit{ring}$ 的第 $j$ 个字符需要和 $\textit{key}$ 的第 $i$ 个字符相同时才能拼写出 $\textit{key}$ 的第 $i$ 个字符，因此对于 $\textit{key}$ 的第 $i$ 个字符，需要考虑计算的 $\textit{ring}$ 的第 $j$ 个字符只有 $\textit{key}[i]$ 在 $r\textit{ring}$ 中出现的下标集合。我们对每个字符维护一个位置数组 $\textit{pos}[i]$，表示字符 $i$ 在 $\textit{ring}$ 中出现的位置集合，用来加速计算转移的过程。</p>
+<p>对于状态 $\textit{dp}[i][j]$，需要枚举上一次与 12:00 方向对齐的位置 $k$，因此可以列出如下的转移方程：</p>
+<p>$$
+\textit{dp}[i][j]=\min_{k \in pos[key[i-1]]}\{dp[i-1][k]+\min\{\text{abs}(j-k),n-\text{abs}(j-k)\}+1\}
+$$</p>
+<p>其中 $\min\{\text{abs}(j-k),n-\text{abs}(j-k)\}+1$ 表示在当前第 $k$ 个字符与 12:00 方向对齐时第 $j$ 个字符旋转到 12:00 方向并按下拼写的最少步数。</p>
+<p>最后答案即为 $\min_{i=0}^{n-1}\{\textit{dp}[m-1][i]\}$</p>
+<p>这样的做法需要开辟 $O(mn)$ 的空间来存放 $\textit{dp}$ 值。考虑到每次转移状态 $\textit{dp}[i][]$ 只会从 $\textit{dp}[i-1][]$ 转移过来，因此我们可以利用滚动数组优化第一维的空间复杂度，有能力的读者可以尝试实现。下面只给出最朴素的 $O(mn)$ 空间复杂度的实现。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">findRotateSteps</span>(self, ring: <span style="color:#007020">str</span>, key: <span style="color:#007020">str</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        n, m <span style="color:#666">=</span> <span style="color:#007020">len</span>(ring), <span style="color:#007020">len</span>(key)
+</span></span><span style="display:flex;"><span>        pos <span style="color:#666">=</span> [[] <span style="color:#007020;font-weight:bold">for</span> _ <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#40a070">26</span>)]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n):
+</span></span><span style="display:flex;"><span>            pos[<span style="color:#007020">ord</span>(ring[i]) <span style="color:#666">-</span> <span style="color:#007020">ord</span>(<span style="color:#4070a0">&#39;a&#39;</span>)]<span style="color:#666">.</span>append(i)
+</span></span><span style="display:flex;"><span>        dp <span style="color:#666">=</span> [[<span style="color:#40a070">0x3f3f3f3f</span> <span style="color:#007020;font-weight:bold">for</span> _ <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n)] <span style="color:#007020;font-weight:bold">for</span> _ <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(m)]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> pos[<span style="color:#007020">ord</span>(key[<span style="color:#40a070">0</span>]) <span style="color:#666">-</span> <span style="color:#007020">ord</span>(<span style="color:#4070a0">&#39;a&#39;</span>)]:
+</span></span><span style="display:flex;"><span>            dp[<span style="color:#40a070">0</span>][i] <span style="color:#666">=</span> <span style="color:#007020">min</span>(i, n <span style="color:#666">-</span> i) <span style="color:#666">+</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#40a070">1</span>, m):
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> j <span style="color:#007020;font-weight:bold">in</span> pos[<span style="color:#007020">ord</span>(key[i]) <span style="color:#666">-</span> <span style="color:#007020">ord</span>(<span style="color:#4070a0">&#39;a&#39;</span>)]:
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">for</span> k <span style="color:#007020;font-weight:bold">in</span> pos[<span style="color:#007020">ord</span>(key[i <span style="color:#666">-</span> <span style="color:#40a070">1</span>]) <span style="color:#666">-</span> <span style="color:#007020">ord</span>(<span style="color:#4070a0">&#39;a&#39;</span>)]:
+</span></span><span style="display:flex;"><span>                    dp[i][j] <span style="color:#666">=</span> <span style="color:#007020">min</span>(dp[i][j], dp[i <span style="color:#666">-</span> <span style="color:#40a070">1</span>][k] <span style="color:#666">+</span> <span style="color:#007020">min</span>(<span style="color:#007020">abs</span>(j <span style="color:#666">-</span> k), n <span style="color:#666">-</span> <span style="color:#007020">abs</span>(j <span style="color:#666">-</span> k)) <span style="color:#666">+</span> <span style="color:#40a070">1</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> <span style="color:#007020">min</span>(dp[m <span style="color:#666">-</span> <span style="color:#40a070">1</span>])
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

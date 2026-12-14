@@ -1,0 +1,89 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>信息安全数学基础 第六章 有限域 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/math/finite-fields/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="一个有限域有多少个元素？从素域和不可约多项式出发，整理有限域的阶、特征和构造。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1><span class="series-name">信息安全数学基础</span>第六章 有限域</h1>
+    <div class="meta">
+      <time datetime="2023-11-03">2023.11.03</time>
+      
+      
+      <a href="/tags/abstract-algebra/"># 抽象代数</a><a href="/tags/finite-fields/"># 有限域</a>
+    </div>
+    <p class="abstract">一个有限域有多少个元素？从素域和不可约多项式出发，整理有限域的阶、特征和构造。</p>
+    <div class="prose"><h2 id="非零元素与本原元">非零元素与本原元</h2>
+<ol>
+<li>当 $p$ 是素数时，模 $p$ 剩余类集合构成 $p$ 阶有限域 $\mathrm{GF}(p)=\{\overline0,\overline1,\overline2,\cdots,\overline{p-1}\}$
+<ul>
+<li>$q$ 阶有限域 $\mathrm{GF}(q)$ 的所有非零元构成 $q-1$ 阶乘法交换群 $G=\mathrm{GF}(q)\setminus\{0\}$
+<ul>
+<li>$o(a)=n$ 是使 $a^n=1$  的最小正整数</li>
+<li>$n$ 阶循环群 $\langle a \rangle=\{a^0,a^1,a^2,\dots,a^{n-1}\}$</li>
+<li>$\forall a \in G, a^{q-1}=1$</li>
+<li>$\forall a \in F,a^q=a,a^q-a=0$</li>
+<li>$\mathrm{GF}(q)=\{x|x^q-x=0\}$</li>
+<li>$o(a)=q-1,a$ 称为本原域元素，简称本原元</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>有限域中一定含有本原元
+<ul>
+<li>本原元 $a,o(a)=q-1,1 \leq n \leq q-1,(n,q-1)=1 \implies o(a^n)=q-1,a^n$ 也是本原元</li>
+<li>$\mathrm{GF}(q)$ 中有 $\varphi(q-1)$ 个本原元</li>
+</ul>
+</li>
+</ol>
+<h2 id="特征与素域">特征与素域</h2>
+<ol>
+<li>
+<p>在无零因子环中，所有非零元的加法阶都相等。域的特征要么是 0，要么是一个素数。有限域中，单位元的加法阶有限，所以特征一定是素数。</p>
+</li>
+<li>
+<p>不含更小子域的域叫作素域。特征为 $p$ 的域中，由 $0,1,\ldots,(p-1)\cdot1$ 构成的子域同构于 $\mathrm{GF}(p)$。</p>
+</li>
+</ol>
+<h2 id="有限域的构造">有限域的构造</h2>
+<ol>
+<li>有限域的阶必为其特征之幂。$Char(\mathrm{GF}(p^m))=p,o(\mathrm{GF}(p^m))=p^m$</li>
+<li>如果 $f(x)$ 是 $\mathrm{GF}(p)$ 上的 $m$ 次首一不可约多项式，则 $\mathrm{GF}(p)[x]\ mod \ f(x)$ 构成 $p^m$ 阶有限域 $\mathrm{GF}(p^m)$</li>
+<li>任意两个阶为 $p^m$ 的有限域都同构。</li>
+</ol>
+</div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

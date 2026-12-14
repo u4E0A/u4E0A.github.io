@@ -1,0 +1,265 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>信息安全数学基础 第四章 环与域 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/math/rings-and-fields/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="从加法和乘法各自满足的条件入手，区分环、整环、除环和域，再看理想与商环。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1><span class="series-name">信息安全数学基础</span>第四章 环与域</h1>
+    <div class="meta">
+      <time datetime="2023-11-03">2023.11.03</time>
+      
+      
+      <a href="/tags/abstract-algebra/"># 抽象代数</a><a href="/tags/ring-theory/"># 环论</a>
+    </div>
+    <p class="abstract">从加法和乘法各自满足的条件入手，区分环、整环、除环和域，再看理想与商环。</p>
+    <div class="prose"><h2 id="环的运算">环的运算</h2>
+<ol>
+<li>
+<p>环</p>
+<ul>
+<li>对 $+$ 交换群</li>
+<li>对 $\cdot$ 满足结合律 $(a\cdot b)\cdot c=a\cdot (b\cdot c)$</li>
+<li>$\cdot$ 对 $+$ 满足左右分配律 $a\cdot (b+c)=a\cdot b+a\cdot c,(b+c)\cdot a=b\cdot a+c\cdot a$</li>
+</ul>
+</li>
+<li>
+<p>环 $R$ 性质，$a,b \in R ,m,n \in Z^+,ma=a+a+\cdots+a,a^m=a \cdot a\cdot \ \cdots \ \cdot a$</p>
+<ul>
+<li>$a\cdot 0=0\cdot a=0$</li>
+<li>$a \cdot (-b)=(-a)\cdot b=-(ab)$</li>
+<li>$n(a+b)=na+nb$</li>
+<li>$m(ab)=(ma)b=a(mb)$</li>
+<li>$a^ma^n=a^{(m+n)}$</li>
+<li>$(a^m)^n=a^{mn}$</li>
+<li>环中一定有零元素（加法群单位元）</li>
+</ul>
+</li>
+<li>
+<p>$\forall a \in R,1_R \cdot a=a \cdot 1_R=a \implies$ 有单位元环</p>
+<ul>
+<li>$1_R$ 单位元</li>
+<li>$0_R$ 零元素</li>
+<li>$-a$ 负元</li>
+<li>$\exists b \in R,ab=ba=1,a$ 可逆元</li>
+<li>$0_R$ 无逆元</li>
+<li>环中并不一定所有的非零元都有逆元，如 $Z$</li>
+<li>乘法可逆元一定不是左、右零因子</li>
+</ul>
+</li>
+<li>
+<p>$\forall a,b \in R, a\cdot b=b\cdot a \implies$ 交换环</p>
+</li>
+</ol>
+<h2 id="常见的环与零因子">常见的环与零因子</h2>
+<ol>
+<li>
+<p>全体整数关于数的普通加法和乘法构成一个环，称为<strong>整数</strong>环 $Z$</p>
+</li>
+<li>
+<p>有理数、实数和复数在通常的加法和乘法下分别构成环 $\mathbb Q$、$\mathbb R$ 和 $\mathbb C$。</p>
+</li>
+<li>
+<p>$\forall [a],[b] \in Z/mZ,[a]+[b]=[a+b],[a][b]=[ab],Z/mZ$ 为模 $m$ 的剩余类环</p>
+</li>
+<li>
+<p>$\exists a,b \in R,a\neq 0,b\neq 0,ab=0 \implies$ 有零因子环，反之无零因子环</p>
+<ul>
+<li>$a$ 左零因子</li>
+<li>$b$ 右零因子</li>
+<li>$Z,Q,R,C$ 无零因子环</li>
+<li>合数 $n,Z_n$ 有零因子环</li>
+</ul>
+</li>
+<li>
+<p>无零因子环 $R,a,b,c \in R ,a\neq 0$</p>
+<ul>
+<li>$ab=ac \implies b=c$</li>
+<li>$ba=ca \implies b=c$</li>
+<li>若一个环里消去律成立 $\implies$ 无零因子环</li>
+<li>$R$ 中非零元的加法阶相等，这个加法阶或者是 $\infty$，或者是个素数 $p$。</li>
+</ul>
+</li>
+</ol>
+<h2 id="特征整环除环与域">特征、整环、除环与域</h2>
+<ol>
+<li>
+<p>有单位元的非零环 $R$ 的特征是使 $n\cdot 1_R=0$ 成立的最小正整数 $n$。如果这样的正整数不存在，就记 $\operatorname{char} R=0$。</p>
+</li>
+<li>
+<p>有单位元、无零因子、交换环 $\implies$ 整环</p>
+</li>
+<li>
+<p>有单位元、至少包含一个不等于零的元、每一个不等于零的元有一个逆元 $\implies$ 除环</p>
+<ul>
+<li>无零因子环</li>
+<li>非零环 $R,R^*=\{a\in R | a \neq 0\},R$ 是除环 $\iff(R^*,\cdot)$ 是群</li>
+<li>除环 $R,\forall a ,b \in R,a\neq 0,ax=b,ya=b$ 都有唯一解</li>
+</ul>
+</li>
+<li>
+<p>至少含有两个元素、无零因子、有限环 $\implies $ 除环</p>
+</li>
+<li>
+<p>有单位元、至少包含一个不等于零的元、每一个不等于零的元有一个逆元、交换环 $\implies$ 域</p>
+<ul>
+<li>有限整环是域</li>
+<li>$p\in P \iff Z_p=Z/pZ$ 是域</li>
+</ul>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>环</th>
+<th>加法$+$</th>
+<th>乘法$\cdot$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>环</td>
+<td>交换群</td>
+<td>结合律</td>
+</tr>
+<tr>
+<td>整环</td>
+<td>交换群</td>
+<td>结合律、单位元、无零因子、交换律</td>
+</tr>
+<tr>
+<td>除环</td>
+<td>交换群</td>
+<td>非零元构成群</td>
+</tr>
+<tr>
+<td>域</td>
+<td>交换群</td>
+<td>交换群：结合律、单位元、非零有逆（必无零因子）、交换律</td>
+</tr>
+</tbody>
+</table>
+<h2 id="子环理想与同态">子环、理想与同态</h2>
+<ol>
+<li>
+<p>环 $R$，非空子集 $S$</p>
+<ul>
+<li>$\forall a,b \in S,a-b \in S,ab\in S \iff S$ 是 $R$ 的子环</li>
+<li>$\forall b \neq 0 ,a \in S,a-b \in S,ab^{-1} \in S \iff S$ 是 $R$ 子除环</li>
+</ul>
+</li>
+<li>
+<p>环 $R$，非空子集 $I,\forall r\in R, \forall a,b \in I,a-b\in I,ar \in I,ra \in I \iff I \lhd R,I$ 是 $R$ 的理想</p>
+<ul>
+<li>理想一定是子环，反之未必</li>
+<li>$\{0\}$ 和 $R$ 都是理想，分别称之为零理想和单位理想，统称平凡理想</li>
+<li>除环仅有平凡理想</li>
+</ul>
+</li>
+<li>
+<p>设两个环之间有满同态（有单位元时要求保持单位元） $f:R \to R^\prime,\forall a,b \in R$</p>
+<ul>
+<li>$f(a+b)=f(a)\oplus f(b)$</li>
+<li>$f(a \cdot b)=f(a)\circ f(b)$</li>
+<li>$0_R \implies 0_{R^\prime}=f(0_R)$</li>
+<li>$f(-a)=\ominus f(a)$</li>
+<li>$\exists 1_R \implies 1_{R^\prime}=f(1_R)$</li>
+<li>$S$ 是 $R$ 的子环 $\implies$ $f(S)$ 是 $R^\prime =f(R)$ 的子环</li>
+<li>$S^\prime$ 是 $R^\prime$ 的子环 $\implies$ $S=f^{-1}(S^\prime)=\{a \in R|f(a)\in S^\prime\}$ 是 $R$ 的子环</li>
+<li>$R$ 有单位元，$c \in R$ 可逆 $\implies c^\prime=f(c)$ 可逆，${c^\prime}^{-1}=f(c^{-1})$</li>
+<li>$R$ 是交换环 $\implies f(R)$ 是交换环</li>
+<li>同态 $f$ 的核 $\ker(f)=f^{-1}(0_{R^\prime})$</li>
+<li>$\ker(f)$ 是 $R$ 加法群的子群</li>
+<li>$\ker(f)=\{0_R\} \iff f$ 是单同态</li>
+<li>核 $\ker(f)$ 是子环，也是 $R$ 的理想</li>
+</ul>
+</li>
+<li>
+<p>环 $R,R^\prime,R \cong R^\prime$</p>
+<ul>
+<li>$R$ 是整环 $\iff R^\prime$ 是整环</li>
+<li>$R$ 是除环 $\iff R^\prime$ 是除环</li>
+<li>$R$ 是域 $\iff R^\prime$ 是域</li>
+</ul>
+</li>
+</ol>
+<h2 id="主理想与商环">主理想与商环</h2>
+<ol>
+<li>
+<p>非空子集 $T \subseteq R ,\langle T \rangle= \underset{T \subseteq I,I\lhd R}{\cap}I$ 是 $R$ 中包含 $T$ 的最小理想</p>
+<ul>
+<li>特别地，若 $T=\{a\}$，则简记主理想 $\langle T \rangle = \langle a \rangle$ 称为由 $a$ 生成的主理想</li>
+<li>$R$ 是交换环 $, \langle a \rangle=\{sa+na| \forall s \in R,\forall n \in Z\}$</li>
+<li>$R$ 有单位元 $, \langle a \rangle=\{x_1ay_1+\cdots +x_may_m |\forall x_i,y_i \in R,\forall m \in N \}$</li>
+<li>$R$ 是有单位元交换环 $, \langle a \rangle=\{ra | \forall r \in R\}=aR=Ra$</li>
+<li>$Z$ 的理想一定是主理想</li>
+<li>$\langle n \rangle$ 是 $\langle m \rangle$ 的子理想 $\iff m|n$</li>
+</ul>
+</li>
+<li>
+<p>环 $R,I\lhd R,R/I=\{x+I|x\in R\},[A]=a+I$</p>
+<ul>
+<li>$R/I$ 中乘法为 $[X][Y]=[XY]=xy+I$</li>
+<li>$R/I$ 构成环，称为商环（剩余类环）</li>
+<li>存在满同态 $\pi:R \to R/I$</li>
+</ul>
+</li>
+<li>
+<p><strong>环同态基本定理</strong>。设 $f:R\to R^\prime$ 为环同态。核 $\\ker f$ 是 $R$ 的理想，且 $R/\\ker f\cong f(R)$。若 $f$ 是满射，则商环与 $R^\prime$ 同构。</p>
+</li>
+</ol>
+<h2 id="素理想与极大理想">素理想与极大理想</h2>
+<ol>
+<li>
+<p>设 $R$ 是有单位元的交换环，$I$ 是真理想。若 $ab\in I$ 总能推出 $a\in I$ 或 $b\in I$，则称 $I$ 为素理想。</p>
+</li>
+<li>
+<p>若真理想 $M$ 与整个环 $R$ 之间不存在严格包含 $M$ 的其他真理想，则称 $M$ 为极大理想。</p>
+</li>
+<li>
+<p>有单位元交换环 $R$</p>
+<ul>
+<li>$M$  是 $R$ 的极大理想 $\iff R/M$ 是域</li>
+<li>$P$  是 $R$ 的素理想 $\iff R/P$ 是整环</li>
+</ul>
+</li>
+<li>
+<p>对于每一个整环 $R$，一定存在一个域 $Q$，使得 $R$ 是 $Q$ 的子环</p>
+</li>
+</ol>
+</div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>倍增 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/binary-lifting/</link>
+    <description>Recent content in 倍增 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 07 Apr 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/binary-lifting/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>力扣 1483 树节点的第 K 个祖先</title>
+      <link>https://u4e0a.github.io/leetcode/1483/</link>
+      <pubDate>Sun, 07 Apr 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/1483/</guid>
+      <description>题目 给你一棵树，树上有 n 个节点，按从 0 到 n-1 编号。树以父节点数组的形式给出，其中 parent[i] 是节点 i 的父节点。树的根节点是编号为 0 的节点。 树节点的第 k 个祖先节点是从该节点到</description>
+    </item>
+    
+  </channel>
+</rss>

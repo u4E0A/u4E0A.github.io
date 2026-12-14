@@ -1,0 +1,117 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 2171 拿出最少数目的魔法豆 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/2171/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="选定非空袋子最后剩下的豆子数后，能保留的豆子总量也就确定了。排序后只需枚举每个后缀的起点。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 2171 拿出最少数目的魔法豆</h1>
+    <div class="meta">
+      <time datetime="2024-01-18">2024.01.18</time>
+      <a href="https://leetcode.cn/problems/removing-minimum-number-of-magic-beans/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/removing-minimum-number-of-magic-beans/solutions/1270306/na-chu-zui-shao-shu-mu-de-mo-fa-dou-by-l-dhsl/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/greedy/"># 贪心</a><a href="/tags/sorting/"># 排序</a><a href="/tags/math/"># 数学</a>
+    </div>
+    <p class="abstract">选定非空袋子最后剩下的豆子数后，能保留的豆子总量也就确定了。排序后只需枚举每个后缀的起点。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给定一个 正整数 数组 <code>beans</code>，其中每个整数表示一个袋子里装的魔法豆的数目。</p>
+<p>请你从每个袋子中 拿出 一些豆子（也可以 不拿出），使得剩下的 非空 袋子中（即 至少还有一颗 魔法豆的袋子）魔法豆的数目 相等。一旦把魔法豆从袋子中取出，你不能再将它放到任何袋子中。</p>
+<p>请返回你需要拿出魔法豆的 最少数目。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：beans = [4,1,6,5]
+</span></span><span style="display:flex;"><span>输出：4
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>- 我们从有 1 个魔法豆的袋子中拿出 1 颗魔法豆。
+</span></span><span style="display:flex;"><span>  剩下袋子中魔法豆的数目为：[4,0,6,5]
+</span></span><span style="display:flex;"><span>- 然后我们从有 6 个魔法豆的袋子中拿出 2 个魔法豆。
+</span></span><span style="display:flex;"><span>  剩下袋子中魔法豆的数目为：[4,0,4,5]
+</span></span><span style="display:flex;"><span>- 然后我们从有 5 个魔法豆的袋子中拿出 1 个魔法豆。
+</span></span><span style="display:flex;"><span>  剩下袋子中魔法豆的数目为：[4,0,4,4]
+</span></span><span style="display:flex;"><span>总共拿出了 1 + 2 + 1 = 4 个魔法豆，剩下非空袋子中魔法豆的数目相等。
+</span></span><span style="display:flex;"><span>没有比取出 4 个魔法豆更少的方案。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：beans = [2,10,3,2]
+</span></span><span style="display:flex;"><span>输出：7
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>- 我们从有 2 个魔法豆的其中一个袋子中拿出 2 个魔法豆。
+</span></span><span style="display:flex;"><span>  剩下袋子中魔法豆的数目为：[0,10,3,2]
+</span></span><span style="display:flex;"><span>- 然后我们从另一个有 2 个魔法豆的袋子中拿出 2 个魔法豆。
+</span></span><span style="display:flex;"><span>  剩下袋子中魔法豆的数目为：[0,10,3,0]
+</span></span><span style="display:flex;"><span>- 然后我们从有 3 个魔法豆的袋子中拿出 3 个魔法豆。
+</span></span><span style="display:flex;"><span>  剩下袋子中魔法豆的数目为：[0,10,0,0]
+</span></span><span style="display:flex;"><span>总共拿出了 2 + 2 + 3 = 7 个魔法豆，剩下非空袋子中魔法豆的数目相等。
+</span></span><span style="display:flex;"><span>没有比取出 7 个魔法豆更少的方案。
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>1 &lt;= beans.length &lt;= 10^5</code></li>
+<li><code>1 &lt;= beans[i] &lt;= 10^5</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<p>假设最后每个非空袋子里有 $x$ 颗豆子。少于 $x$ 的袋子只能清空，其他袋子都可以保留 $x$ 颗。</p>
+<h3 id="为什么只需要枚举原来的数量">为什么只需要枚举原来的数量？</h3>
+<p>如果没有袋子正好装了 $x$ 颗，就把 $x$ 提高到所有保留袋子中最小的原始数量。要清空的袋子没有变化，每个非空袋子却能多留一些豆子。最优解因此一定可以从原数组里选出目标值。</p>
+<h3 id="排序后枚举后缀">排序后枚举后缀</h3>
+<p>将数组从小到大排序。选择下标 $i$ 作为第一个保留的袋子，后面共有 $n-i$ 个袋子都可以留下 $beans[i]$ 颗豆子。若有重复值，枚举到它第一次出现的位置时，保留的袋子最多。</p>
+<p>$$
+\min_{0\le i&lt;n}\bigl(\mathrm{total}-beans[i](n-i)\bigr)
+$$</p>
+<p>排序需要 $O(n\log n)$ 时间，之后只需线性扫描一次。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.util.*</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#902000">long</span> <span style="color:#06287e">minimumRemoval</span><span style="color:#666">(</span><span style="color:#902000">int</span><span style="color:#666">[]</span> beans<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> n <span style="color:#666">=</span> beans<span style="color:#666">.</span><span style="color:#4070a0">length</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        Arrays<span style="color:#666">.</span><span style="color:#4070a0">sort</span><span style="color:#666">(</span>beans<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">long</span> total <span style="color:#666">=</span> 0<span style="color:#666">;</span> <span style="color:#60a0b0;font-style:italic">// 豆子总数
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            total <span style="color:#666">+=</span> beans<span style="color:#666">[</span>i<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">long</span> res <span style="color:#666">=</span> total<span style="color:#666">;</span> <span style="color:#60a0b0;font-style:italic">// 最少需要移除的豆子数
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            res <span style="color:#666">=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">min</span><span style="color:#666">(</span>res<span style="color:#666">,</span> total <span style="color:#666">-</span> <span style="color:#666">(</span><span style="color:#902000">long</span><span style="color:#666">)</span> beans<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">*</span> <span style="color:#666">(</span>n <span style="color:#666">-</span> i<span style="color:#666">));</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> res<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div><h2 id="实现细节">实现细节</h2>
+<p>总数和乘积都可能超过 32 位整数的范围。Java 中要在乘法之前把一个因子转成 <code>long</code>，避免乘完再转换时已经溢出。</p>
+</div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

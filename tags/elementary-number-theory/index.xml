@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>初等数论 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/elementary-number-theory/</link>
+    <description>Recent content in 初等数论 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 03 Nov 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/elementary-number-theory/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>信息安全数学基础 第一章 整除</title>
+      <link>https://u4e0a.github.io/math/divisibility/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/divisibility/</guid>
+      <description>整除与带余除法 $\forall a,b,c \in Z$ $a|b,b|c \implies a|c$ $a|b,a|c \iff \forall x,y \in Z ,a|bx+cy$ $m\neq 0 ,a|b \iff ma|mb$ $a|b,b|a \implies a=\pm b$ 带余除法。给定整数 $a,b$，若 $a\ne0$，则存在唯一的一对整数 $q,r$，使得 $b=aq+r$ 且 $0\le r&amp;lt;</description>
+    </item>
+    
+    <item>
+      <title>信息安全数学基础 第二章 同余</title>
+      <link>https://u4e0a.github.io/math/congruences/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/congruences/</guid>
+      <description>同余的定义与运算 $a\equiv b(mod \ m) \iff \exists k \in Z ,a=km+b$ $a=k_1m+r_1,b=k_2m+r_2,0\leq r_1 &amp;lt;m,0\leq r_2 &amp;lt;m,a\equiv b(mod \ m ) \iff r_1=r_2$ $\exists a,b,c,m \in Z^+$ 自反性：$a\equiv a (mod \ m)$ 对称性：$a\equiv b(mod \ m)\implies b\equiv a (mod \ m)$ 传递性：$a\equi</description>
+    </item>
+    
+  </channel>
+</rss>

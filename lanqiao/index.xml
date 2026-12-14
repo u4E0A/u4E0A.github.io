@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>蓝桥杯 on u4E0A</title>
+    <link>https://u4e0a.github.io/lanqiao/</link>
+    <description>Recent content in 蓝桥杯 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 06 Apr 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/lanqiao/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>蓝桥杯 835 盾神与格子游戏</title>
+      <link>https://u4e0a.github.io/lanqiao/835/</link>
+      <pubDate>Thu, 06 Apr 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/835/</guid>
+      <description>题目 一枚石子放在第 $n$ 格。两人轮流从给定的 $m$ 种步长中任选一种，将石子向前移动，移出棋盘的人获胜。输出能保证获胜的最小首步，若先手必败则输出 poor dun。输入首行为 $n</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 2 最大最小公倍数</title>
+      <link>https://u4e0a.github.io/lanqiao/2/</link>
+      <pubDate>Thu, 23 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/2/</guid>
+      <description>题目 给定正整数 $N\le10^6$，从 1 到 $N$ 中选三个数，求它们的最小公倍数能达到的最大值。 输入输出样例 输入 9 输出 504 题解 先从最大的三个数往下试。相邻两数一定互素，</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 3 K 好数</title>
+      <link>https://u4e0a.github.io/lanqiao/3/</link>
+      <pubDate>Thu, 23 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/3/</guid>
+      <description>题目 求恰有 $L$ 位的 $K$ 进制数中，有多少个满足任意相邻两位之差的绝对值都不等于 1。输入 $K,L$，均不超过 100。答案对 $10^9+7$ 取模。 输入输出样例 输入 4 2 输出 7 题解 用 dp[i][j] 表示</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 857 完全背包问题</title>
+      <link>https://u4e0a.github.io/lanqiao/857/</link>
+      <pubDate>Tue, 21 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/857/</guid>
+      <description>题目 背包容量为 $M$，有 $N$ 种物品。每种物品可以取任意件，求总体积不超过 $M$ 的最大总价值。输入首行为 $N,M$，随后每行是体积 $w_i$ 和价值 $v_i$，$N,M\le10</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 839 B 君的希望</title>
+      <link>https://u4e0a.github.io/lanqiao/839/</link>
+      <pubDate>Thu, 16 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/839/</guid>
+      <description>题目 按给定顺序选出尽可能多的山，要求每座都比前一座高。第一行给出山的数量和最大高度，第二行给出各座山的高度。山的数量不超过 1000，高度不超过 8848。 输入输出</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 964 筛法</title>
+      <link>https://u4e0a.github.io/lanqiao/964/</link>
+      <pubDate>Sat, 11 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/964/</guid>
+      <description>题目 给定 $n\le500000$，依次输出从 1 到 $n$ 的欧拉函数值，每行一个。 输入输出样例 输入 2 输出 1 1 题解 设 $p_1,\ldots,p_r$ 是 $n$ 的不同质因子，则 $$ \varphi(n)=n\prod_{i=1}^{r}\left(1-\frac{1}{p_i}\right) $$ 用线性筛时，从小到大枚举质</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 981 过河马</title>
+      <link>https://u4e0a.github.io/lanqiao/981/</link>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/981/</guid>
+      <description>题目 在 $n\times m$ 的棋盘上，马从左下角跳到右上角，每步必须向上。输入行数和列数，二者均不超过 100。输出路径数对 $10^9+7$ 取模的结果。 输入输出样例 输入 4 4 输出 2 题解 把左下角记作</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 999 数的潜能</title>
+      <link>https://u4e0a.github.io/lanqiao/999/</link>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/999/</guid>
+      <description>题目 把正整数 $N$ 拆成若干正整数之和，求这些数的最大乘积对 5218 取模的结果。允许只取一项，$1\le N&amp;lt;10^{18}$。 输入输出样例 输入 10 输出 36 题解 先列出几个小</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 1001 跳马</title>
+      <link>https://u4e0a.github.io/lanqiao/1001/</link>
+      <pubDate>Wed, 08 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/1001/</guid>
+      <description>题目 在 $8\times8$ 的棋盘上，马从 $(a,b)$ 跳到 $(c,d)$ 最少需要几步？输入四个坐标，范围均为 1 到 8。若无法到达，输出 -1。 输入输出样例 输入 1 1 2 3 输出 1 题解 我最初想从位移方程入手，但每一</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 1006 拿金币</title>
+      <link>https://u4e0a.github.io/lanqiao/1006/</link>
+      <pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/1006/</guid>
+      <description>题目 从 $n\times n$ 方格的左上角出发，每次向右或向下走一格，求走到右下角最多能拿多少金币。输入先给出 $n\le1000$，再给出每格的金币数，均为不超过 1000 的正整数。 输入输</description>
+    </item>
+    
+  </channel>
+</rss>

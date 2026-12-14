@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>椭圆曲线 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/elliptic-curves/</link>
+    <description>Recent content in 椭圆曲线 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 03 Nov 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/elliptic-curves/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>信息安全数学基础 第七章 椭圆曲线</title>
+      <link>https://u4e0a.github.io/math/elliptic-curves/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/elliptic-curves/</guid>
+      <description>曲线方程与点的加法 设 $p&amp;gt;3$ 为素数。取 $a,b\in \mathrm{GF}(p)$，满足 $4a^3+27b^2\not\equiv0\pmod p$。曲线的短 Weierstrass 方程为 $$ E={(x,y)\in \mathrm{GF}(p)^2 : y^2=x^3+ax+b}\cup{O} $$ 单位元，无穷远点 $O$ 逆元，$(x,-y)$ $\mathrm{GF}(p)$ 上椭圆曲线的</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,158 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 2386 找出数组的第 K 大和 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/2386/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="从所有正数的和出发，每放弃一个正数或选入一个负数，都会损失它的绝对值。第 k 大的和对应第 k 小的损失。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 2386 找出数组的第 K 大和</h1>
+    <div class="meta">
+      <time datetime="2024-03-09">2024.03.09</time>
+      <a href="https://leetcode.cn/problems/find-the-k-sum-of-an-array/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/find-the-k-sum-of-an-array/solutions/2668280/zhao-chu-shu-zu-de-di-k-da-he-by-leetcod-z5kq/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/array/"># 数组</a><a href="/tags/sorting/"># 排序</a><a href="/tags/heap/"># 堆（优先队列）</a>
+    </div>
+    <p class="abstract">从所有正数的和出发，每放弃一个正数或选入一个负数，都会损失它的绝对值。第 k 大的和对应第 k 小的损失。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给你一个整数数组 <code>nums</code> 和一个 正 整数 <code>k</code>。你可以选择数组的任一 子序列 并且对其全部元素求和。</p>
+<p>数组的 第 k 大和 定义为：可以获得的第 <code>k</code> 个 最大 子序列和（子序列和允许出现重复）</p>
+<p>返回数组的 第 k 大和。</p>
+<p>子序列是一个可以由其他数组删除某些或不删除元素排生而来的数组，且派生过程不改变剩余元素的顺序。</p>
+<p>注意：空子序列的和视作 <code>0</code>。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：nums = [2,4,-2], k = 5
+</span></span><span style="display:flex;"><span>输出：2
+</span></span><span style="display:flex;"><span>解释：所有可能获得的子序列和列出如下，按递减顺序排列：
+</span></span><span style="display:flex;"><span>- 6、4、4、2、2、0、0、-2
+</span></span><span style="display:flex;"><span>数组的第 5 大和是 2。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：nums = [1,-2,3,4,-10,12], k = 16
+</span></span><span style="display:flex;"><span>输出：10
+</span></span><span style="display:flex;"><span>解释：数组的第 16 大和是 10。
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>n == nums.length</code></li>
+<li><code>1 &lt;= n &lt;= 10^5</code></li>
+<li><code>-10^9 &lt;= nums[i] &lt;= 10^9</code></li>
+<li><code>1 &lt;= k &lt;= min(2000, 2^n)</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<h3 id="方法一--优先队列">方法一 · 优先队列</h3>
+<p>设正数之和为 $S$。对每个非负数，可以选它或者放弃它。对每个负数，可以跳过它或者选入它。两种改变都会让总和减少这个数的绝对值。这样，原问题的每个子序列都对应一个按下标选择的损失集合，和相同的不同集合也要分别计数。</p>
+<p>把绝对值从小到大排成数组 $a$。空集的损失为 0，排在第一位。从 $(a_0,0)$ 开始，用小根堆保存损失和 $t$ 以及最后选中的下标 $i$。若 $i+1$ 存在，每次弹出后生成两种选择。</p>
+<ul>
+<li>追加下一项，得到 $(t+a_{i+1},i+1)$。</li>
+<li>用下一项替代最后一项，得到 $(t-a_i+a_{i+1},i+1)$。</li>
+</ul>
+<p>每个非空集合都有唯一的生成路径。看它是否含有倒数第二个可用下标，就能倒推出上一步用了哪种操作。弹出 $k-1$ 次后，答案为 $S-t$。当 $k=1$ 时直接返回 $S$。</p>
+<h3 id="方法二--二分">方法二 · 二分</h3>
+<p>对于问题：给定 $n$ 个按升序排列的非负整数序列 $a_0, a_1, \cdots, a_{n-1}$，找出第 $k$ 个最小的子序列和。除了使用堆，我们还可以使用二分算法来解决。记 $\textit{total}_2$ 为非负数序列的和，令 $\textit{left} = 0, \textit{right} = \textit{total}_2$，那么在区间 $[\textit{left}, \textit{right}]$ 进行二分搜索。</p>
+<p>令当前搜索的值为 $\textit{mid} = \lfloor \frac{(\textit{left} + \textit{right})}{2} \rfloor$，令 $\textit{cnt}$ 为和小于等于 $\textit{mid}$ 的非空子序列的个数，求解 $\textit{cnt}$ 可以使用深度优先搜索，假设当前搜索到第 $i$ 个元素，前面已选中的元素和为 $t$：</p>
+<ul>
+<li>
+<p>如果 $\textit{cnt} \ge k - 1$ 或 $t + a_i \gt \textit{mid}$，那么说明后续的搜索不必要，直接返回。</p>
+</li>
+<li>
+<p>否则， $t + a_i$ 即对应以 $a_i$ 为最后一个元素的子序列和，将 $\textit{cnt}$ 加一，然后同时对 $(i + 1, t + a_i)$ 和 $(i + 1, t)$ 进行搜索。</p>
+</li>
+</ul>
+<p>最后，如果 $\textit{cnt} \ge k - 1$，令 $\textit{right} = \textit{mid} - 1$，否则令 $\textit{left} = \textit{mid} + 1$。当 $\textit{left} \gt \textit{right}$ 时，$\textit{left}$ 即为第 $k$ 个最小的子序列和。最后用 $S$ 减去这个值。</p>
+<h2 id="代码">代码</h2>
+<h3 id="方法一--优先队列-1">方法一 · 优先队列</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">heapq</span> <span style="color:#007020;font-weight:bold">import</span> heappop, heappush
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">kSum</span>(self, nums: List[<span style="color:#007020">int</span>], k: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        n <span style="color:#666">=</span> <span style="color:#007020">len</span>(nums)
+</span></span><span style="display:flex;"><span>        total <span style="color:#666">=</span> <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n):
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> nums[i] <span style="color:#666">&gt;=</span> <span style="color:#40a070">0</span>:
+</span></span><span style="display:flex;"><span>                total <span style="color:#666">+=</span> nums[i]
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">else</span>:
+</span></span><span style="display:flex;"><span>                nums[i] <span style="color:#666">=</span> <span style="color:#666">-</span>nums[i]
+</span></span><span style="display:flex;"><span>        nums<span style="color:#666">.</span>sort()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ret <span style="color:#666">=</span> <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>        pq <span style="color:#666">=</span> [(nums[<span style="color:#40a070">0</span>], <span style="color:#40a070">0</span>)]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> j <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#40a070">2</span>, k <span style="color:#666">+</span> <span style="color:#40a070">1</span>):
+</span></span><span style="display:flex;"><span>            t, i <span style="color:#666">=</span> heappop(pq)
+</span></span><span style="display:flex;"><span>            ret <span style="color:#666">=</span> t
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> i <span style="color:#666">==</span> n <span style="color:#666">-</span> <span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">continue</span>
+</span></span><span style="display:flex;"><span>            heappush(pq, (t <span style="color:#666">+</span> nums[i <span style="color:#666">+</span> <span style="color:#40a070">1</span>], i <span style="color:#666">+</span> <span style="color:#40a070">1</span>))
+</span></span><span style="display:flex;"><span>            heappush(pq, (t <span style="color:#666">-</span> nums[i] <span style="color:#666">+</span> nums[i <span style="color:#666">+</span> <span style="color:#40a070">1</span>], i <span style="color:#666">+</span> <span style="color:#40a070">1</span>))
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> total <span style="color:#666">-</span> ret
+</span></span></code></pre></div><h3 id="方法二--二分-1">方法二 · 二分</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">kSum</span>(self, nums: List[<span style="color:#007020">int</span>], k: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        n <span style="color:#666">=</span> <span style="color:#007020">len</span>(nums)
+</span></span><span style="display:flex;"><span>        total, total2 <span style="color:#666">=</span> <span style="color:#40a070">0</span>, <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n):
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> nums[i] <span style="color:#666">&gt;=</span> <span style="color:#40a070">0</span>:
+</span></span><span style="display:flex;"><span>                total <span style="color:#666">+=</span> nums[i]
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">else</span>:
+</span></span><span style="display:flex;"><span>                nums[i] <span style="color:#666">=</span> <span style="color:#666">-</span>nums[i]
+</span></span><span style="display:flex;"><span>            total2 <span style="color:#666">+=</span> nums[i]
+</span></span><span style="display:flex;"><span>        nums<span style="color:#666">.</span>sort()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        cnt <span style="color:#666">=</span> <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">dfs</span>(i: <span style="color:#007020">int</span>, t: <span style="color:#007020">int</span>, limit: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">nonlocal</span> cnt
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> i <span style="color:#666">==</span> n <span style="color:#007020;font-weight:bold">or</span> cnt <span style="color:#666">&gt;=</span> k <span style="color:#666">-</span> <span style="color:#40a070">1</span> <span style="color:#007020;font-weight:bold">or</span> t <span style="color:#666">+</span> nums[i] <span style="color:#666">&gt;</span> limit:
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">return</span>
+</span></span><span style="display:flex;"><span>            cnt <span style="color:#666">+=</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>            dfs(i <span style="color:#666">+</span> <span style="color:#40a070">1</span>, t <span style="color:#666">+</span> nums[i], limit)
+</span></span><span style="display:flex;"><span>            dfs(i <span style="color:#666">+</span> <span style="color:#40a070">1</span>, t, limit)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        left, right <span style="color:#666">=</span> <span style="color:#40a070">0</span>, total2
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">while</span> left <span style="color:#666">&lt;=</span> right:
+</span></span><span style="display:flex;"><span>            mid <span style="color:#666">=</span> (left <span style="color:#666">+</span> right) <span style="color:#666">//</span> <span style="color:#40a070">2</span>
+</span></span><span style="display:flex;"><span>            cnt <span style="color:#666">=</span> <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>            dfs(<span style="color:#40a070">0</span>, <span style="color:#40a070">0</span>, mid)
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> cnt <span style="color:#666">&gt;=</span> k <span style="color:#666">-</span> <span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>                right <span style="color:#666">=</span> mid <span style="color:#666">-</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">else</span>:
+</span></span><span style="display:flex;"><span>                left <span style="color:#666">=</span> mid <span style="color:#666">+</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> total <span style="color:#666">-</span> left
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

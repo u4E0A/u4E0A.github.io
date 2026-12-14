@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>抽象代数 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/abstract-algebra/</link>
+    <description>Recent content in 抽象代数 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 03 Nov 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/abstract-algebra/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>信息安全数学基础 第三章 群</title>
+      <link>https://u4e0a.github.io/math/groups/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/groups/</guid>
+      <description>群的定义与基本性质 群 满足结合律 $(a \circ b)\circ c=a \circ (b\circ c)$ 有单位元 $e$ 有逆元 $a^{-1}$ （运算封闭） 群 $G$ 的性质 $a\in G,e \circ a=a \circ e =a$ $\forall a \in G,\exist_{=1} b \in G,ab=ba=e$ $\forall a,b,c,ab=ac \implies b=c$ $\forall a,b \in G$ $ax=b$ 解唯一 $xa=b$ 解唯一 $\forall a,b \in G , (ab)^{-1}=b^{-1}a^{-1}$ 集合</description>
+    </item>
+    
+    <item>
+      <title>信息安全数学基础 第四章 环与域</title>
+      <link>https://u4e0a.github.io/math/rings-and-fields/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/rings-and-fields/</guid>
+      <description>环的运算 环 对 $+$ 交换群 对 $\cdot$ 满足结合律 $(a\cdot b)\cdot c=a\cdot (b\cdot c)$ $\cdot$ 对 $+$ 满足左右分配律 $a\cdot (b+c)=a\cdot b+a\cdot c,(b+c)\cdot a=b\cdot a+c\cdot a$ 环 $R$ 性质，$a,b \in R ,m,n \in Z^+,ma=a+a+\cdots+a,a^m=a \cdot a\cdot \ \cdots \ \cdot a$ $a\cdot 0=0\cdot a=0$ $a \cdot (-b)=(-a)\cdot b=-(ab)$ $n(a+b)=na+nb$ $m(ab)=(ma)b=a(mb)$ $a^ma^n=a^{(m+n)}$ $(a^m)^n=a^{mn}$ 环中一定有零元素（</description>
+    </item>
+    
+    <item>
+      <title>信息安全数学基础 第五章 多项式环</title>
+      <link>https://u4e0a.github.io/math/polynomial-rings/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/polynomial-rings/</guid>
+      <description>一元多项式与运算 $F$ 是一个域，我们称 $f(x)=a_nx^n+a_{n-1}x^{n-1}+ \cdots+a_1x+a_0(a_i \in F,n \in N)$ 是 $F$ 上的一元多项式 $x$ 是未定元 $a_n \neq 0,a_nx^n$ 为 $f(x)$ 首项 $\deg(f(x))=n$ 为 $f(x)$ 次数 首一多项式 $f(x)=1 \cdot x^n+a_{n-1}x^{n-1}+ \cdots+a_1x+a_0(a_i \in F,n \in N)$ $f(x)=a_0 \neq 0 \implies \deg(f(x))=0$ 零次多项式 多项式环 $F[x]$ 多项式</description>
+    </item>
+    
+    <item>
+      <title>信息安全数学基础 第六章 有限域</title>
+      <link>https://u4e0a.github.io/math/finite-fields/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/finite-fields/</guid>
+      <description>非零元素与本原元 当 $p$ 是素数时，模 $p$ 剩余类集合构成 $p$ 阶有限域 $\mathrm{GF}(p)={\overline0,\overline1,\overline2,\cdots,\overline{p-1}}$ $q$ 阶有限域 $\mathrm{GF}(q)$ 的所有非零元构成 $q-1$ 阶乘法交换群 $G=\mathrm{GF}(q)\setminus{0}$ $o(a)=n$ 是使 $a^n=1$ 的最小正整数 $n$ 阶循环群 $\langle a \rangle={a^0,a^1,a^2,\dots,a^{n-1}}$ $\forall a \in G, a^{q-1}=1$ $\forall a \in F,a^q=a,a^q-a=0$ $\mathrm{GF}(q)={x|x^q-x=0}$</description>
+    </item>
+    
+    <item>
+      <title>信息安全数学基础 第七章 椭圆曲线</title>
+      <link>https://u4e0a.github.io/math/elliptic-curves/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/elliptic-curves/</guid>
+      <description>曲线方程与点的加法 设 $p&amp;gt;3$ 为素数。取 $a,b\in \mathrm{GF}(p)$，满足 $4a^3+27b^2\not\equiv0\pmod p$。曲线的短 Weierstrass 方程为 $$ E={(x,y)\in \mathrm{GF}(p)^2 : y^2=x^3+ax+b}\cup{O} $$ 单位元，无穷远点 $O$ 逆元，$(x,-y)$ $\mathrm{GF}(p)$ 上椭圆曲线的</description>
+    </item>
+    
+  </channel>
+</rss>

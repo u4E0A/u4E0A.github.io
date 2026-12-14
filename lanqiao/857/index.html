@@ -1,0 +1,132 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>蓝桥杯 857 完全背包问题 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/lanqiao/857/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="同一种物品可以反复选。先枚举件数，再把重复的计算合并到当前行，最后只保留一行状态。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>蓝桥杯 857 完全背包问题</h1>
+    <div class="meta">
+      <time datetime="2023-03-21">2023.03.21</time>
+      
+      
+      <a href="/tags/dynamic-programming/"># 动态规划</a><a href="/tags/unbounded-knapsack/"># 完全背包</a>
+    </div>
+    <p class="abstract">同一种物品可以反复选。先枚举件数，再把重复的计算合并到当前行，最后只保留一行状态。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>背包容量为 $M$，有 $N$ 种物品。每种物品可以取任意件，求总体积不超过 $M$ 的最大总价值。输入首行为 $N,M$，随后每行是体积 $w_i$ 和价值 $v_i$，$N,M\le1000$。</p>
+<details>
+<summary>输入输出样例</summary>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入
+</span></span><span style="display:flex;"><span>3 20
+</span></span><span style="display:flex;"><span>15 16
+</span></span><span style="display:flex;"><span>6 6
+</span></span><span style="display:flex;"><span>7 5
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>输出
+</span></span><span style="display:flex;"><span>18
+</span></span></code></pre></div></details>
+<h2 id="题解">题解</h2>
+<p>记 $f[i][j]$ 为只考虑前 $i$ 种物品、容量上限为 $j$ 时能取得的最大价值。三种写法都在求这个最优值，区别在于怎样复用已经算过的状态。</p>
+<h3 id="写法一--枚举当前物品的件数">写法一 · 枚举当前物品的件数</h3>
+<p>拿 $k$ 件第 $i$ 种物品，剩下的容量交给前 $i-1$ 种物品。把 $k=0$ 也算上，就包含了不拿的情况。</p>
+<p>$$
+f[i][j]=\max_{0\le k\le\lfloor j/w_i\rfloor}\bigl(f[i-1][j-kw_i]+kv_i\bigr)
+$$</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> j <span style="color:#666">=</span> 0<span style="color:#666">;</span> j <span style="color:#666">&lt;=</span> M<span style="color:#666">;</span> j<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> k <span style="color:#666">=</span> 0<span style="color:#666">;</span> k <span style="color:#666">*</span> w<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">&lt;=</span> j<span style="color:#666">;</span> k<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">]</span> <span style="color:#666">=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">max</span><span style="color:#666">(</span>dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">],</span> dp<span style="color:#666">[</span>i <span style="color:#666">-</span> 1<span style="color:#666">][</span>j <span style="color:#666">-</span> k <span style="color:#666">*</span> w<span style="color:#666">[</span>i<span style="color:#666">]]</span> <span style="color:#666">+</span> k <span style="color:#666">*</span> v<span style="color:#666">[</span>i<span style="color:#666">]);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div><h3 id="写法二--在当前行再拿一件">写法二 · 在当前行再拿一件</h3>
+<p>把第一种写法中 $k\ge1$ 的选项都先拿出一件。余下的物品仍然可以包含第 $i$ 种，恰好对应当前行已经算过的 $f[i][j-w_i]$。当 $j\ge w_i$ 时，转移可以写成</p>
+<p>$$
+f[i][j]=\max\bigl(f[i-1][j],\ f[i][j-w_i]+v_i\bigr)
+$$</p>
+<p>如果容量不够，就沿用上一行的值。这样省去了枚举件数的循环，时间复杂度为 $O(NM)$。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> j <span style="color:#666">=</span> 0<span style="color:#666">;</span> j <span style="color:#666">&lt;=</span> M<span style="color:#666">;</span> j<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">]</span> <span style="color:#666">=</span> dp<span style="color:#666">[</span>i <span style="color:#666">-</span> 1<span style="color:#666">][</span>j<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>j <span style="color:#666">&gt;=</span> w<span style="color:#666">[</span>i<span style="color:#666">])</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">]</span> <span style="color:#666">=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">max</span><span style="color:#666">(</span>dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">],</span> dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j <span style="color:#666">-</span> w<span style="color:#666">[</span>i<span style="color:#666">]]</span> <span style="color:#666">+</span> v<span style="color:#666">[</span>i<span style="color:#666">]);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div><h3 id="写法三--压缩成一维数组">写法三 · 压缩成一维数组</h3>
+<p>正序扫描容量。更新 <code>dp[j]</code> 之前，它还保存着上一行的值，而较小的 <code>dp[j - w[i]]</code> 已经是当前行的值。两行就这样共用一个数组，空间复杂度降到 $O(M)$。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 1<span style="color:#666">;</span> i <span style="color:#666">&lt;=</span> N<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> j <span style="color:#666">=</span> w<span style="color:#666">[</span>i<span style="color:#666">];</span> j <span style="color:#666">&lt;=</span> M<span style="color:#666">;</span> j<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        dp<span style="color:#666">[</span>j<span style="color:#666">]</span> <span style="color:#666">=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">max</span><span style="color:#666">(</span>dp<span style="color:#666">[</span>j<span style="color:#666">],</span> dp<span style="color:#666">[</span>j <span style="color:#666">-</span> w<span style="color:#666">[</span>i<span style="color:#666">]]</span> <span style="color:#666">+</span> v<span style="color:#666">[</span>i<span style="color:#666">]);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div><p>比如只有一种体积为 2、价值为 3 的物品，容量为 4。正序更新时先得到 <code>dp[2] = 3</code>，随后得到 <code>dp[4] = 6</code>。如果倒序扫描，更新 <code>dp[4]</code> 时读到的 <code>dp[2]</code> 仍是 0，这正是 0/1 背包限制每件物品只能选一次的原因。</p>
+<p>下面的完整程序保留二维写法，便于对照下标。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.BufferedReader</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.IOException</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.InputStreamReader</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.util.StringTokenizer</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Main</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">void</span> <span style="color:#06287e">main</span><span style="color:#666">(</span>String<span style="color:#666">[]</span> args<span style="color:#666">)</span> <span style="color:#007020;font-weight:bold">throws</span> IOException <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        BufferedReader bufferedReader <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> BufferedReader<span style="color:#666">(</span><span style="color:#007020;font-weight:bold">new</span> InputStreamReader<span style="color:#666">(</span>System<span style="color:#666">.</span><span style="color:#4070a0">in</span><span style="color:#666">));</span>
+</span></span><span style="display:flex;"><span>        StringTokenizer stringTokenizer <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> StringTokenizer<span style="color:#666">(</span>bufferedReader<span style="color:#666">.</span><span style="color:#4070a0">readLine</span><span style="color:#666">());</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> N <span style="color:#666">=</span> Integer<span style="color:#666">.</span><span style="color:#4070a0">parseInt</span><span style="color:#666">(</span>stringTokenizer<span style="color:#666">.</span><span style="color:#4070a0">nextToken</span><span style="color:#666">());</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> M <span style="color:#666">=</span> Integer<span style="color:#666">.</span><span style="color:#4070a0">parseInt</span><span style="color:#666">(</span>stringTokenizer<span style="color:#666">.</span><span style="color:#4070a0">nextToken</span><span style="color:#666">());</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span><span style="color:#666">[][]</span> dp <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>N<span style="color:#666">+</span>1<span style="color:#666">][</span>M<span style="color:#666">+</span>1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span><span style="color:#666">[]</span> w <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>N<span style="color:#666">+</span>1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span><span style="color:#666">[]</span> v <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>N<span style="color:#666">+</span>1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 1<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> N<span style="color:#666">+</span>1<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            stringTokenizer <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> StringTokenizer<span style="color:#666">(</span>bufferedReader<span style="color:#666">.</span><span style="color:#4070a0">readLine</span><span style="color:#666">());</span>
+</span></span><span style="display:flex;"><span>            w<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">=</span> Integer<span style="color:#666">.</span><span style="color:#4070a0">parseInt</span><span style="color:#666">(</span>stringTokenizer<span style="color:#666">.</span><span style="color:#4070a0">nextToken</span><span style="color:#666">());</span>
+</span></span><span style="display:flex;"><span>            v<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">=</span> Integer<span style="color:#666">.</span><span style="color:#4070a0">parseInt</span><span style="color:#666">(</span>stringTokenizer<span style="color:#666">.</span><span style="color:#4070a0">nextToken</span><span style="color:#666">());</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 1<span style="color:#666">;</span> i <span style="color:#666">&lt;=</span> N<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> j <span style="color:#666">=</span> 0<span style="color:#666">;</span> j <span style="color:#666">&lt;=</span> M<span style="color:#666">;</span> j<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">]</span> <span style="color:#666">=</span> dp<span style="color:#666">[</span>i <span style="color:#666">-</span> 1<span style="color:#666">][</span>j<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>j <span style="color:#666">&gt;=</span> w<span style="color:#666">[</span>i<span style="color:#666">])</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                    dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">]</span> <span style="color:#666">=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">max</span><span style="color:#666">(</span>dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">],</span> dp<span style="color:#666">[</span>i<span style="color:#666">][</span>j <span style="color:#666">-</span> w<span style="color:#666">[</span>i<span style="color:#666">]]</span> <span style="color:#666">+</span> v<span style="color:#666">[</span>i<span style="color:#666">]);</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        System<span style="color:#666">.</span><span style="color:#4070a0">out</span><span style="color:#666">.</span><span style="color:#4070a0">print</span><span style="color:#666">(</span>dp<span style="color:#666">[</span>N<span style="color:#666">][</span>M<span style="color:#666">]);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div><h2 id="实现笔记">实现笔记</h2>
+<p>物品只在处理当前行时用到，也可以边读边更新，省去保存体积和价值的两个数组。</p>
+<p>参考 <a href="https://www.kancloud.cn/kancloud/pack/70126">第二讲 · 完全背包问题</a></p>
+</div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

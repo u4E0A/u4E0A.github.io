@@ -1,0 +1,191 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>信息安全数学基础 第五章 多项式环 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/math/polynomial-rings/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="多项式也能做带余除法。把整数中的整除与素数换成多项式的整除与不可约性，就能看清商环的构造。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1><span class="series-name">信息安全数学基础</span>第五章 多项式环</h1>
+    <div class="meta">
+      <time datetime="2023-11-03">2023.11.03</time>
+      
+      
+      <a href="/tags/abstract-algebra/"># 抽象代数</a><a href="/tags/polynomials/"># 多项式</a>
+    </div>
+    <p class="abstract">多项式也能做带余除法。把整数中的整除与素数换成多项式的整除与不可约性，就能看清商环的构造。</p>
+    <div class="prose"><h2 id="一元多项式与运算">一元多项式与运算</h2>
+<ol>
+<li>
+<p>$F$ 是一个域，我们称 $f(x)=a_nx^n+a_{n-1}x^{n-1}+ \cdots+a_1x+a_0(a_i \in F,n \in N)$ 是 $F$ 上的一元多项式</p>
+<ul>
+<li>$x$ 是未定元</li>
+<li>$a_n \neq 0,a_nx^n$ 为 $f(x)$ 首项</li>
+<li>$\deg(f(x))=n$ 为 $f(x)$ 次数</li>
+<li>首一多项式 $f(x)=1 \cdot x^n+a_{n-1}x^{n-1}+ \cdots+a_1x+a_0(a_i \in F,n \in N)$</li>
+<li>$f(x)=a_0 \neq 0 \implies \deg(f(x))=0$ 零次多项式</li>
+<li>多项式环 $F[x]$</li>
+</ul>
+</li>
+<li>
+<p>多项式环运算</p>
+<ul>
+<li>加法满足封闭性、结合律、交换律</li>
+<li>乘法满足封闭性、结合律、交换律</li>
+<li>乘法对加法满足分配律</li>
+<li>$f(x)=a_nx^n+a_{n-1}x^{n-1}+ \cdots+a_1x+a_0(a_i \in F,n \in N)$</li>
+<li>$g(x)=b_nx^n+b_{n-1}x^{n-1}+ \cdots+b_1x+b_0(b_i \in F,n \in N)$</li>
+<li>$f(x)+g(x)=(a_n+b_n)x^n+(a_{n-1}+b_{n-1})x^{n-1}+\cdots + (a_1+b_1)x+(a_0+b_0)$</li>
+<li>$f(x)g(x)=\sum^{m+n}_{s=0}(\sum_{i+j=s}a_ib_j)x^s$</li>
+</ul>
+</li>
+<li>
+<p>若 $F$ 是整环，则多项式环 $F[x]$ 也是整环</p>
+<ul>
+<li>零元素 $f(x)=0$</li>
+<li>$f(x)=a_nx^n+a_{n-1}x^{n-1}+ \cdots+a_1x+a_0(a_i \in F,n \in N)$ 负元 $-f(x)=-a_nx^n-a_{n-1}x^{n-1}- \cdots-a_1x-a_0(a_i \in F,n \in N)$</li>
+<li>单位元 $f(x)=1$</li>
+<li>$F[x]$ 无零因子（由 $F$ 无零因子）</li>
+</ul>
+</li>
+</ol>
+<h2 id="整除与不可约多项式">整除与不可约多项式</h2>
+<ol>
+<li>
+<p>如果 $(f(x))^k|g(x)$ 但 $(f(x))^{k+1}$ 不能整除 $g(x)$，则称 $f(x)$ 是 $g(x)$ 的 $k$ 重因式</p>
+</li>
+<li>
+<p>多项式整除性质，$c \neq 0 \in F$</p>
+<ul>
+<li>$f(x)|0$</li>
+<li>$c|f(x) \because f(x)=c(c^{-1}f(x))$</li>
+<li>$f(x)|g(x) \implies cf(x)|g(x)$</li>
+<li>$f(x)|g(x),g(x)|h(x) \implies f(x)|h(x)$</li>
+<li>$f(x)|g(x),f(x)|h(x) \implies \forall u(x),v(x) \in F[x],f(x)|u(x)g(x)+v(x)h(x)$</li>
+<li>$f(x)|g(x),g(x)|f(x) \implies f(x)=cg(x)$</li>
+</ul>
+</li>
+<li>
+<p>首一多项式 $p(x) \in F[x],\deg(p(x)) \geq 1$，如果 $p(x)$ 在 $F[x]$ 内因式仅有零次多项式 $f(x)=c$ 及 $cp(x)$，则称 $p(x)$ 是 $F(x)$ 内的一个不可约多项式，否则称为可约多项式</p>
+</li>
+<li>
+<p>$\mathrm{GF}(2)[x]$ 五次以内的不可约多项式</p>
+<table>
+<thead>
+<tr>
+<th>次数</th>
+<th>不可约多项式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>$1$</td>
+</tr>
+<tr>
+<td>1</td>
+<td>$x,x+1$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$x^2+x+1$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$x^3+x^2+1,x^3+x+1$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$x^4+x^3+x^2+x+1,x^4+x^3+1,x^4+x+1$</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$x^5+x^3+x^2+x+1,x^5+x^4+x^2+x+1,x^5+x^4+x^3+x+1,\;x^5+x^4+x^3+x^2+1,x^5+x^3+1,x^5+x^2+1$</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h2 id="唯一分解与根">唯一分解与根</h2>
+<ol>
+<li>
+<p>唯一分解定理</p>
+<p>域 $F$ 上的非常数多项式
+$$
+f(x)=a_nx^n+a_{n-1}x^{n-1}+ \cdots+a_1x+a_0(a_i \in F,n \in N)
+$$
+可唯一分解为
+$$
+f(x)=a_n\cdot(p_1(x))^{k_1}\cdot(p_2(x))^{k_2}\cdot\  \cdots\ \cdot (p_r(x))^{k_r},(k_1,k_2,\cdots,k_r&gt;0)
+$$
+其中 $p_1(x),p_2(x),\cdots$ 是两两不同的首一不可约多项式。除 $p_1(x),p_2(x),\cdots$ 的排列次序外，上述分解是唯一的</p>
+</li>
+<li>
+<p>一个多项式 $f(x)\in F[x]$ 含有因式 $x-a,a\in F \iff f(a)=0$</p>
+</li>
+</ol>
+<h2 id="多项式同余与商环">多项式同余与商环</h2>
+<ol>
+<li>
+<p>首一多项式 $f(x) \in F[x],a(x),b(x) \in F[x],a(x)=q_1(x)f(x)+r(x),b(x)=q_2(x)f(x)+r(x) \iff a(x) \equiv b(x) \ mod \ f(x)$</p>
+<ul>
+<li>$a(x) \equiv b(x)\  mod \ f(x) \iff a(x)-b(x)=g(x)f(x),g(x)\in F[x]$</li>
+<li>$a(x) \equiv b(x)\  mod \ f(x) \iff f(x)|a(x)-b(x)$</li>
+</ul>
+</li>
+<li>
+<p>首一多项式 $f(x) \in F[x],\deg(f(x)) \geq1 \implies F[x] \ mod \ f(x)$ 构成有单位元交换环，称为多项式剩余类环</p>
+<ul>
+<li>$\overline{a(x)}+\overline{b(x)}=\overline{a(x)+b(x)}$</li>
+<li>$\overline{a(x)}\overline{b(x)}=\overline{a(x)b(x)}$</li>
+<li>$F[x]$ 的理想为 $I=\{g(x)f(x)|g(x)\in F[x]\}$</li>
+<li>$F[x] \ mod \ f(x)$ 是环，是 $F[x]$ 关于 $I$ 构成的商环 $F[x]/f(x)F[x]$</li>
+<li>$\mathrm{GF}(2)[x]\ mod\ (x^2+1)=\{\overline0,\overline1,\overline{x},\overline{x+1}\}$
+<ul>
+<li>零因子 $x+1$</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>首一<strong>不可约</strong>多项式 $f(x) \in F[x],\deg(f(x)) \geq1 \implies F[x] \ mod \ f(x)$ 构成域</p>
+</li>
+<li>
+<p>域 $F$ 上的多项式 $F[x]$ 是主理想整环</p>
+</li>
+</ol>
+</div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

@@ -1,0 +1,117 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>蓝桥杯 964 筛法 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/lanqiao/964/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="我最初想先筛出素数，再逐个分解求欧拉函数。超时后才发现，线性筛标记合数时已经知道了它的一个质因子。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>蓝桥杯 964 筛法</h1>
+    <div class="meta">
+      <time datetime="2023-03-11">2023.03.11</time>
+      
+      
+      <a href="/tags/sieve/"># 筛法</a><a href="/tags/number-theory/"># 数论</a>
+    </div>
+    <p class="abstract">我最初想先筛出素数，再逐个分解求欧拉函数。超时后才发现，线性筛标记合数时已经知道了它的一个质因子。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给定 $n\le500000$，依次输出从 1 到 $n$ 的欧拉函数值，每行一个。</p>
+<details>
+<summary>输入输出样例</summary>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入
+</span></span><span style="display:flex;"><span>2
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>输出
+</span></span><span style="display:flex;"><span>1
+</span></span><span style="display:flex;"><span>1
+</span></span></code></pre></div></details>
+<h2 id="题解">题解</h2>
+<p>设 $p_1,\ldots,p_r$ 是 $n$ 的不同质因子，则</p>
+<p>$$
+\varphi(n)=n\prod_{i=1}^{r}\left(1-\frac{1}{p_i}\right)
+$$</p>
+<p>用线性筛时，从小到大枚举质数 $p$，由 $i$ 推出 $ip$ 的函数值。</p>
+<ul>
+<li>如果 $i$ 本身是质数，则 $\varphi(i)=i-1$。</li>
+<li>如果 $p\nmid i$，新添了质因子 $p$，所以 $\varphi(ip)=(p-1)\varphi(i)$。</li>
+<li>如果 $p\mid i$，不同质因子的集合没有变化，所以 $\varphi(ip)=p\varphi(i)$。此时结束内层循环，保证合数只被最小质因子筛到一次。</li>
+</ul>
+<p>初值为 $\varphi(1)=1$。整个筛选过程需要 $O(n)$ 时间。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.BufferedReader</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.IOException</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.io.InputStreamReader</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Main</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">int</span><span style="color:#666">[]</span> eulerSet<span style="color:#666">;</span>  <span style="color:#60a0b0;font-style:italic">// eulerSet[i]对应i的欧拉函数值
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">boolean</span><span style="color:#666">[]</span> isComposite<span style="color:#666">;</span>  <span style="color:#60a0b0;font-style:italic">// 如果i为合数，isComposite[i]为true
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">int</span><span style="color:#666">[]</span> primeSet<span style="color:#666">;</span>  <span style="color:#60a0b0;font-style:italic">// 存储算出的素数
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">int</span> cnt <span style="color:#666">=</span> 0<span style="color:#666">;</span>  <span style="color:#60a0b0;font-style:italic">// 算出的素数个数
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">void</span> <span style="color:#06287e">main</span><span style="color:#666">(</span>String<span style="color:#666">[]</span> args<span style="color:#666">)</span> <span style="color:#007020;font-weight:bold">throws</span> IOException <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        BufferedReader bufferedReader <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> BufferedReader<span style="color:#666">(</span><span style="color:#007020;font-weight:bold">new</span> InputStreamReader<span style="color:#666">(</span>System<span style="color:#666">.</span><span style="color:#4070a0">in</span><span style="color:#666">));</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> n <span style="color:#666">=</span> Integer<span style="color:#666">.</span><span style="color:#4070a0">parseInt</span><span style="color:#666">(</span>bufferedReader<span style="color:#666">.</span><span style="color:#4070a0">readLine</span><span style="color:#666">());</span>
+</span></span><span style="display:flex;"><span>        eulerSet <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>n <span style="color:#666">+</span> 1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        primeSet <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>n<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        isComposite <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">boolean</span><span style="color:#666">[</span>n <span style="color:#666">+</span> 1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        getPrime<span style="color:#666">(</span>n<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 1<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> n <span style="color:#666">+</span> 1<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            System<span style="color:#666">.</span><span style="color:#4070a0">out</span><span style="color:#666">.</span><span style="color:#4070a0">println</span><span style="color:#666">(</span>eulerSet<span style="color:#666">[</span>i<span style="color:#666">]);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">static</span> <span style="color:#902000">void</span> <span style="color:#06287e">getPrime</span><span style="color:#666">(</span><span style="color:#902000">int</span> n<span style="color:#666">)</span> <span style="color:#666">{</span>  <span style="color:#60a0b0;font-style:italic">// 欧拉筛（线性筛）判断是否为素数，同时记录欧拉函数值
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>        eulerSet<span style="color:#666">[</span>1<span style="color:#666">]</span> <span style="color:#666">=</span> 1<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 2<span style="color:#666">;</span> i <span style="color:#666">&lt;=</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(!</span>isComposite<span style="color:#666">[</span>i<span style="color:#666">])</span> <span style="color:#666">{</span>  <span style="color:#60a0b0;font-style:italic">// 若i为质数
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>                primeSet<span style="color:#666">[</span>cnt<span style="color:#666">]</span> <span style="color:#666">=</span> i<span style="color:#666">;</span>  <span style="color:#60a0b0;font-style:italic">// 将质数i记录
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>                cnt<span style="color:#666">++;</span>
+</span></span><span style="display:flex;"><span>                eulerSet<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">=</span> i <span style="color:#666">-</span> 1<span style="color:#666">;</span>  <span style="color:#60a0b0;font-style:italic">// 欧拉函数为i-1
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> j <span style="color:#666">=</span> 0<span style="color:#666">;</span> j <span style="color:#666">&lt;</span> cnt <span style="color:#666">&amp;&amp;</span> primeSet<span style="color:#666">[</span>j<span style="color:#666">]</span> <span style="color:#666">&lt;=</span> n <span style="color:#666">/</span> i<span style="color:#666">;</span> j<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                isComposite<span style="color:#666">[</span>primeSet<span style="color:#666">[</span>j<span style="color:#666">]</span> <span style="color:#666">*</span> i<span style="color:#666">]</span> <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">true</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>i <span style="color:#666">%</span> primeSet<span style="color:#666">[</span>j<span style="color:#666">]</span> <span style="color:#666">==</span> 0<span style="color:#666">)</span> <span style="color:#666">{</span>  <span style="color:#60a0b0;font-style:italic">// primeSet[j]为i的最小质因数，同时也为primeSet[j]*i的最小质因数
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>                    eulerSet<span style="color:#666">[</span>primeSet<span style="color:#666">[</span>j<span style="color:#666">]</span> <span style="color:#666">*</span> i<span style="color:#666">]</span> <span style="color:#666">=</span> eulerSet<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">*</span> primeSet<span style="color:#666">[</span>j<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>                    <span style="color:#007020;font-weight:bold">break</span><span style="color:#666">;</span>  <span style="color:#60a0b0;font-style:italic">// 算完最小的质因数，后面再算会产生重复
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>                <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>                eulerSet<span style="color:#666">[</span>primeSet<span style="color:#666">[</span>j<span style="color:#666">]</span> <span style="color:#666">*</span> i<span style="color:#666">]</span> <span style="color:#666">=</span> eulerSet<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">*</span> <span style="color:#666">(</span>primeSet<span style="color:#666">[</span>j<span style="color:#666">]</span> <span style="color:#666">-</span> 1<span style="color:#666">);</span>  <span style="color:#60a0b0;font-style:italic">// primeSet[j]不为i的最小质因数，primeSet[j]与i互素
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

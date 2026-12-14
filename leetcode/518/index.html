@@ -1,0 +1,118 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 518 零钱兑换 II · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/518/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="先枚举硬币还是先枚举金额？只交换两层循环，就会把同一组硬币的不同排列也算进去。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 518 零钱兑换 II</h1>
+    <div class="meta">
+      <time datetime="2024-03-25">2024.03.25</time>
+      <a href="https://leetcode.cn/problems/coin-change-ii/">原题 ↗</a>
+      
+      <a href="/tags/array/"># 数组</a><a href="/tags/dynamic-programming/"># 动态规划</a><a href="/tags/unbounded-knapsack/"># 完全背包</a>
+    </div>
+    <p class="abstract">先枚举硬币还是先枚举金额？只交换两层循环，就会把同一组硬币的不同排列也算进去。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给你一个整数数组 <code>coins</code> 表示不同面额的硬币，另给一个整数 <code>amount</code> 表示总金额。</p>
+<p>请你计算并返回可以凑成总金额的硬币组合数。如果任何硬币组合都无法凑出总金额，返回 <code>0</code>。</p>
+<p>假设每一种面额的硬币有无限个。</p>
+<p>题目数据保证结果符合 32 位带符号整数。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：amount = 5, coins = [1, 2, 5]
+</span></span><span style="display:flex;"><span>输出：4
+</span></span><span style="display:flex;"><span>解释：有四种方式可以凑成总金额：
+</span></span><span style="display:flex;"><span>5=5
+</span></span><span style="display:flex;"><span>5=2+2+1
+</span></span><span style="display:flex;"><span>5=2+1+1+1
+</span></span><span style="display:flex;"><span>5=1+1+1+1+1
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：amount = 3, coins = [2]
+</span></span><span style="display:flex;"><span>输出：0
+</span></span><span style="display:flex;"><span>解释：只用面额 2 的硬币不能凑成总金额 3。
+</span></span></code></pre></div><h3 id="示例-3">示例 3</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：amount = 10, coins = [10]
+</span></span><span style="display:flex;"><span>输出：1
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>1 &lt;= coins.length &lt;= 300</code></li>
+<li><code>1 &lt;= coins[i] &lt;= 5000</code></li>
+<li><code>coins</code> 中的所有值 互不相同</li>
+<li><code>0 &lt;= amount &lt;= 5000</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<h3 id="为什么要先枚举硬币">为什么要先枚举硬币？</h3>
+<p>用面额 1 和 2 凑出 3，有两种组合，分别是 <code>1 + 1 + 1</code> 和 <code>1 + 2</code>。如果先枚举金额，最后一步既可以从 1 加 2，也可以从 2 加 1。这样同一组硬币会被算两次。</p>
+<p>设 <code>amounts[k]</code> 表示使用已经处理过的面额凑出金额 <code>k</code> 的组合数。凑出 0 只有一种方法，即一枚也不取。每处理一种面额，就按金额从小到大更新，允许当前面额重复出现，同时让每种组合都按固定次序生成。</p>
+<h3 id="如果改求最少的硬币数呢">如果改求最少的硬币数呢？</h3>
+<p>在 <a href="https://leetcode.cn/problems/coin-change/">力扣 322 · 零钱兑换</a> 中，每次只需找出可以到达的上一个金额，再取硬币数的最小值加一。交换两枚硬币的顺序不会改变最小值，所以这时可以先枚举金额。</p>
+<h2 id="代码">代码</h2>
+<h3 id="组合数">组合数</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">change</span>(self, amount: <span style="color:#007020">int</span>, coins: List[<span style="color:#007020">int</span>]) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        coins <span style="color:#666">=</span> <span style="color:#007020">set</span>(i <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> coins <span style="color:#007020;font-weight:bold">if</span> i <span style="color:#666">&lt;=</span> amount)
+</span></span><span style="display:flex;"><span>        amounts <span style="color:#666">=</span> [<span style="color:#40a070">0</span> <span style="color:#007020;font-weight:bold">for</span> _ <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(amount <span style="color:#666">+</span> <span style="color:#40a070">1</span>)]
+</span></span><span style="display:flex;"><span>        amounts[<span style="color:#40a070">0</span>] <span style="color:#666">=</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> coins:
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> k, _ <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">enumerate</span>(amounts):
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> k <span style="color:#666">-</span> i <span style="color:#666">&gt;=</span> <span style="color:#40a070">0</span> <span style="color:#007020;font-weight:bold">and</span> amounts[k <span style="color:#666">-</span> i] <span style="color:#666">!=</span> <span style="color:#40a070">0</span>:
+</span></span><span style="display:flex;"><span>                    amounts[k] <span style="color:#666">+=</span> amounts[k <span style="color:#666">-</span> i]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> amounts[amount]
+</span></span></code></pre></div><h3 id="最少硬币数">最少硬币数</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">coinChange</span>(self, coins: List[<span style="color:#007020">int</span>], amount: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">if</span> amount <span style="color:#666">==</span> <span style="color:#40a070">0</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">return</span> <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>        coins <span style="color:#666">=</span> [i <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> coins <span style="color:#007020;font-weight:bold">if</span> i <span style="color:#666">&lt;=</span> amount]
+</span></span><span style="display:flex;"><span>        amounts <span style="color:#666">=</span> [<span style="color:#666">-</span><span style="color:#40a070">1</span> <span style="color:#007020;font-weight:bold">for</span> _ <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(amount <span style="color:#666">+</span> <span style="color:#40a070">1</span>)]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> coins:
+</span></span><span style="display:flex;"><span>            amounts[i] <span style="color:#666">=</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> k, v <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">enumerate</span>(amounts):
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> v <span style="color:#666">==</span> <span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">continue</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> coins:
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> k <span style="color:#666">-</span> i <span style="color:#666">&gt;</span> <span style="color:#40a070">0</span> <span style="color:#007020;font-weight:bold">and</span> amounts[k <span style="color:#666">-</span> i] <span style="color:#666">!=</span> <span style="color:#666">-</span><span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>                    <span style="color:#007020;font-weight:bold">if</span> amounts[k] <span style="color:#666">!=</span> <span style="color:#666">-</span><span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>                        amounts[k] <span style="color:#666">=</span> <span style="color:#007020">min</span>(amounts[k], amounts[k <span style="color:#666">-</span> i] <span style="color:#666">+</span> <span style="color:#40a070">1</span>)
+</span></span><span style="display:flex;"><span>                    <span style="color:#007020;font-weight:bold">else</span>:
+</span></span><span style="display:flex;"><span>                        amounts[k] <span style="color:#666">=</span> amounts[k <span style="color:#666">-</span> i] <span style="color:#666">+</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> amounts[amount]
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

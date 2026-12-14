@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>排序 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/sorting/</link>
+    <description>Recent content in 排序 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 15 May 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/sorting/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>力扣 2589 完成所有任务的最少时间</title>
+      <link>https://u4e0a.github.io/leetcode/2589/</link>
+      <pubDate>Wed, 15 May 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2589/</guid>
+      <description>题目 你有一台电脑，它可以 同时 运行无数个任务。给你一个二维整数数组 tasks，其中 tasks[i] = [start[i], end[i], duration[i]] 表示第 i 个任务需要在 闭区间 时间段 [start[i], end[i]] 内运行 duration[i] 个整数时间点（但不需要连续</description>
+    </item>
+    
+    <item>
+      <title>力扣 2952 需要添加的硬币的最小数量</title>
+      <link>https://u4e0a.github.io/leetcode/2952/</link>
+      <pubDate>Sat, 30 Mar 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2952/</guid>
+      <description>题目 给你一个下标从 0 开始的整数数组 coins，表示可用的硬币的面值，以及一个整数 target。 如果存在某个 coins 的子序列总和为 x，那么整数 x 就是一个 可取得的金额。 返</description>
+    </item>
+    
+    <item>
+      <title>力扣 2386 找出数组的第 K 大和</title>
+      <link>https://u4e0a.github.io/leetcode/2386/</link>
+      <pubDate>Sat, 09 Mar 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2386/</guid>
+      <description>题目 给你一个整数数组 nums 和一个 正 整数 k。你可以选择数组的任一 子序列 并且对其全部元素求和。 数组的 第 k 大和 定义为：可以获得的第 k 个 最大 子序列和（子序列和允许出现重复）</description>
+    </item>
+    
+    <item>
+      <title>力扣 2809 使数组和小于等于 x 的最少时间</title>
+      <link>https://u4e0a.github.io/leetcode/2809/</link>
+      <pubDate>Fri, 19 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2809/</guid>
+      <description>题目 给你两个长度相等下标从 0 开始的整数数组 nums1 和 nums2。每一秒，对于所有下标 0 &amp;lt;= i &amp;lt; nums1.length，nums1[i] 的值都增加 nums2[i]。操作</description>
+    </item>
+    
+    <item>
+      <title>力扣 2171 拿出最少数目的魔法豆</title>
+      <link>https://u4e0a.github.io/leetcode/2171/</link>
+      <pubDate>Thu, 18 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2171/</guid>
+      <description>题目 给定一个 正整数 数组 beans，其中每个整数表示一个袋子里装的魔法豆的数目。 请你从每个袋子中 拿出 一些豆子（也可以 不拿出），使得剩下的 非空 袋子中（即 至少还有一颗</description>
+    </item>
+    
+  </channel>
+</rss>

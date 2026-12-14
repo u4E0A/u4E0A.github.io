@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>双指针 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/two-pointers/</link>
+    <description>Recent content in 双指针 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 19 Mar 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/two-pointers/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>力扣 1793 好子数组的最大分数</title>
+      <link>https://u4e0a.github.io/leetcode/1793/</link>
+      <pubDate>Tue, 19 Mar 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/1793/</guid>
+      <description>题目 给你一个整数数组 nums （下标从 0 开始）和一个整数 k。 一个子数组 (i, j) 的 分数 定义为 min(nums[i], nums[i+1], ..., nums[j]) * (j - i + 1)。一个 好 子数组的两个端点下标需要满足 i &amp;lt;= k &amp;lt;= j。 请你返回 好 子</description>
+    </item>
+    
+  </channel>
+</rss>

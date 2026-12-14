@@ -1,0 +1,125 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 1690 石子游戏 VII · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/1690/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="每拿走一块石子，剩下的区间就交给对手。用双方的分差定义状态，两位玩家可以共用同一条转移式。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 1690 石子游戏 VII</h1>
+    <div class="meta">
+      <time datetime="2024-02-03">2024.02.03</time>
+      <a href="https://leetcode.cn/problems/stone-game-vii/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/stone-game-vii/solutions/2626699/shi-zi-you-xi-vii-by-leetcode-solution-8wqc/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/array/"># 数组</a><a href="/tags/math/"># 数学</a><a href="/tags/dynamic-programming/"># 动态规划</a><a href="/tags/game-theory/"># 博弈</a>
+    </div>
+    <p class="abstract">每拿走一块石子，剩下的区间就交给对手。用双方的分差定义状态，两位玩家可以共用同一条转移式。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>石子游戏中，爱丽丝和鲍勃轮流进行自己的回合，爱丽丝先开始。</p>
+<p>有 <code>n</code> 块石子排成一排。每个玩家的回合中，可以从行中 移除 最左边的石头或最右边的石头，并获得与该行中剩余石头值之 和 相等的得分。当没有石头可移除时，得分较高者获胜。</p>
+<p>鲍勃发现他总是输掉游戏（可怜的鲍勃，他总是输），所以他决定尽力 减小得分的差值。爱丽丝的目标是最大限度地 扩大得分的差值。</p>
+<p>给你一个整数数组 <code>stones</code>，其中 <code>stones[i]</code> 表示 从左边开始 的第 <code>i</code> 个石头的值，如果爱丽丝和鲍勃都 发挥出最佳水平，请返回他们 得分的差值。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：stones = [5,3,1,4,2]
+</span></span><span style="display:flex;"><span>输出：6
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>- 爱丽丝移除 2，得分 5 + 3 + 1 + 4 = 13。游戏情况：爱丽丝 = 13，鲍勃 = 0，石子 = [5,3,1,4]。
+</span></span><span style="display:flex;"><span>- 鲍勃移除 5，得分 3 + 1 + 4 = 8。游戏情况：爱丽丝 = 13，鲍勃 = 8，石子 = [3,1,4]。
+</span></span><span style="display:flex;"><span>- 爱丽丝移除 3，得分 1 + 4 = 5。游戏情况：爱丽丝 = 18，鲍勃 = 8，石子 = [1,4]。
+</span></span><span style="display:flex;"><span>- 鲍勃移除 1，得分 4。游戏情况：爱丽丝 = 18，鲍勃 = 12，石子 = [4]。
+</span></span><span style="display:flex;"><span>- 爱丽丝移除 4，得分 0。游戏情况：爱丽丝 = 18，鲍勃 = 12，石子 = []。
+</span></span><span style="display:flex;"><span>得分的差值 18 - 12 = 6。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：stones = [7,90,5,1,100,10,10,2]
+</span></span><span style="display:flex;"><span>输出：122
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>n == stones.length</code></li>
+<li><code>2 &lt;= n &lt;= 1000</code></li>
+<li><code>1 &lt;= stones[i] &lt;= 1000</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<h3 id="方法一--记忆化搜索">方法一 · 记忆化搜索</h3>
+<p>设 $f(i,j)$ 表示只剩下区间 $[i,j]$ 时，当前玩家比对手最多能多得多少分。用前缀和求区间和 $S(i,j)$。移走左端时拿到的是剩下石子的总和，接着就轮到对手，因此要减去对手在新区间里能取得的分差。移走右端同理。</p>
+<p>$$
+f(i,j)=\max\begin{cases}
+S(i+1,j)-f(i+1,j) \\
+S(i,j-1)-f(i,j-1)
+\end{cases}
+$$</p>
+<p>只剩一块时，取走它得 0 分。缓存每个区间的答案，避免重复计算。</p>
+<h3 id="方法二--区间动态规划">方法二 · 区间动态规划</h3>
+<p>同一个转移式也可以从短区间向长区间计算。先把主对角线置零，依次填写长度为 2、3，直到 $n$ 的区间。两种写法的时间和空间复杂度都是 $O(n^2)$，递推版省去了递归栈。</p>
+<h2 id="代码">代码</h2>
+<h3 id="方法一--记忆化搜索-1">方法一 · 记忆化搜索</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">functools</span> <span style="color:#007020;font-weight:bold">import</span> cache
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">stoneGameVII</span>(self, stones: List[<span style="color:#007020">int</span>]) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        pre <span style="color:#666">=</span> [<span style="color:#40a070">0</span>]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> s <span style="color:#007020;font-weight:bold">in</span> stones:
+</span></span><span style="display:flex;"><span>            pre<span style="color:#666">.</span>append(pre[<span style="color:#666">-</span><span style="color:#40a070">1</span>] <span style="color:#666">+</span> s)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#555;font-weight:bold">@cache</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">dfs</span>(i, j):
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> i <span style="color:#666">&gt;</span> j: <span style="color:#007020;font-weight:bold">return</span> <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">return</span> <span style="color:#007020">max</span>(pre[j <span style="color:#666">+</span> <span style="color:#40a070">1</span>] <span style="color:#666">-</span> pre[i <span style="color:#666">+</span> <span style="color:#40a070">1</span>] <span style="color:#666">-</span> dfs(i <span style="color:#666">+</span> <span style="color:#40a070">1</span>, j), pre[j] <span style="color:#666">-</span> pre[i] <span style="color:#666">-</span> dfs(i, j <span style="color:#666">-</span> <span style="color:#40a070">1</span>))
+</span></span><span style="display:flex;"><span>        res <span style="color:#666">=</span> dfs(<span style="color:#40a070">0</span>, <span style="color:#007020">len</span>(stones) <span style="color:#666">-</span> <span style="color:#40a070">1</span>)
+</span></span><span style="display:flex;"><span>        dfs<span style="color:#666">.</span>cache_clear()
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> res
+</span></span></code></pre></div><h3 id="方法二--区间动态规划-1">方法二 · 区间动态规划</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">stoneGameVII</span>(self, stones: List[<span style="color:#007020">int</span>]) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        n <span style="color:#666">=</span> <span style="color:#007020">len</span>(stones)
+</span></span><span style="display:flex;"><span>        pre <span style="color:#666">=</span> [<span style="color:#40a070">0</span>]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> s <span style="color:#007020;font-weight:bold">in</span> stones:
+</span></span><span style="display:flex;"><span>            pre<span style="color:#666">.</span>append(pre[<span style="color:#666">-</span><span style="color:#40a070">1</span>] <span style="color:#666">+</span> s)
+</span></span><span style="display:flex;"><span>        dp <span style="color:#666">=</span> [[<span style="color:#40a070">0</span>] <span style="color:#666">*</span> n <span style="color:#007020;font-weight:bold">for</span> _ <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n)]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> length <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#40a070">2</span>, n <span style="color:#666">+</span> <span style="color:#40a070">1</span>):
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n <span style="color:#666">-</span> length <span style="color:#666">+</span> <span style="color:#40a070">1</span>):
+</span></span><span style="display:flex;"><span>                j <span style="color:#666">=</span> i <span style="color:#666">+</span> length <span style="color:#666">-</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>                left <span style="color:#666">=</span> pre[j <span style="color:#666">+</span> <span style="color:#40a070">1</span>] <span style="color:#666">-</span> pre[i <span style="color:#666">+</span> <span style="color:#40a070">1</span>] <span style="color:#666">-</span> dp[i <span style="color:#666">+</span> <span style="color:#40a070">1</span>][j]
+</span></span><span style="display:flex;"><span>                right <span style="color:#666">=</span> pre[j] <span style="color:#666">-</span> pre[i] <span style="color:#666">-</span> dp[i][j <span style="color:#666">-</span> <span style="color:#40a070">1</span>]
+</span></span><span style="display:flex;"><span>                dp[i][j] <span style="color:#666">=</span> <span style="color:#007020">max</span>(left, right)
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> dp[<span style="color:#40a070">0</span>][n <span style="color:#666">-</span> <span style="color:#40a070">1</span>]
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

@@ -1,0 +1,154 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 2809 使数组和小于等于 x 的最少时间 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/2809/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="同样一次清零，留到后面能消去更多累积增量。按增长速度排序后，再决定选哪些位置。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 2809 使数组和小于等于 x 的最少时间</h1>
+    <div class="meta">
+      <time datetime="2024-01-19">2024.01.19</time>
+      <a href="https://leetcode.cn/problems/minimum-time-to-make-array-sum-at-most-x/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/minimum-time-to-make-array-sum-at-most-x/solutions/2607454/shi-shu-zu-he-xiao-yu-deng-yu-x-de-zui-s-fufg/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/array/"># 数组</a><a href="/tags/dynamic-programming/"># 动态规划</a><a href="/tags/sorting/"># 排序</a>
+    </div>
+    <p class="abstract">同样一次清零，留到后面能消去更多累积增量。按增长速度排序后，再决定选哪些位置。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给你两个长度相等下标从 0 开始的整数数组 <code>nums1</code> 和 <code>nums2</code>。每一秒，对于所有下标 <code>0 &lt;= i &lt; nums1.length</code>，<code>nums1[i]</code> 的值都增加 <code>nums2[i]</code>。操作 完成后，你可以进行如下操作：</p>
+<ul>
+<li>选择任一满足 <code>0 &lt;= i &lt; nums1.length</code> 的下标 <code>i</code>，并使 <code>nums1[i] = 0</code>。</li>
+</ul>
+<p>同时给你一个整数 <code>x</code>。</p>
+<p>请你返回使 <code>nums1</code> 中所有元素之和 小于等于 <code>x</code> 所需要的 最少 时间，如果无法实现，那么返回 <code>-1</code>。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：nums1 = [1,2,3], nums2 = [1,2,3], x = 4
+</span></span><span style="display:flex;"><span>输出：3
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>第 1 秒，我们对 i = 0 进行操作，得到 nums1 = [0,2+2,3+3] = [0,4,6]。
+</span></span><span style="display:flex;"><span>第 2 秒，我们对 i = 1 进行操作，得到 nums1 = [0+1,0,6+3] = [1,0,9]。
+</span></span><span style="display:flex;"><span>第 3 秒，我们对 i = 2 进行操作，得到 nums1 = [1+1,0+2,0] = [2,2,0]。
+</span></span><span style="display:flex;"><span>现在 nums1 的和为 4。不存在更少次数的操作，所以我们返回 3。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：nums1 = [1,2,3], nums2 = [3,3,3], x = 4
+</span></span><span style="display:flex;"><span>输出：-1
+</span></span><span style="display:flex;"><span>解释：不管如何操作，nums1 的和总是会超过 x。
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>1 &lt;= nums1.length &lt;= 10^3</code></li>
+<li><code>1 &lt;= nums1[i] &lt;= 10^3</code></li>
+<li><code>0 &lt;= nums2[i] &lt;= 10^3</code></li>
+<li><code>nums1.length == nums2.length</code></li>
+<li><code>0 &lt;= x &lt;= 10^6</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<p>首先，我们可以发现，每一次操作使得 $nums_1[i]=0$，对于每一个 $nums_1[i]$ 我们最多需要进行一次这样的操作。如果我们需要设置两次，我们可以简单地移除前一次设置。</p>
+<p>观察重置为零的数，会按照 $nums_2$ 的速度增长，所以对于所有操作的数，我们应该优先操作增长速度慢的数。</p>
+<p>如果我们选择多个索引 $i_1,i_2,\cdots, i_k$，那么按照 $\textit{nums}_2[i_1] \le \textit{nums}_2[i_2] \le \cdots \le \textit{nums}_2[i_k]$ 的顺序进行设置是最优的。</p>
+<p>让我们按照 $nums_2$  的大小对所有数值对进行排序（非递减顺序）。用 $dp[j][i]$ 表示如果对前 $j$ 个元素进行 $i$ 次操作，可以减少的最大总值，初始值为零。对于第 $j$ 个元素，我们可以选择对其进行操作或者不操作，由此可以得到状态转移方程：
+$$
+\textit{dp}[j][i] = \max(\textit{dp}[j - 1][i], \textit{dp}[j - 1][i - 1] + \textit{nums}_2[j - 1] \times i + \textit{nums}_1[j - 1])
+$$
+其中有 $1 \le i \le j \le n$。</p>
+<p>最后我们返回最小的 $t$，使满足 $\textit{sum}(\textit{nums}_1) + \textit{sum}(\textit{nums}_2) \times t - \textit{dp}[n][t] \le x$，如果不存在返回 $-1$。</p>
+<h2 id="代码">代码</h2>
+<h3 id="二维数组">二维数组</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.util.*</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#902000">int</span> <span style="color:#06287e">minimumTime</span><span style="color:#666">(</span>List<span style="color:#666">&lt;</span>Integer<span style="color:#666">&gt;</span> nums1<span style="color:#666">,</span> List<span style="color:#666">&lt;</span>Integer<span style="color:#666">&gt;</span> nums2<span style="color:#666">,</span> <span style="color:#902000">int</span> x<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> n <span style="color:#666">=</span> nums1<span style="color:#666">.</span><span style="color:#4070a0">size</span><span style="color:#666">(),</span> s1 <span style="color:#666">=</span> 0<span style="color:#666">,</span> s2 <span style="color:#666">=</span> 0<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span><span style="color:#666">[][]</span> dp <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>n <span style="color:#666">+</span> 1<span style="color:#666">][</span>n <span style="color:#666">+</span> 1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span><span style="color:#666">[][]</span> nums <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>n<span style="color:#666">][</span>2<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#902000">int</span> a <span style="color:#666">=</span> nums1<span style="color:#666">.</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>i<span style="color:#666">),</span> b <span style="color:#666">=</span> nums2<span style="color:#666">.</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>i<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>            nums<span style="color:#666">[</span>i<span style="color:#666">][</span>0<span style="color:#666">]</span> <span style="color:#666">=</span> b<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            nums<span style="color:#666">[</span>i<span style="color:#666">][</span>1<span style="color:#666">]</span> <span style="color:#666">=</span> a<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            s1 <span style="color:#666">+=</span> a<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            s2 <span style="color:#666">+=</span> b<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        Arrays<span style="color:#666">.</span><span style="color:#4070a0">sort</span><span style="color:#666">(</span>nums<span style="color:#666">,</span> Comparator<span style="color:#666">.</span><span style="color:#4070a0">comparingInt</span><span style="color:#666">(</span>o <span style="color:#666">-&gt;</span> o<span style="color:#666">[</span>0<span style="color:#666">]));</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> j <span style="color:#666">=</span> 1<span style="color:#666">;</span> j <span style="color:#666">&lt;=</span> n<span style="color:#666">;</span> <span style="color:#666">++</span>j<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#902000">int</span> b <span style="color:#666">=</span> nums<span style="color:#666">[</span>j <span style="color:#666">-</span> 1<span style="color:#666">][</span>0<span style="color:#666">],</span> a <span style="color:#666">=</span> nums<span style="color:#666">[</span>j <span style="color:#666">-</span> 1<span style="color:#666">][</span>1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> j<span style="color:#666">;</span> i <span style="color:#666">&gt;</span> 0<span style="color:#666">;</span> <span style="color:#666">--</span>i<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                dp<span style="color:#666">[</span>j<span style="color:#666">][</span>i<span style="color:#666">]</span> <span style="color:#666">=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">max</span><span style="color:#666">(</span>dp<span style="color:#666">[</span>j <span style="color:#666">-</span> 1<span style="color:#666">][</span>i<span style="color:#666">],</span> dp<span style="color:#666">[</span>j <span style="color:#666">-</span> 1<span style="color:#666">][</span>i <span style="color:#666">-</span> 1<span style="color:#666">]</span> <span style="color:#666">+</span> i <span style="color:#666">*</span> b <span style="color:#666">+</span> a<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;=</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>s2 <span style="color:#666">*</span> i <span style="color:#666">+</span> s1 <span style="color:#666">-</span> dp<span style="color:#666">[</span>n<span style="color:#666">][</span>i<span style="color:#666">]</span> <span style="color:#666">&lt;=</span> x<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">return</span> i<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> <span style="color:#666">-</span>1<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div><h3 id="压缩到一维">压缩到一维</h3>
+<p>第 $j$ 行只依赖第 $j-1$ 行。倒序枚举已经选中的位置数，避免在本轮重复使用同一项，空间复杂度从 $O(n^2)$ 降到 $O(n)$。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.util.*</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#902000">int</span> <span style="color:#06287e">minimumTime</span><span style="color:#666">(</span>List<span style="color:#666">&lt;</span>Integer<span style="color:#666">&gt;</span> nums1<span style="color:#666">,</span> List<span style="color:#666">&lt;</span>Integer<span style="color:#666">&gt;</span> nums2<span style="color:#666">,</span> <span style="color:#902000">int</span> x<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> n <span style="color:#666">=</span> nums1<span style="color:#666">.</span><span style="color:#4070a0">size</span><span style="color:#666">(),</span> s1 <span style="color:#666">=</span> 0<span style="color:#666">,</span> s2 <span style="color:#666">=</span> 0<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span><span style="color:#666">[]</span> dp <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>n <span style="color:#666">+</span> 1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        List<span style="color:#666">&lt;</span>List<span style="color:#666">&lt;</span>Integer<span style="color:#666">&gt;&gt;</span> nums <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> ArrayList<span style="color:#666">&lt;&gt;();</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#902000">int</span> a <span style="color:#666">=</span> nums1<span style="color:#666">.</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>i<span style="color:#666">),</span> b <span style="color:#666">=</span> nums2<span style="color:#666">.</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>i<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>            nums<span style="color:#666">.</span><span style="color:#4070a0">add</span><span style="color:#666">(</span>Arrays<span style="color:#666">.</span><span style="color:#4070a0">asList</span><span style="color:#666">(</span>b<span style="color:#666">,</span> a<span style="color:#666">));</span>
+</span></span><span style="display:flex;"><span>            s1 <span style="color:#666">+=</span> a<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            s2 <span style="color:#666">+=</span> b<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        Collections<span style="color:#666">.</span><span style="color:#4070a0">sort</span><span style="color:#666">(</span>nums<span style="color:#666">,</span> <span style="color:#666">(</span>o1<span style="color:#666">,</span> o2<span style="color:#666">)</span> <span style="color:#666">-&gt;</span> Integer<span style="color:#666">.</span><span style="color:#4070a0">compare</span><span style="color:#666">(</span>o1<span style="color:#666">.</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>0<span style="color:#666">),</span> o2<span style="color:#666">.</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>0<span style="color:#666">)));</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> j <span style="color:#666">=</span> 1<span style="color:#666">;</span> j <span style="color:#666">&lt;=</span> n<span style="color:#666">;</span> <span style="color:#666">++</span>j<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#902000">int</span> b <span style="color:#666">=</span> nums<span style="color:#666">.</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>j <span style="color:#666">-</span> 1<span style="color:#666">).</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>0<span style="color:#666">),</span> a <span style="color:#666">=</span> nums<span style="color:#666">.</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>j <span style="color:#666">-</span> 1<span style="color:#666">).</span><span style="color:#4070a0">get</span><span style="color:#666">(</span>1<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> j<span style="color:#666">;</span> i <span style="color:#666">&gt;</span> 0<span style="color:#666">;</span> <span style="color:#666">--</span>i<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                dp<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">max</span><span style="color:#666">(</span>dp<span style="color:#666">[</span>i<span style="color:#666">],</span> dp<span style="color:#666">[</span>i <span style="color:#666">-</span> 1<span style="color:#666">]</span> <span style="color:#666">+</span> i <span style="color:#666">*</span> b <span style="color:#666">+</span> a<span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;=</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>s2 <span style="color:#666">*</span> i <span style="color:#666">+</span> s1 <span style="color:#666">-</span> dp<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">&lt;=</span> x<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">return</span> i<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> <span style="color:#666">-</span>1<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

@@ -1,0 +1,118 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 1483 树节点的第 K 个祖先 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/1483/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="把向上走 k 步拆成若干次长度为 2 的幂的跳跃，就能用一张祖先表回答多次查询。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 1483 树节点的第 K 个祖先</h1>
+    <div class="meta">
+      <time datetime="2024-04-07">2024.04.07</time>
+      <a href="https://leetcode.cn/problems/kth-ancestor-of-a-tree-node/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/kth-ancestor-of-a-tree-node/solutions/2301511/shu-jie-dian-de-di-k-ge-zu-xian-by-leetc-hdxd/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/tree/"># 树</a><a href="/tags/dfs/"># 深度优先搜索</a><a href="/tags/bfs/"># 广度优先搜索</a><a href="/tags/design/"># 设计</a><a href="/tags/binary-search/"># 二分查找</a><a href="/tags/dynamic-programming/"># 动态规划</a><a href="/tags/binary-lifting/"># 倍增</a>
+    </div>
+    <p class="abstract">把向上走 k 步拆成若干次长度为 2 的幂的跳跃，就能用一张祖先表回答多次查询。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给你一棵树，树上有 <code>n</code> 个节点，按从 <code>0</code> 到 <code>n-1</code> 编号。树以父节点数组的形式给出，其中 <code>parent[i]</code> 是节点 <code>i</code> 的父节点。树的根节点是编号为 <code>0</code> 的节点。</p>
+<p>树节点的第 <em><code>k</code></em> 个祖先节点是从该节点到根节点路径上的第 <code>k</code> 个节点。</p>
+<p>实现 <code>TreeAncestor</code> 类：</p>
+<ul>
+<li><code>TreeAncestor(int n, int[] parent)</code> 对树和父数组中的节点数初始化对象。</li>
+<li><code>getKthAncestor(int node, int k)</code> 返回节点 <code>node</code> 的第 <code>k</code> 个祖先节点。如果不存在这样的祖先节点，返回 <code>-1</code>。</li>
+</ul>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<p><a href="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/06/14/1528_ex1.png">查看原题配图 ↗</a></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：
+</span></span><span style="display:flex;"><span>[&#34;TreeAncestor&#34;,&#34;getKthAncestor&#34;,&#34;getKthAncestor&#34;,&#34;getKthAncestor&#34;]
+</span></span><span style="display:flex;"><span>[[7,[-1,0,0,1,1,2,2]],[3,1],[5,2],[6,3]]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>输出：
+</span></span><span style="display:flex;"><span>[null,1,0,-1]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>TreeAncestor treeAncestor = new TreeAncestor(7, [-1, 0, 0, 1, 1, 2, 2]);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>treeAncestor.getKthAncestor(3, 1);  // 返回 1，它是 3 的父节点
+</span></span><span style="display:flex;"><span>treeAncestor.getKthAncestor(5, 2);  // 返回 0，它是 5 的祖父节点
+</span></span><span style="display:flex;"><span>treeAncestor.getKthAncestor(6, 3);  // 返回 -1 因为不存在满足要求的祖先节点
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>1 &lt;= k &lt;= n &lt;= 5 * 10^4</code></li>
+<li><code>parent[0] == -1</code> 表示编号为 <code>0</code> 的节点是根节点。</li>
+<li>对于所有的 <code>0 &lt; i &lt; n</code>，<code>0 &lt;= parent[i] &lt; n</code> 总成立</li>
+<li><code>0 &lt;= node &lt; n</code></li>
+<li>至多查询 <code>5 * 10^4</code> 次</li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<p>设 $up[i][j]$ 表示从节点 $i$ 向上走 $2^j$ 步的结果。第一列直接记录父节点。把一次长跳拆成两次等长的短跳，就有</p>
+<p>$$
+up[i][j] = up[up[i][j-1]][j-1]
+$$</p>
+<p>如果中间已经到达 $-1$，这一项也记作 $-1$。题目给出的节点数不超过 50,000，所以表中保留 16 列就够了。</p>
+<p>查询时只处理 $k$ 的二进制表示中为 1 的位。比如 $13=1+4+8$，依次向上跳 1、4、8 步。中途没有祖先就提前返回 $-1$。预处理需要 $O(n\log n)$ 时间和空间，单次查询需要 $O(\log n)$ 时间。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">TreeAncestor</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> __init__(self, n: <span style="color:#007020">int</span>, parent: List[<span style="color:#007020">int</span>]):
+</span></span><span style="display:flex;"><span>        self<span style="color:#666">.</span>log <span style="color:#666">=</span> <span style="color:#40a070">16</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#666">.</span>ancestors <span style="color:#666">=</span> [[<span style="color:#666">-</span><span style="color:#40a070">1</span>] <span style="color:#666">*</span> self<span style="color:#666">.</span>log <span style="color:#007020;font-weight:bold">for</span> _ <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n)]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n):
+</span></span><span style="display:flex;"><span>            self<span style="color:#666">.</span>ancestors[i][<span style="color:#40a070">0</span>] <span style="color:#666">=</span> parent[i]
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> j <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#40a070">1</span>, self<span style="color:#666">.</span>log):
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n):
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> self<span style="color:#666">.</span>ancestors[i][j <span style="color:#666">-</span> <span style="color:#40a070">1</span>] <span style="color:#666">!=</span> <span style="color:#666">-</span><span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>                    self<span style="color:#666">.</span>ancestors[i][j] <span style="color:#666">=</span> self<span style="color:#666">.</span>ancestors[self<span style="color:#666">.</span>ancestors[i][j <span style="color:#666">-</span> <span style="color:#40a070">1</span>]][j <span style="color:#666">-</span> <span style="color:#40a070">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">getKthAncestor</span>(self, node: <span style="color:#007020">int</span>, k: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> j <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(self<span style="color:#666">.</span>log):
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> (k<span style="color:#666">&gt;&gt;</span>j) <span style="color:#666">&amp;</span> <span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>                node <span style="color:#666">=</span> self<span style="color:#666">.</span>ancestors[node][j]
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> node <span style="color:#666">==</span> <span style="color:#666">-</span><span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>                    <span style="color:#007020;font-weight:bold">return</span> <span style="color:#666">-</span><span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> node
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># Your TreeAncestor object will be instantiated and called as such:</span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># obj = TreeAncestor(n, parent)</span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># param_1 = obj.getKthAncestor(node,k)</span>
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

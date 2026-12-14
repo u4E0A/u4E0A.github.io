@@ -1,0 +1,159 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 410 分割数组的最大值 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/410/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="固定最后一个切分点可以做动态规划。反过来固定每段的和上限，就可以用贪心判断这个上限是否可行。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 410 分割数组的最大值</h1>
+    <div class="meta">
+      <time datetime="2024-01-21">2024.01.21</time>
+      <a href="https://leetcode.cn/problems/split-array-largest-sum/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/split-array-largest-sum/solutions/345417/fen-ge-shu-zu-de-zui-da-zhi-by-leetcode-solution/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/greedy/"># 贪心</a><a href="/tags/array/"># 数组</a><a href="/tags/binary-search/"># 二分查找</a><a href="/tags/dynamic-programming/"># 动态规划</a><a href="/tags/prefix-sum/"># 前缀和</a>
+    </div>
+    <p class="abstract">固定最后一个切分点可以做动态规划。反过来固定每段的和上限，就可以用贪心判断这个上限是否可行。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给定一个非负整数数组 <code>nums</code> 和一个整数 <code>k</code>，你需要将这个数组分成 <code>k</code> 个非空的连续子数组。</p>
+<p>设计一个算法使得这 <code>k</code> 个子数组各自和的最大值最小。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：nums = [7,2,5,10,8], k = 2
+</span></span><span style="display:flex;"><span>输出：18
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>一共有四种方法将 nums 分割为 2 个子数组。
+</span></span><span style="display:flex;"><span>其中最好的方式是将其分为 [7,2,5] 和 [10,8]。
+</span></span><span style="display:flex;"><span>因为此时这两个子数组各自的和的最大值为18，在所有情况中最小。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：nums = [1,2,3,4,5], k = 2
+</span></span><span style="display:flex;"><span>输出：9
+</span></span></code></pre></div><h3 id="示例-3">示例 3</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：nums = [1,4,4], k = 3
+</span></span><span style="display:flex;"><span>输出：4
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>1 &lt;= nums.length &lt;= 1000</code></li>
+<li><code>0 &lt;= nums[i] &lt;= 10^6</code></li>
+<li><code>1 &lt;= k &lt;= min(50, nums.length)</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<h3 id="方法一--动态规划">方法一 · 动态规划</h3>
+<p>「将数组分割为 $m$ 段，求……」是动态规划题目常见的问法。</p>
+<p>本题中，我们可以令 $f[i][j]$ 表示将数组的前 $i$ 个数分割为 $j$ 段所能得到的最大连续子数组和的最小值。在进行状态转移时，我们可以考虑第 $j$ 段的具体范围，即我们可以枚举 $k$，其中前 $k$ 个数被分割为 $j−1$ 段，而第 $k+1$ 到第 $i$ 个数为第 $j$ 段。此时，这 $j$ 段子数组中和的最大值，就等于 $f[k][j−1]$ 与 $\textit{sub}(k+1, i)$ 中的较大值，其中 $\textit{sub}(i,j)$ 表示数组 $\textit{nums}$ 中下标落在区间 $[i,j]$ 内的数的和。</p>
+<p>由于我们要使得子数组中和的最大值最小，因此可以列出如下的状态转移方程：</p>
+<p>$$
+f[i][j] = \min_{k=0}^{i-1} \Big\{ \max(f[k][j-1], \textit{sub}(k+1,i)) \Big\}
+$$</p>
+<p>对于状态 $f[i][j]$，由于我们不能分出空的子数组，因此合法的状态必须有 $i \geq j$。对于不合法（$i&lt;j$）的状态，由于我们的目标是求出最小值，因此可以将这些状态全部初始化为一个很大的数。在上述的状态转移方程中，一旦我们尝试从不合法的状态 $f[k][j−1]$ 进行转移，那么 $\max(\cdots)$ 将会是一个很大的数，就不会对最外层的 $\min\{\cdots\}$ 产生任何影响。</p>
+<p>此外，我们还需要将 $f[0][0]$ 的值初始化为 $0$。在上述的状态转移方程中，当 $j=1$ 时，唯一的可能性就是前 $i$ 个数被分成了一段。如果枚举的 $k=0$，那么就代表着这种情况；如果 $k \neq 0$，对应的状态 $f[k][0]$ 是一个不合法的状态，无法进行转移。因此我们需要令 $f[0][0] = 0$。</p>
+<p>最终的答案即为 $f[n][m]$。</p>
+<h3 id="方法二--二分查找--贪心">方法二 · 二分查找 + 贪心</h3>
+<p><strong>思路及算法</strong></p>
+<p>「使……最大值尽可能小」是二分搜索题目常见的问法。</p>
+<p>本题中，我们注意到：当我们选定一个值 $x$，我们可以线性地验证是否存在一种分割方案，满足其最大分割子数组和不超过 $x$。策略如下：</p>
+<blockquote>
+<p>贪心地模拟分割的过程，从前到后遍历数组，用 $\textit{sum}$ 表示当前分割子数组的和，$\textit{cnt}$ 表示已经分割出的子数组的数量（包括当前子数组），那么每当 $\textit{sum}$ 加上当前值超过了 $x$，我们就把当前取的值作为新的一段分割子数组的开头，并将 $\textit{cnt}$ 加 $1$。遍历结束后验证是否 $\textit{cnt}$ 不超过 $m$。</p>
+</blockquote>
+<p>这样我们可以用二分查找来解决。二分的上界为数组 $\textit{nums}$ 中所有元素的和，下界为数组 $\textit{nums}$ 中所有元素的最大值。通过二分查找，我们可以得到最小的最大分割子数组和，这样就可以得到最终的答案了。</p>
+<h2 id="代码">代码</h2>
+<h3 id="方法一--动态规划-1">方法一 · 动态规划</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.util.*</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#902000">int</span> <span style="color:#06287e">splitArray</span><span style="color:#666">(</span><span style="color:#902000">int</span><span style="color:#666">[]</span> nums<span style="color:#666">,</span> <span style="color:#902000">int</span> m<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> n <span style="color:#666">=</span> nums<span style="color:#666">.</span><span style="color:#4070a0">length</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span><span style="color:#666">[][]</span> f <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>n <span style="color:#666">+</span> 1<span style="color:#666">][</span>m <span style="color:#666">+</span> 1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;=</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            Arrays<span style="color:#666">.</span><span style="color:#4070a0">fill</span><span style="color:#666">(</span>f<span style="color:#666">[</span>i<span style="color:#666">],</span> Integer<span style="color:#666">.</span><span style="color:#4070a0">MAX_VALUE</span><span style="color:#666">);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span><span style="color:#666">[]</span> sub <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">new</span> <span style="color:#902000">int</span><span style="color:#666">[</span>n <span style="color:#666">+</span> 1<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            sub<span style="color:#666">[</span>i <span style="color:#666">+</span> 1<span style="color:#666">]</span> <span style="color:#666">=</span> sub<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">+</span> nums<span style="color:#666">[</span>i<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        f<span style="color:#666">[</span>0<span style="color:#666">][</span>0<span style="color:#666">]</span> <span style="color:#666">=</span> 0<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 1<span style="color:#666">;</span> i <span style="color:#666">&lt;=</span> n<span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> j <span style="color:#666">=</span> 1<span style="color:#666">;</span> j <span style="color:#666">&lt;=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">min</span><span style="color:#666">(</span>i<span style="color:#666">,</span> m<span style="color:#666">);</span> j<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> k <span style="color:#666">=</span> 0<span style="color:#666">;</span> k <span style="color:#666">&lt;</span> i<span style="color:#666">;</span> k<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                    f<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">]</span> <span style="color:#666">=</span> Math<span style="color:#666">.</span><span style="color:#4070a0">min</span><span style="color:#666">(</span>f<span style="color:#666">[</span>i<span style="color:#666">][</span>j<span style="color:#666">],</span> Math<span style="color:#666">.</span><span style="color:#4070a0">max</span><span style="color:#666">(</span>f<span style="color:#666">[</span>k<span style="color:#666">][</span>j <span style="color:#666">-</span> 1<span style="color:#666">],</span> sub<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">-</span> sub<span style="color:#666">[</span>k<span style="color:#666">]));</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> f<span style="color:#666">[</span>n<span style="color:#666">][</span>m<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div><h3 id="方法二--二分查找--贪心-1">方法二 · 二分查找 + 贪心</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">java.util.*</span><span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#902000">int</span> <span style="color:#06287e">splitArray</span><span style="color:#666">(</span><span style="color:#902000">int</span><span style="color:#666">[]</span> nums<span style="color:#666">,</span> <span style="color:#902000">int</span> m<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> left <span style="color:#666">=</span> 0<span style="color:#666">,</span> right <span style="color:#666">=</span> 0<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> nums<span style="color:#666">.</span><span style="color:#4070a0">length</span><span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            right <span style="color:#666">+=</span> nums<span style="color:#666">[</span>i<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>left <span style="color:#666">&lt;</span> nums<span style="color:#666">[</span>i<span style="color:#666">])</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                left <span style="color:#666">=</span> nums<span style="color:#666">[</span>i<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">while</span> <span style="color:#666">(</span>left <span style="color:#666">&lt;</span> right<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#60a0b0;font-style:italic">// 这里的二分中值取 mid = (right - left) / 2 + left 是为了防止 (left + right) / 2 的计算结果溢出整型范围。
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"></span>            <span style="color:#902000">int</span> mid <span style="color:#666">=</span> <span style="color:#666">(</span>right <span style="color:#666">-</span> left<span style="color:#666">)</span> <span style="color:#666">/</span> 2 <span style="color:#666">+</span> left<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>check<span style="color:#666">(</span>nums<span style="color:#666">,</span> mid<span style="color:#666">,</span> m<span style="color:#666">))</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                right <span style="color:#666">=</span> mid<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span> <span style="color:#007020;font-weight:bold">else</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                left <span style="color:#666">=</span> mid <span style="color:#666">+</span> 1<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> left<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#902000">boolean</span> <span style="color:#06287e">check</span><span style="color:#666">(</span><span style="color:#902000">int</span><span style="color:#666">[]</span> nums<span style="color:#666">,</span> <span style="color:#902000">int</span> x<span style="color:#666">,</span> <span style="color:#902000">int</span> m<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> sum <span style="color:#666">=</span> 0<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#902000">int</span> cnt <span style="color:#666">=</span> 1<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> <span style="color:#666">(</span><span style="color:#902000">int</span> i <span style="color:#666">=</span> 0<span style="color:#666">;</span> i <span style="color:#666">&lt;</span> nums<span style="color:#666">.</span><span style="color:#4070a0">length</span><span style="color:#666">;</span> i<span style="color:#666">++)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#666">(</span>sum <span style="color:#666">+</span> nums<span style="color:#666">[</span>i<span style="color:#666">]</span> <span style="color:#666">&gt;</span> x<span style="color:#666">)</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                cnt<span style="color:#666">++;</span>
+</span></span><span style="display:flex;"><span>                sum <span style="color:#666">=</span> nums<span style="color:#666">[</span>i<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span> <span style="color:#007020;font-weight:bold">else</span> <span style="color:#666">{</span>
+</span></span><span style="display:flex;"><span>                sum <span style="color:#666">+=</span> nums<span style="color:#666">[</span>i<span style="color:#666">];</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> cnt <span style="color:#666">&lt;=</span> m<span style="color:#666">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#666">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#666">}</span>
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

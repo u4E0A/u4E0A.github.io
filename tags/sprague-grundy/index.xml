@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SG函数 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/sprague-grundy/</link>
+    <description>Recent content in SG函数 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 06 Apr 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/sprague-grundy/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>蓝桥杯 835 盾神与格子游戏</title>
+      <link>https://u4e0a.github.io/lanqiao/835/</link>
+      <pubDate>Thu, 06 Apr 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/835/</guid>
+      <description>题目 一枚石子放在第 $n$ 格。两人轮流从给定的 $m$ 种步长中任选一种，将石子向前移动，移出棋盘的人获胜。输出能保证获胜的最小首步，若先手必败则输出 poor dun。输入首行为 $n</description>
+    </item>
+    
+  </channel>
+</rss>

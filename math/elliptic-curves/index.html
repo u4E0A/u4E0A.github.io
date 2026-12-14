@@ -1,0 +1,184 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>信息安全数学基础 第七章 椭圆曲线 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/math/elliptic-curves/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="从有限域上的曲线方程出发，分别看点的加法、倍点、标量乘法和点数。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1><span class="series-name">信息安全数学基础</span>第七章 椭圆曲线</h1>
+    <div class="meta">
+      <time datetime="2023-11-03">2023.11.03</time>
+      
+      
+      <a href="/tags/abstract-algebra/"># 抽象代数</a><a href="/tags/elliptic-curves/"># 椭圆曲线</a>
+    </div>
+    <p class="abstract">从有限域上的曲线方程出发，分别看点的加法、倍点、标量乘法和点数。</p>
+    <div class="prose"><h2 id="曲线方程与点的加法">曲线方程与点的加法</h2>
+<ol>
+<li>
+<p>设 $p&gt;3$ 为素数。取 $a,b\in \mathrm{GF}(p)$，满足 $4a^3+27b^2\not\equiv0\pmod p$。曲线的短 Weierstrass 方程为
+$$
+E=\{(x,y)\in \mathrm{GF}(p)^2 : y^2=x^3+ax+b\}\cup\{O\}
+$$</p>
+<ul>
+<li>单位元，无穷远点 $O$</li>
+<li>逆元，$(x,-y)$</li>
+</ul>
+</li>
+<li>
+<p>$\mathrm{GF}(p)$ 上椭圆曲线的几何加法</p>
+<ul>
+<li>
+<p>$P+O=P,O+P=P$</p>
+</li>
+<li>
+<p>$O=-O$</p>
+</li>
+<li>
+<p>$P=(x_1,y_1) \neq O \implies -P=(x_1,-y_1)$</p>
+</li>
+<li>
+<p>$Q=-P \implies P+Q=O$</p>
+</li>
+<li>
+<p>$P \neq O,Q \neq O,P \neq Q,P\neq-Q \implies P+Q+R^\prime=O,\ P+Q=-R^\prime$</p>
+<p><img src="/post/info_sec/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80-%E7%AC%AC%E4%B8%83%E7%AB%A0-%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF/image-%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF.png" alt="过两点的直线与曲线交于第三点，再关于横轴对称得到两点之和"></p>
+</li>
+</ul>
+</li>
+<li>
+<p>定义在域 $K$ 上的椭圆曲线 $E$，其 $K$ 有理点与无穷远点组成交换群 $E(K)$。若 $K\subseteq L$，则 $E(K)$ 是 $E(L)$ 的子群。</p>
+</li>
+<li>
+<p>若两条椭圆曲线在 $K$ 上同构，对应的 $K$ 有理点群也同构。</p>
+</li>
+</ol>
+<h2 id="坐标计算与标量乘法">坐标计算与标量乘法</h2>
+<ol>
+<li>
+<p>$\mathrm{GF}(p)$ 上椭圆曲线 $y^2=x^3+ax+b \ (mod \ p)$ 代数加法 $P=(x_1,y_1),Q=(x_2,y_2),R=(x_3,y_3),P+Q=R$</p>
+<ul>
+<li>斜率 $\lambda$
+$$
+\lambda =\left\{ \begin{aligned}
+&amp;\frac{y_2-y_1}{x_2-x_1}(P \neq Q,P \neq -Q)
+\\
+&amp;\frac{3x_1^2+a}{2y_1}\quad(P=Q,\ y_1\ne0)
+\end{aligned} \right.
+$$</li>
+<li>性质
+$$
+\left\{ \begin{aligned}
+&amp;x_1+x_2+x_3= \lambda^2
+\\
+&amp;y_3=-(\lambda(x_3-x_1)+y_1)=-(\lambda(x_3-x_2)+y_2)
+\end{aligned} \right.
+$$</li>
+<li>$R=(\lambda^2-x_1-x_2, \lambda(x_1-x_3)-y_1)$</li>
+</ul>
+</li>
+<li>
+<p>标量乘法</p>
+<ul>
+<li>$nP=P+P+ \cdots + P$</li>
+<li>$2P=P+P,4P=2P+2P,8P=4P+4P \implies 5P=4P+P$</li>
+</ul>
+</li>
+</ol>
+<h2 id="有限域上的点数">有限域上的点数</h2>
+<ol>
+<li>
+<p>$\mathrm{GF}(p^m)$ 上椭圆曲线的点数。记 $K=\mathrm{GF}(p^m)$、$q=p^m$，则群的阶为 $\#E(K)$</p>
+<ul>
+<li>$\#E(K) \leq 2p^m+1,\#E(K) \approx p^m$</li>
+<li>存在 $\#E(K)=q+1-t$ 的充分必要条件
+<ul>
+<li>$t \not\equiv 0 \ (mod \ p),t^2 \leq 4p^m$</li>
+<li>$m$ 是奇数，且下面任意条件成立
+<ul>
+<li>$t=0$</li>
+<li>$t^2=2p^m,p=2$</li>
+<li>$t^2=3p^m,p=3$</li>
+</ul>
+</li>
+<li>$m$ 是偶数，且下面任意条件成立
+<ul>
+<li>$t^2=4p^m$</li>
+<li>$t^2=p^m,p \not\equiv1 \ (mod \ 3)$</li>
+<li>$t=0,p \not\equiv1 \ (mod \ 4)$</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>$p&gt;3,a,b \in \mathrm{GF}(p)\implies \#E_p(a,b)=1+\sum^{p-1}_{x=0}[(\frac{x^3+ax+b}{p})+1]$</p>
+<ul>
+<li>勒让德符号 $\left(\frac{a}{p}\right)\equiv a^{\frac{p-1}{2}}\ mod p$</li>
+</ul>
+</li>
+<li>
+<p>$p&gt;3,p \equiv 3 \ mod \ 4,\forall a \in \mathrm{GF}(p)^* \implies \#E_p(a,0)=p+1$</p>
+</li>
+<li>
+<p>$p&gt;3,p \equiv 2 \ mod \ 3,\forall b \in \mathrm{GF}(p)^* \implies \#E_p(0,b)=p+1$</p>
+</li>
+</ol>
+<h2 id="elgamal-公钥加密">ElGamal 公钥加密</h2>
+<ol>
+<li>密钥生成
+<ul>
+<li>$P \in E_p(a,b),o(P)=n$</li>
+<li>$x,1 &lt; x&lt;n$</li>
+<li>$Q=xP$</li>
+</ul>
+</li>
+<li>加密
+<ul>
+<li>$k,1&lt;k&lt;n$</li>
+<li>$C=(C_1=kP,C_2=P_m+kQ)$</li>
+</ul>
+</li>
+<li>解密
+<ul>
+<li>$C_2-xC_1=P_m+kQ-xkP=P_m$</li>
+</ul>
+</li>
+</ol>
+</div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

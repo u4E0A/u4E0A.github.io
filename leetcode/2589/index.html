@@ -1,0 +1,191 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 2589 完成所有任务的最少时间 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/2589/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="按结束时间处理任务。需要补开机时长时，尽量选靠后的时刻，让后面的任务也有机会用上。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 2589 完成所有任务的最少时间</h1>
+    <div class="meta">
+      <time datetime="2024-05-15">2024.05.15</time>
+      <a href="https://leetcode.cn/problems/minimum-time-to-complete-all-tasks/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/minimum-time-to-complete-all-tasks/solutions/2163130/tan-xin-pythonjavacgo-by-endlesscheng-w3k3/">参考 · 灵茶山艾府 ↗</a>
+      <a href="/tags/stack/"># 栈</a><a href="/tags/greedy/"># 贪心</a><a href="/tags/array/"># 数组</a><a href="/tags/binary-search/"># 二分查找</a><a href="/tags/sorting/"># 排序</a><a href="/tags/segment-tree/"># 线段树</a>
+    </div>
+    <p class="abstract">按结束时间处理任务。需要补开机时长时，尽量选靠后的时刻，让后面的任务也有机会用上。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>你有一台电脑，它可以 同时 运行无数个任务。给你一个二维整数数组 <code>tasks</code>，其中 <code>tasks[i] = [start[i], end[i], duration[i]]</code> 表示第 <code>i</code> 个任务需要在 闭区间 时间段 <code>[start[i], end[i]]</code> 内运行 <code>duration[i]</code> 个整数时间点（但不需要连续）。</p>
+<p>当电脑需要运行任务时，你可以打开电脑，如果空闲时，你可以将电脑关闭。</p>
+<p>请你返回完成所有任务的情况下，电脑最少需要运行多少秒。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：tasks = [[2,3,1],[4,5,1],[1,5,2]]
+</span></span><span style="display:flex;"><span>输出：2
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>- 第一个任务在闭区间 [2, 2] 运行。
+</span></span><span style="display:flex;"><span>- 第二个任务在闭区间 [5, 5] 运行。
+</span></span><span style="display:flex;"><span>- 第三个任务在闭区间 [2, 2] 和 [5, 5] 运行。
+</span></span><span style="display:flex;"><span>电脑总共运行 2 个整数时间点。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：tasks = [[1,3,2],[2,5,3],[5,6,2]]
+</span></span><span style="display:flex;"><span>输出：4
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>- 第一个任务在闭区间 [2, 3] 运行
+</span></span><span style="display:flex;"><span>- 第二个任务在闭区间 [2, 3] 和 [5, 5] 运行。
+</span></span><span style="display:flex;"><span>- 第三个任务在闭区间 [5, 6] 运行。
+</span></span><span style="display:flex;"><span>电脑总共运行 4 个整数时间点。
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>1 &lt;= tasks.length &lt;= 2000</code></li>
+<li><code>tasks[i].length == 3</code></li>
+<li><code>1 &lt;= start[i], end[i] &lt;= 2000</code></li>
+<li><code>1 &lt;= duration[i] &lt;= end[i] - start[i] + 1 </code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<h3 id="方法一--贪心与直接枚举">方法一 · 贪心与直接枚举</h3>
+<p><strong>提示 1</strong></p>
+<p>按照区间右端点从小到大排序。</p>
+<p><strong>提示 2</strong></p>
+<p>排序后，对于区间 $\textit{tasks}[i]$ 来说，它右侧的任务区间要么和它没有交集，要么包含它的一部分后缀。</p>
+<p>例如排序后的区间为 $[1,5],[3,7],[6,8]$，对于 $[1,5]$ 来说，它右边的区间要么和它没有交集，例如 $[6,8]$；要么交集是 $[1,5]$ 的后缀，例如 $[1,5]$ 和 $[3,7]$ 的交集是 $[3,5]$，这是 $[1,5]$ 的后缀（$3,4,5$ 是 $1,2,3,4,5$ 的后缀）。</p>
+<p><strong>提示 3</strong></p>
+<p>遍历排序后的任务，先统计区间内已经开机的时间点，如果个数小于 $\textit{duration}$，则需要新增时间点。根据<strong>提示 2</strong>，尽量把新增的时间点安排在区间 $[\textit{start},\textit{end}]$ 的后缀上，这样下一个区间就能统计到更多已运行的时间点。</p>
+<h3 id="方法二--线段树优化">方法二 · 线段树优化</h3>
+<p>第一个方法需要逐个查看时间点。时间范围很大时，可以用带懒标记的线段树维护每个区间内已经开机的时长。</p>
+<p>对于本题，在更新的时候需要优先递归右子树，从而保证是从右往左更新。其余细节见代码注释。</p>
+<h3 id="方法三--栈与二分查找">方法三 · 栈与二分查找</h3>
+<p>由于每次都是从右到左新增时间点，如果把连续的时间点看成闭区间，那么从右到左新增时间点，会把若干右侧的区间合并成一个大区间，也就是从 $\textit{end}$ 倒着开始，先合并右边，再合并左边，因此可以用栈来优化。</p>
+<p>栈中维护闭区间的左右端点，以及从栈底到栈顶的区间长度之和（类似前缀和）。</p>
+<p>由于一旦发现区间相交就立即合并，所以栈中保存的都是不相交的区间。</p>
+<p>合并前，先尝试在栈中二分查找包含左端点 $\textit{start}$ 的区间。由于栈中还保存了区间长度之和，所以可以快速得到 $[\textit{start},\textit{end}]$ 内已开机的时间点数。</p>
+<p>如果还需要新增时间点，那么就从右到左合并，具体细节见代码。</p>
+<h2 id="代码">代码</h2>
+<h3 id="方法一--贪心与直接枚举-1">方法一 · 贪心与直接枚举</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">findMinimumTime</span>(self, tasks: List[List[<span style="color:#007020">int</span>]]) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        tasks<span style="color:#666">.</span>sort(key<span style="color:#666">=</span><span style="color:#007020;font-weight:bold">lambda</span> t: t[<span style="color:#40a070">1</span>])
+</span></span><span style="display:flex;"><span>        run <span style="color:#666">=</span> [<span style="color:#007020;font-weight:bold">False</span>] <span style="color:#666">*</span> (tasks[<span style="color:#666">-</span><span style="color:#40a070">1</span>][<span style="color:#40a070">1</span>] <span style="color:#666">+</span> <span style="color:#40a070">1</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> start, end, d <span style="color:#007020;font-weight:bold">in</span> tasks:
+</span></span><span style="display:flex;"><span>            d <span style="color:#666">-=</span> <span style="color:#007020">sum</span>(run[start: end <span style="color:#666">+</span> <span style="color:#40a070">1</span>])  <span style="color:#60a0b0;font-style:italic"># 去掉运行中的时间点</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> d <span style="color:#666">&lt;=</span> <span style="color:#40a070">0</span>:  <span style="color:#60a0b0;font-style:italic"># 该任务已完成</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">continue</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#60a0b0;font-style:italic"># 该任务尚未完成，从后往前找没有运行的时间点</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(end, start <span style="color:#666">-</span> <span style="color:#40a070">1</span>, <span style="color:#666">-</span><span style="color:#40a070">1</span>):
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> run[i]:  <span style="color:#60a0b0;font-style:italic"># 已运行</span>
+</span></span><span style="display:flex;"><span>                    <span style="color:#007020;font-weight:bold">continue</span>
+</span></span><span style="display:flex;"><span>                run[i] <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">True</span>  <span style="color:#60a0b0;font-style:italic"># 运行</span>
+</span></span><span style="display:flex;"><span>                d <span style="color:#666">-=</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">if</span> d <span style="color:#666">==</span> <span style="color:#40a070">0</span>:
+</span></span><span style="display:flex;"><span>                    <span style="color:#007020;font-weight:bold">break</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> <span style="color:#007020">sum</span>(run)
+</span></span></code></pre></div><h3 id="方法二--线段树优化-1">方法二 · 线段树优化</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">findMinimumTime</span>(self, tasks: List[List[<span style="color:#007020">int</span>]]) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        tasks<span style="color:#666">.</span>sort(key<span style="color:#666">=</span><span style="color:#007020;font-weight:bold">lambda</span> t: t[<span style="color:#40a070">1</span>])
+</span></span><span style="display:flex;"><span>        u <span style="color:#666">=</span> tasks[<span style="color:#666">-</span><span style="color:#40a070">1</span>][<span style="color:#40a070">1</span>]
+</span></span><span style="display:flex;"><span>        m <span style="color:#666">=</span> <span style="color:#40a070">2</span> <span style="color:#666">&lt;&lt;</span> u<span style="color:#666">.</span>bit_length()
+</span></span><span style="display:flex;"><span>        cnt <span style="color:#666">=</span> [<span style="color:#40a070">0</span>] <span style="color:#666">*</span> m
+</span></span><span style="display:flex;"><span>        todo <span style="color:#666">=</span> [<span style="color:#007020;font-weight:bold">False</span>] <span style="color:#666">*</span> m
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">do</span>(o: <span style="color:#007020">int</span>, l: <span style="color:#007020">int</span>, r: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020;font-weight:bold">None</span>:
+</span></span><span style="display:flex;"><span>            cnt[o] <span style="color:#666">=</span> r <span style="color:#666">-</span> l <span style="color:#666">+</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>            todo[o] <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">True</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">spread</span>(o: <span style="color:#007020">int</span>, l: <span style="color:#007020">int</span>, m: <span style="color:#007020">int</span>, r: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020;font-weight:bold">None</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> todo[o]:
+</span></span><span style="display:flex;"><span>                todo[o] <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">False</span>
+</span></span><span style="display:flex;"><span>                do(o <span style="color:#666">*</span> <span style="color:#40a070">2</span>, l, m)
+</span></span><span style="display:flex;"><span>                do(o <span style="color:#666">*</span> <span style="color:#40a070">2</span> <span style="color:#666">+</span> <span style="color:#40a070">1</span>, m <span style="color:#666">+</span> <span style="color:#40a070">1</span>, r)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#60a0b0;font-style:italic"># 查询区间正在运行的时间点 [L,R]   o,l,r=1,1,u</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">query</span>(o: <span style="color:#007020">int</span>, l: <span style="color:#007020">int</span>, r: <span style="color:#007020">int</span>, L: <span style="color:#007020">int</span>, R: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> L <span style="color:#666">&lt;=</span> l <span style="color:#007020;font-weight:bold">and</span> r <span style="color:#666">&lt;=</span> R: <span style="color:#007020;font-weight:bold">return</span> cnt[o]
+</span></span><span style="display:flex;"><span>            m <span style="color:#666">=</span> (l <span style="color:#666">+</span> r) <span style="color:#666">//</span> <span style="color:#40a070">2</span>
+</span></span><span style="display:flex;"><span>            spread(o, l, m, r)
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> m <span style="color:#666">&gt;=</span> R: <span style="color:#007020;font-weight:bold">return</span> query(o <span style="color:#666">*</span> <span style="color:#40a070">2</span>, l, m, L, R)
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> m <span style="color:#666">&lt;</span> L: <span style="color:#007020;font-weight:bold">return</span> query(o <span style="color:#666">*</span> <span style="color:#40a070">2</span> <span style="color:#666">+</span> <span style="color:#40a070">1</span>, m <span style="color:#666">+</span> <span style="color:#40a070">1</span>, r, L, R)
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">return</span> query(o <span style="color:#666">*</span> <span style="color:#40a070">2</span>, l, m, L, R) <span style="color:#666">+</span> query(o <span style="color:#666">*</span> <span style="color:#40a070">2</span> <span style="color:#666">+</span> <span style="color:#40a070">1</span>, m <span style="color:#666">+</span> <span style="color:#40a070">1</span>, r, L, R)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#60a0b0;font-style:italic"># 在区间 [L,R] 的后缀上新增 suffix 个时间点    o,l,r=1,1,u</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#60a0b0;font-style:italic"># 相当于把线段树二分和线段树更新合并成了一个函数，时间复杂度为 O(log u)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">update</span>(o: <span style="color:#007020">int</span>, l: <span style="color:#007020">int</span>, r: <span style="color:#007020">int</span>, L: <span style="color:#007020">int</span>, R: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020;font-weight:bold">None</span>:
+</span></span><span style="display:flex;"><span>            size <span style="color:#666">=</span> r <span style="color:#666">-</span> l <span style="color:#666">+</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> cnt[o] <span style="color:#666">==</span> size: <span style="color:#007020;font-weight:bold">return</span>  <span style="color:#60a0b0;font-style:italic"># 全部为运行中</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">nonlocal</span> suffix
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> L <span style="color:#666">&lt;=</span> l <span style="color:#007020;font-weight:bold">and</span> r <span style="color:#666">&lt;=</span> R <span style="color:#007020;font-weight:bold">and</span> size <span style="color:#666">-</span> cnt[o] <span style="color:#666">&lt;=</span> suffix:  <span style="color:#60a0b0;font-style:italic"># 整个区间全部改为运行中</span>
+</span></span><span style="display:flex;"><span>                suffix <span style="color:#666">-=</span> size <span style="color:#666">-</span> cnt[o]
+</span></span><span style="display:flex;"><span>                do(o, l, r)
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">return</span>
+</span></span><span style="display:flex;"><span>            m <span style="color:#666">=</span> (l <span style="color:#666">+</span> r) <span style="color:#666">//</span> <span style="color:#40a070">2</span>
+</span></span><span style="display:flex;"><span>            spread(o, l, m, r)
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> m <span style="color:#666">&lt;</span> R: update(o <span style="color:#666">*</span> <span style="color:#40a070">2</span> <span style="color:#666">+</span> <span style="color:#40a070">1</span>, m <span style="color:#666">+</span> <span style="color:#40a070">1</span>, r, L, R)  <span style="color:#60a0b0;font-style:italic"># 先更新右子树</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> suffix: update(o <span style="color:#666">*</span> <span style="color:#40a070">2</span>, l, m, L, R)  <span style="color:#60a0b0;font-style:italic"># 再更新左子树（如果还有需要新增的时间点）</span>
+</span></span><span style="display:flex;"><span>            cnt[o] <span style="color:#666">=</span> cnt[o <span style="color:#666">*</span> <span style="color:#40a070">2</span>] <span style="color:#666">+</span> cnt[o <span style="color:#666">*</span> <span style="color:#40a070">2</span> <span style="color:#666">+</span> <span style="color:#40a070">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> start, end, d <span style="color:#007020;font-weight:bold">in</span> tasks:
+</span></span><span style="display:flex;"><span>            suffix <span style="color:#666">=</span> d <span style="color:#666">-</span> query(<span style="color:#40a070">1</span>, <span style="color:#40a070">1</span>, u, start, end)  <span style="color:#60a0b0;font-style:italic"># 去掉运行中的时间点</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> suffix <span style="color:#666">&gt;</span> <span style="color:#40a070">0</span>: update(<span style="color:#40a070">1</span>, <span style="color:#40a070">1</span>, u, start, end)  <span style="color:#60a0b0;font-style:italic"># 新增时间点</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> cnt[<span style="color:#40a070">1</span>]
+</span></span></code></pre></div><h3 id="方法三--栈与二分查找-1">方法三 · 栈与二分查找</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">bisect</span> <span style="color:#007020;font-weight:bold">import</span> bisect_left
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">findMinimumTime</span>(self, tasks: List[List[<span style="color:#007020">int</span>]]) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        tasks<span style="color:#666">.</span>sort(key<span style="color:#666">=</span><span style="color:#007020;font-weight:bold">lambda</span> t: t[<span style="color:#40a070">1</span>])
+</span></span><span style="display:flex;"><span>        <span style="color:#60a0b0;font-style:italic"># 栈中保存闭区间左右端点，栈底到栈顶的区间长度的和</span>
+</span></span><span style="display:flex;"><span>        st <span style="color:#666">=</span> [(<span style="color:#666">-</span><span style="color:#40a070">2</span>, <span style="color:#666">-</span><span style="color:#40a070">2</span>, <span style="color:#40a070">0</span>)]  <span style="color:#60a0b0;font-style:italic"># 哨兵，保证不和任何区间相交</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> start, end, d <span style="color:#007020;font-weight:bold">in</span> tasks:
+</span></span><span style="display:flex;"><span>            _, r, s <span style="color:#666">=</span> st[bisect_left(st, (start,)) <span style="color:#666">-</span> <span style="color:#40a070">1</span>]
+</span></span><span style="display:flex;"><span>            d <span style="color:#666">-=</span> st[<span style="color:#666">-</span><span style="color:#40a070">1</span>][<span style="color:#40a070">2</span>] <span style="color:#666">-</span> s  <span style="color:#60a0b0;font-style:italic"># 去掉运行中的时间点</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> start <span style="color:#666">&lt;=</span> r:  <span style="color:#60a0b0;font-style:italic"># start 在区间 st[i] 内</span>
+</span></span><span style="display:flex;"><span>                d <span style="color:#666">-=</span> r <span style="color:#666">-</span> start <span style="color:#666">+</span> <span style="color:#40a070">1</span>  <span style="color:#60a0b0;font-style:italic"># 去掉运行中的时间点</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> d <span style="color:#666">&lt;=</span> <span style="color:#40a070">0</span>:
+</span></span><span style="display:flex;"><span>                <span style="color:#007020;font-weight:bold">continue</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">while</span> end <span style="color:#666">-</span> st[<span style="color:#666">-</span><span style="color:#40a070">1</span>][<span style="color:#40a070">1</span>] <span style="color:#666">&lt;=</span> d:  <span style="color:#60a0b0;font-style:italic"># 剩余的 d 填充区间后缀</span>
+</span></span><span style="display:flex;"><span>                l, r, _ <span style="color:#666">=</span> st<span style="color:#666">.</span>pop()
+</span></span><span style="display:flex;"><span>                d <span style="color:#666">+=</span> r <span style="color:#666">-</span> l <span style="color:#666">+</span> <span style="color:#40a070">1</span>  <span style="color:#60a0b0;font-style:italic"># 合并区间</span>
+</span></span><span style="display:flex;"><span>            st<span style="color:#666">.</span>append((end <span style="color:#666">-</span> d <span style="color:#666">+</span> <span style="color:#40a070">1</span>, end, st[<span style="color:#666">-</span><span style="color:#40a070">1</span>][<span style="color:#40a070">2</span>] <span style="color:#666">+</span> d))
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> st[<span style="color:#666">-</span><span style="color:#40a070">1</span>][<span style="color:#40a070">2</span>]
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

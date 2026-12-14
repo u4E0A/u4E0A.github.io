@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>群论 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/group-theory/</link>
+    <description>Recent content in 群论 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 03 Nov 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/group-theory/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>信息安全数学基础 第三章 群</title>
+      <link>https://u4e0a.github.io/math/groups/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/groups/</guid>
+      <description>群的定义与基本性质 群 满足结合律 $(a \circ b)\circ c=a \circ (b\circ c)$ 有单位元 $e$ 有逆元 $a^{-1}$ （运算封闭） 群 $G$ 的性质 $a\in G,e \circ a=a \circ e =a$ $\forall a \in G,\exist_{=1} b \in G,ab=ba=e$ $\forall a,b,c,ab=ac \implies b=c$ $\forall a,b \in G$ $ax=b$ 解唯一 $xa=b$ 解唯一 $\forall a,b \in G , (ab)^{-1}=b^{-1}a^{-1}$ 集合</description>
+    </item>
+    
+  </channel>
+</rss>

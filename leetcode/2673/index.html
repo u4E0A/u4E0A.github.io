@@ -1,0 +1,105 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 2673 使二叉树所有路径值相等的最小代价 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/2673/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="从兄弟节点开始配平路径。较短的一侧补齐差额后，两棵子树就可以合并成一个值交给父节点。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 2673 使二叉树所有路径值相等的最小代价</h1>
+    <div class="meta">
+      <time datetime="2024-02-28">2024.02.28</time>
+      <a href="https://leetcode.cn/problems/make-costs-of-paths-equal-in-a-binary-tree/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/make-costs-of-paths-equal-in-a-binary-tree/solutions/2656293/shi-er-cha-shu-suo-you-lu-jing-zhi-xiang-65hk/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/greedy/"># 贪心</a><a href="/tags/tree/"># 树</a><a href="/tags/array/"># 数组</a><a href="/tags/dynamic-programming/"># 动态规划</a><a href="/tags/binary-tree/"># 二叉树</a>
+    </div>
+    <p class="abstract">从兄弟节点开始配平路径。较短的一侧补齐差额后，两棵子树就可以合并成一个值交给父节点。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给你一个整数 <code>n</code> 表示一棵 满二叉树 里面节点的数目，节点编号从 <code>1</code> 到 <code>n</code>。根节点编号为 <code>1</code>，树中每个非叶子节点 <code>i</code> 都有两个孩子，分别是左孩子 <code>2 * i</code> 和右孩子 <code>2 * i + 1</code>。</p>
+<p>树中每个节点都有一个值，用下标从 0 开始、长度为 <code>n</code> 的整数数组 <code>cost</code> 表示，其中 <code>cost[i]</code> 是第 <code>i + 1</code> 个节点的值。每次操作，你可以将树中 任意 节点的值 增加 <code>1</code>。你可以执行操作 任意 次。</p>
+<p>你的目标是让根到每一个 叶子节点 的路径值相等。请你返回 最少 需要执行增加操作多少次。</p>
+<p>注意：</p>
+<ul>
+<li>满二叉树 指的是一棵树，它满足树中除了叶子节点外每个节点都恰好有 2 个子节点，且所有叶子节点距离根节点距离相同。</li>
+<li>路径值 指的是路径上所有节点的值之和。</li>
+</ul>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<p><a href="https://assets.leetcode.com/uploads/2023/04/04/binaryytreeedrawio-4.png">查看原题配图 ↗</a></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：n = 7, cost = [1,5,2,2,3,3,1]
+</span></span><span style="display:flex;"><span>输出：6
+</span></span><span style="display:flex;"><span>解释：我们执行以下的增加操作：
+</span></span><span style="display:flex;"><span>- 将节点 4 的值增加一次。
+</span></span><span style="display:flex;"><span>- 将节点 3 的值增加三次。
+</span></span><span style="display:flex;"><span>- 将节点 7 的值增加两次。
+</span></span><span style="display:flex;"><span>从根到叶子的每一条路径值都为 9。
+</span></span><span style="display:flex;"><span>总共增加次数为 1 + 3 + 2 = 6。
+</span></span><span style="display:flex;"><span>这是最小的答案。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<p><a href="https://assets.leetcode.com/uploads/2023/04/04/binaryytreee2drawio.png">查看原题配图 ↗</a></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：n = 3, cost = [5,3,3]
+</span></span><span style="display:flex;"><span>输出：0
+</span></span><span style="display:flex;"><span>解释：两条路径已经有相等的路径值，所以不需要执行任何增加操作。
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>3 &lt;= n &lt;= 10^5</code></li>
+<li><code>n + 1</code> 是 <code>2</code> 的幂</li>
+<li><code>cost.length == n</code></li>
+<li><code>1 &lt;= cost[i] &lt;= 10^4</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<p>我们首先考虑所有的叶节点。</p>
+<p>对于任一叶节点，它的值为 $x$，它的兄弟节点的值为 $y$。可以发现，对于树上的其余节点，它们要么同时是这两个叶节点的祖先，要么同时不是这两个叶节点的祖先。对这些节点进行一次操作，要么同时增加了根到这两个叶节点的路径值 $1$，要么没有任何效果。因此，要想使得根到这两个叶节点的路径值相等，我们只能增加 $x$ 和 $y$ 本身。</p>
+<p>由于我们希望操作次数最少，那么应该进行 $|x - y|$ 次操作，将较小的值增加至与较大的值相等。</p>
+<p>待考虑完所有叶节点之后，互为兄弟节点的叶节点的值两两相等（并且根到它们的路径值显然也相等）。如果我们还需要操作某个叶节点，那么为了使得路径值相等，它的兄弟节点同样也需要操作。此时就需要两次操作，但不如直接操作它们的双亲节点，可以省去一次操作。</p>
+<p>因此，所有的叶节点都无需进行操作。我们就可以将它们全部移除。为了使得路径值保持不变，我们可以将叶节点的值增加至它们的双亲节点。这样一来，所有的双亲节点都变成了新的叶节点，我们重复进行上述操作即可。当只剩一个节点（根节点）时，就可以得到最终的答案。</p>
+<p><strong>细节</strong></p>
+<p>由于本题中的树是以数组形式给定的，因此只需要对数组进行一次逆序遍历，就等价于对整个树进行了一次从叶节点开始的，自底向上的遍历。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">minIncrements</span>(self, n: <span style="color:#007020">int</span>, cost: List[<span style="color:#007020">int</span>]) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        ans <span style="color:#666">=</span> <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(n <span style="color:#666">-</span> <span style="color:#40a070">2</span>, <span style="color:#40a070">0</span>, <span style="color:#666">-</span><span style="color:#40a070">2</span>):
+</span></span><span style="display:flex;"><span>            ans <span style="color:#666">+=</span> <span style="color:#007020">abs</span>(cost[i] <span style="color:#666">-</span> cost[i <span style="color:#666">+</span> <span style="color:#40a070">1</span>])
+</span></span><span style="display:flex;"><span>            <span style="color:#60a0b0;font-style:italic"># 叶节点 i 和 i+1 的双亲节点下标为 i/2（整数除法）</span>
+</span></span><span style="display:flex;"><span>            cost[i <span style="color:#666">//</span> <span style="color:#40a070">2</span>] <span style="color:#666">+=</span> <span style="color:#007020">max</span>(cost[i], cost[i <span style="color:#666">+</span> <span style="color:#40a070">1</span>])
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> ans
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

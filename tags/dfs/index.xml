@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>深度优先搜索 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/dfs/</link>
+    <description>Recent content in 深度优先搜索 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 24 Apr 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/dfs/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>力扣 2385 感染二叉树需要的总时间</title>
+      <link>https://u4e0a.github.io/leetcode/2385/</link>
+      <pubDate>Wed, 24 Apr 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2385/</guid>
+      <description>题目 给你一棵二叉树的根节点 root，二叉树中节点的值 互不相同。另给你一个整数 start。在第 0 分钟，感染 将会从值为 start 的节点开始爆发。 每分钟，如果节点满足以下全部</description>
+    </item>
+    
+    <item>
+      <title>力扣 1483 树节点的第 K 个祖先</title>
+      <link>https://u4e0a.github.io/leetcode/1483/</link>
+      <pubDate>Sun, 07 Apr 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/1483/</guid>
+      <description>题目 给你一棵树，树上有 n 个节点，按从 0 到 n-1 编号。树以父节点数组的形式给出，其中 parent[i] 是节点 i 的父节点。树的根节点是编号为 0 的节点。 树节点的第 k 个祖先节点是从该节点到</description>
+    </item>
+    
+    <item>
+      <title>力扣 2581 统计可能的树根数目</title>
+      <link>https://u4e0a.github.io/leetcode/2581/</link>
+      <pubDate>Thu, 29 Feb 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2581/</guid>
+      <description>题目 Alice 有一棵 n 个节点的树，节点编号为 0 到 n - 1。树用一个长度为 n - 1 的二维整数数组 edges 表示，其中 edges[i] = [ai, bi]，表示树中节点 ai 和 bi 之间有一条边。 Alice 想要 Bob 找到这棵树的</description>
+    </item>
+    
+    <item>
+      <title>力扣 2867 统计树中的合法路径数目</title>
+      <link>https://u4e0a.github.io/leetcode/2867/</link>
+      <pubDate>Tue, 27 Feb 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/2867/</guid>
+      <description>题目 给你一棵 n 个节点的无向树，节点编号为 1 到 n。给你一个整数 n 和一个长度为 n - 1 的二维整数数组 edges，其中 edges[i] = [u[i], v[i]] 表示节点 u[i] 和 v[i] 在树中有一条边。 请你返回树中</description>
+    </item>
+    
+    <item>
+      <title>力扣 514 自由之路</title>
+      <link>https://u4e0a.github.io/leetcode/514/</link>
+      <pubDate>Mon, 29 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/leetcode/514/</guid>
+      <description>题目 电子游戏“辐射4”中，任务 “通向自由” 要求玩家到达名为 “Freedom Trail Ring” 的金属表盘，并使用表盘拼写特定关键词才能开门。 给定一个字符串 ring，表示</description>
+    </item>
+    
+    <item>
+      <title>蓝桥杯 1001 跳马</title>
+      <link>https://u4e0a.github.io/lanqiao/1001/</link>
+      <pubDate>Wed, 08 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/lanqiao/1001/</guid>
+      <description>题目 在 $8\times8$ 的棋盘上，马从 $(a,b)$ 跳到 $(c,d)$ 最少需要几步？输入四个坐标，范围均为 1 到 8。若无法到达，输出 -1。 输入输出样例 输入 1 1 2 3 输出 1 题解 我最初想从位移方程入手，但每一</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,107 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 2952 需要添加的硬币的最小数量 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/2952/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="如果已经能拼出从 0 到 s − 1 的所有金额，下一枚硬币只需看它能否接上 s 这个缺口。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 2952 需要添加的硬币的最小数量</h1>
+    <div class="meta">
+      <time datetime="2024-03-30">2024.03.30</time>
+      <a href="https://leetcode.cn/problems/minimum-number-of-coins-to-be-added/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/minimum-number-of-coins-to-be-added/solutions/2551707/yong-gui-na-fa-si-kao-pythonjavacgo-by-e-8etj/">参考 · 灵茶山艾府 ↗</a>
+      <a href="/tags/greedy/"># 贪心</a><a href="/tags/array/"># 数组</a><a href="/tags/sorting/"># 排序</a>
+    </div>
+    <p class="abstract">如果已经能拼出从 0 到 s − 1 的所有金额，下一枚硬币只需看它能否接上 s 这个缺口。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给你一个下标从 0 开始的整数数组 <code>coins</code>，表示可用的硬币的面值，以及一个整数 <code>target</code>。</p>
+<p>如果存在某个 <code>coins</code> 的子序列总和为 <code>x</code>，那么整数 <code>x</code> 就是一个 可取得的金额。</p>
+<p>返回需要添加到数组中的 任意面值 硬币的 最小数量，使范围 <code>[1, target]</code> 内的每个整数都属于 可取得的金额。</p>
+<p>数组的 子序列 是通过删除原始数组的一些（可能不删除）元素而形成的新的 非空 数组，删除过程不会改变剩余元素的相对位置。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：coins = [1,4,10], target = 19
+</span></span><span style="display:flex;"><span>输出：2
+</span></span><span style="display:flex;"><span>解释：需要添加面值为 2 和 8 的硬币各一枚，得到硬币数组 [1,2,4,8,10]。
+</span></span><span style="display:flex;"><span>可以证明从 1 到 19 的所有整数都可由数组中的硬币组合得到，且需要添加到数组中的硬币数目最小为 2。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：coins = [1,4,10,5,7,19], target = 19
+</span></span><span style="display:flex;"><span>输出：1
+</span></span><span style="display:flex;"><span>解释：只需要添加一枚面值为 2 的硬币，得到硬币数组 [1,2,4,5,7,10,19]。
+</span></span><span style="display:flex;"><span>可以证明从 1 到 19 的所有整数都可由数组中的硬币组合得到，且需要添加到数组中的硬币数目最小为 1。
+</span></span></code></pre></div><h3 id="示例-3">示例 3</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：coins = [1,1,1], target = 20
+</span></span><span style="display:flex;"><span>输出：3
+</span></span><span style="display:flex;"><span>解释：
+</span></span><span style="display:flex;"><span>需要添加面值为 4、8 和 16 的硬币各一枚，得到硬币数组 [1,1,1,4,8,16]。
+</span></span><span style="display:flex;"><span>可以证明从 1 到 20 的所有整数都可由数组中的硬币组合得到，且需要添加到数组中的硬币数目最小为 3。
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>1 &lt;= target &lt;= 10^5</code></li>
+<li><code>1 &lt;= coins.length &lt;= 10^5</code></li>
+<li><code>1 &lt;= coins[i] &lt;= target</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<p><strong>观察</strong>
+为方便描述，把 $0$ 也算作可以得到的数。</p>
+<p>假设现在得到了区间 $[0,s-1]$ 中的所有整数，如果此时遍历到整数 $x=\textit{coins}[i]$，那么把 $[0,s-1]$ 中的每个整数都增加 $x$，我们就得到了区间 $[x,s+x-1]$ 中的所有整数。</p>
+<p><strong>思路</strong>
+把 $\textit{coins}$ 从小到大排序，遍历 $x=\textit{coins}[i]$。分类讨论，看是否要添加数字：</p>
+<ul>
+<li>如果 $x \le s$，那么合并 $[0,s-1]$ 和 $[x,s+x-1]$ 这两个区间，我们可以得到 $[0,s+x-1]$ 中的所有整数。</li>
+<li>如果 $x &gt; s$，或者遍历完了 $\textit{coins}$ 数组，这意味着我们无法得到 $s$，那么就一定要把 $s$ 加到数组中（加一个比 $s$ 还小的数字就没法得到更大的数，不够贪），这样就可以得到了 $[s,2s-1]$ 中的所有整数，再与 $[0,s-1]$ 合并，可以得到 $[0,2s-1]$ 中的所有整数。然后再考虑 $x$ 和 $2s$ 的大小关系，继续分类讨论。</li>
+</ul>
+<p>当 $s &gt; \textit{target}$ 时，我们就得到了 $[1,target]$ 中的所有整数，退出循环。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">minimumAddedCoins</span>(self, coins: List[<span style="color:#007020">int</span>], target: <span style="color:#007020">int</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+</span></span><span style="display:flex;"><span>        coins<span style="color:#666">.</span>sort()
+</span></span><span style="display:flex;"><span>        ans, s, i <span style="color:#666">=</span> <span style="color:#40a070">0</span>, <span style="color:#40a070">1</span>, <span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">while</span> s <span style="color:#666">&lt;=</span> target:
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">if</span> i <span style="color:#666">&lt;</span> <span style="color:#007020">len</span>(coins) <span style="color:#007020;font-weight:bold">and</span> coins[i] <span style="color:#666">&lt;=</span> s:
+</span></span><span style="display:flex;"><span>                s <span style="color:#666">+=</span> coins[i]
+</span></span><span style="display:flex;"><span>                i <span style="color:#666">+=</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">else</span>:
+</span></span><span style="display:flex;"><span>                s <span style="color:#666">*=</span> <span style="color:#40a070">2</span>  <span style="color:#60a0b0;font-style:italic"># 必须添加 s</span>
+</span></span><span style="display:flex;"><span>                ans <span style="color:#666">+=</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">return</span> ans
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

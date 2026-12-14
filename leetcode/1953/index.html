@@ -1,0 +1,116 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>力扣 1953 你可以工作的最大周数 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/leetcode/1953/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="把其他项目的工作周当成间隔，看看最长的那个项目有多少周可以穿插进去。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1>力扣 1953 你可以工作的最大周数</h1>
+    <div class="meta">
+      <time datetime="2024-05-16">2024.05.16</time>
+      <a href="https://leetcode.cn/problems/maximum-number-of-weeks-for-which-you-can-work/">原题 ↗</a>
+      <a href="https://leetcode.cn/problems/maximum-number-of-weeks-for-which-you-can-work/solutions/908442/ni-ke-yi-gong-zuo-de-zui-da-zhou-shu-by-rbidw/">参考 · 力扣官方题解 ↗</a>
+      <a href="/tags/greedy/"># 贪心</a><a href="/tags/array/"># 数组</a>
+    </div>
+    <p class="abstract">把其他项目的工作周当成间隔，看看最长的那个项目有多少周可以穿插进去。</p>
+    <div class="prose"><h2 id="题目">题目</h2>
+<p>给你 <code>n</code> 个项目，编号从 <code>0</code> 到 <code>n - 1</code>。同时给你一个整数数组 <code>milestones</code>，其中每个 <code>milestones[i]</code> 表示第 <code>i</code> 个项目中的阶段任务数量。</p>
+<p>你可以按下面两个规则参与项目中的工作：</p>
+<ul>
+<li>每周，你将会完成 某一个 项目中的 恰好一个 阶段任务。你每周都 必须 工作。</li>
+<li>在 连续的 两周中，你 不能 参与并完成同一个项目中的两个阶段任务。</li>
+</ul>
+<p>一旦所有项目中的全部阶段任务都完成，或者仅剩余一个阶段任务都会导致你违反上面的规则，那么你将 停止工作。注意，由于这些条件的限制，你可能无法完成所有阶段任务。</p>
+<p>返回在不违反上面规则的情况下你 最多 能工作多少周。</p>
+<details>
+<summary>示例与数据范围</summary>
+<h3 id="示例-1">示例 1</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：milestones = [1,2,3]
+</span></span><span style="display:flex;"><span>输出：6
+</span></span><span style="display:flex;"><span>解释：一种可能的情形是：
+</span></span><span style="display:flex;"><span>- 第 1 周，你参与并完成项目 0 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 2 周，你参与并完成项目 2 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 3 周，你参与并完成项目 1 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 4 周，你参与并完成项目 2 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 5 周，你参与并完成项目 1 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 6 周，你参与并完成项目 2 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>总周数是 6。
+</span></span></code></pre></div><h3 id="示例-2">示例 2</h3>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>输入：milestones = [5,2,1]
+</span></span><span style="display:flex;"><span>输出：7
+</span></span><span style="display:flex;"><span>解释：一种可能的情形是：
+</span></span><span style="display:flex;"><span>- 第 1 周，你参与并完成项目 0 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 2 周，你参与并完成项目 1 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 3 周，你参与并完成项目 0 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 4 周，你参与并完成项目 1 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 5 周，你参与并完成项目 0 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 6 周，你参与并完成项目 2 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>- 第 7 周，你参与并完成项目 0 中的一个阶段任务。
+</span></span><span style="display:flex;"><span>总周数是 7。
+</span></span><span style="display:flex;"><span>注意，你不能在第 8 周参与完成项目 0 中的最后一个阶段任务，因为这会违反规则。
+</span></span><span style="display:flex;"><span>因此，项目 0 中会有一个阶段任务维持未完成状态。
+</span></span></code></pre></div><h3 id="数据范围">数据范围</h3>
+<ul>
+<li><code>n == milestones.length</code></li>
+<li><code>1 &lt;= n &lt;= 10^5</code></li>
+<li><code>1 &lt;= milestones[i] &lt;= 10^9</code></li>
+</ul>
+</details>
+<h2 id="题解">题解</h2>
+<p>设耗时最长的项目需要 $L$ 周，其余项目合计需要 $R$ 周。要把最长项目的各周拆开，中间至少需要 $L-1$ 个间隔。</p>
+<h3 id="能否排满所有项目">能否排满所有项目？</h3>
+<p>如果 $L&gt;R+1$，其余项目不够填满所有间隔。让最长项目和其他项目交替出现，以最长项目开头和结尾，就能工作 $2R+1$ 周。</p>
+<p>如果 $L\le R+1$，可以把所有项目按工作量从大到小排序，先填奇数周，再填偶数周。每个项目占用的周数都不超过总周数的一半向上取整。排在最前面的项目最多填满奇数周，后续项目即使跨过奇偶位置的分界，也不会占据相邻两周。</p>
+<h3 id="计算答案">计算答案</h3>
+<p>实际只需遍历数组求出总量和最大值，返回 $\min(L+R,2R+1)$。时间复杂度为 $O(n)$，额外空间为 $O(1)$。</p>
+<h2 id="代码">代码</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">from</span> <span style="color:#0e84b5;font-weight:bold">typing</span> <span style="color:#007020;font-weight:bold">import</span> List
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">numberOfWeeks</span>(self, milestones: List[<span style="color:#007020">int</span>]):
+</span></span><span style="display:flex;"><span>        <span style="color:#60a0b0;font-style:italic"># 耗时最长工作所需周数</span>
+</span></span><span style="display:flex;"><span>        longest <span style="color:#666">=</span> <span style="color:#007020">max</span>(milestones)
+</span></span><span style="display:flex;"><span>        <span style="color:#60a0b0;font-style:italic"># 其余工作共计所需周数</span>
+</span></span><span style="display:flex;"><span>        rest <span style="color:#666">=</span> <span style="color:#007020">sum</span>(milestones) <span style="color:#666">-</span> longest
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">if</span> longest <span style="color:#666">&gt;</span> rest <span style="color:#666">+</span> <span style="color:#40a070">1</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#60a0b0;font-style:italic"># 此时无法完成所耗时最长的工作</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">return</span> rest <span style="color:#666">*</span> <span style="color:#40a070">2</span> <span style="color:#666">+</span> <span style="color:#40a070">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#007020;font-weight:bold">else</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#60a0b0;font-style:italic"># 此时可以完成所有工作</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#007020;font-weight:bold">return</span> longest <span style="color:#666">+</span> rest
+</span></span></code></pre></div></div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

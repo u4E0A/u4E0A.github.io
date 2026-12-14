@@ -1,0 +1,145 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>信息安全数学基础 第一章 整除 · u4E0A</title>
+<link rel="canonical" href="https://u4e0a.github.io/math/divisibility/">
+<link rel="alternate" type="application/rss+xml" title="u4E0A" href="/index.xml">
+<meta name="description" content="从带余除法出发，整理辗转相除法、裴蜀等式和素因数分解之间的联系。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/studio.css?v=5aee631e00409447bbd87e3aa23ce6d3">
+
+<script src="/studio.js?v=0871f25551fde6a36de087cd906f03d5" defer></script>
+
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+
+</head>
+<body id="top" class="inside">
+<header class="wrap mast">
+  <a class="wordmark" href="/" aria-label="u4E0A 首页">u4E0A</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/posts/" aria-current="page">笔记</a>
+    <a href="https://github.com/u4E0A">GitHub <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+  </nav>
+</header>
+
+<main class="wrap reading">
+  <a class="back" href="/posts/">← 笔记归档</a>
+  <article>
+    <h1><span class="series-name">信息安全数学基础</span>第一章 整除</h1>
+    <div class="meta">
+      <time datetime="2023-11-03">2023.11.03</time>
+      
+      
+      <a href="/tags/elementary-number-theory/"># 初等数论</a>
+    </div>
+    <p class="abstract">从带余除法出发，整理辗转相除法、裴蜀等式和素因数分解之间的联系。</p>
+    <div class="prose"><h2 id="整除与带余除法">整除与带余除法</h2>
+<ol>
+<li>
+<p>$\forall a,b,c \in Z$</p>
+<ul>
+<li>$a|b,b|c \implies a|c$</li>
+<li>$a|b,a|c \iff \forall x,y \in Z ,a|bx+cy$</li>
+<li>$m\neq 0 ,a|b \iff ma|mb$</li>
+<li>$a|b,b|a \implies a=\pm b$</li>
+</ul>
+</li>
+<li>
+<p><strong>带余除法</strong>。给定整数 $a,b$，若 $a\ne0$，则存在唯一的一对整数 $q,r$，使得 $b=aq+r$ 且 $0\le r&lt;|a|$。</p>
+</li>
+</ol>
+<h2 id="最大公因数与裴蜀等式">最大公因数与裴蜀等式</h2>
+<ol>
+<li>
+<p>$\forall a,b,c \in Z$</p>
+<ul>
+<li>$\gcd(a,b)=\gcd(b,a)=\gcd(-a,b)=\gcd(a,-b)$</li>
+<li>$a|b \implies \gcd(a,b)=|a|$</li>
+<li>$\forall a,b\in Z,\gcd(a,b)|ax+by$</li>
+<li>$\forall a,b\in Z ,\exists x,y \in Z ,\gcd(a,b)=xa+yb$</li>
+<li>$\exists a,b,c,q\in Z ,a=bq+c\implies \gcd(a,b)=\gcd(b,c)$</li>
+<li>$\gcd \left ( \frac{a}{\gcd(a,b)},\frac{b}{\gcd(a,b)} \right)=1$</li>
+<li>$\exists a,b,m \in Z,a|m,b|m \implies \operatorname{lcm}[a,b]|m$</li>
+</ul>
+</li>
+<li>
+<p>辗转相除法</p>
+<ul>
+<li>$\exists a,b,c,q\in Z ,a=bq+c\implies \gcd(a,b)=\gcd(b,c)$</li>
+<li>当 $a,b$中有负整数时，可将其中的负整数转变为正整数来求其最大公因数。</li>
+</ul>
+</li>
+<li>
+<p><strong>裴蜀等式</strong>。若整数 $a,b$ 不全为零，则存在整数 $x,y$ 使 $ax+by=\gcd(a,b)$。特别地，$a,b$ 互素当且仅当它们的某个整数线性组合等于 1。</p>
+</li>
+</ol>
+<h2 id="互素与最小公倍数">互素与最小公倍数</h2>
+<ol>
+<li>
+<p>$\exists a,b,c \in Z^+$</p>
+<ul>
+<li>$c|ab,\gcd(a,c)=1\implies c|b$</li>
+<li>$a|c,b|c,\gcd(a,b)=1 \implies ab|c$</li>
+<li>$\gcd(a,c)=1,\gcd(b,c)=1 \implies \gcd(ab,c)=1$</li>
+</ul>
+</li>
+<li>
+<p>$\exists a,b \in Z^+$</p>
+<ul>
+<li>若 $a,b$ 互素 $\implies \operatorname{lcm}[a,b]=ab$</li>
+<li>$\operatorname{lcm}[a,b]=\frac {ab}{\gcd(a,b)}$</li>
+</ul>
+</li>
+</ol>
+<h2 id="素数与唯一分解">素数与唯一分解</h2>
+<ol>
+<li>
+<p>$\exists p \in P,\exists a,b \in Z$</p>
+<ul>
+<li>$p \nmid a \implies $ $p$ 与 $a$ 互素</li>
+<li>$p|a_1a_2\cdots a_k \implies \exists i,\ p\mid a_i$</li>
+</ul>
+</li>
+<li>
+<p><strong>算术基本定理</strong>。任意大于 1 的整数都能表示为 $n=p_1^{\alpha_1}\cdots p_k^{\alpha_k}$。约定素因子严格递增且各指数为正后，分解唯一。</p>
+</li>
+<li>
+<p>素数有无穷多个</p>
+</li>
+<li>
+<p>埃拉托色尼筛法</p>
+<ul>
+<li>设 $n$ 是一个正合数，$p$ 是 $n$ 的大于 1 的最小正因数，则 $p$ 是素数且 $p\leq \sqrt{n}$</li>
+<li>设 $n$ 是大于 1 的整数。如果对于所有的素数 $p\leq \sqrt{n}$，都有 $p\nmid n$，则 $n$ 是素数</li>
+</ul>
+</li>
+<li>
+<p><strong>梅森素数</strong>。对整数 $a&gt;1,n&gt;1$，若 $a^n-1$ 是素数，则 $a=2$ 且 $n$ 为素数。</p>
+</li>
+</ol>
+<h2 id="进位表示">进位表示</h2>
+<ol>
+<li>
+<p>给定整数 $b\ge2$，任意正整数 $a$ 都有唯一的 $b$ 进制表示。</p>
+<p>$$
+a=\sum_{i=0}^{n}a_i b^i=(a_na_{n-1}\cdots a_1a_0)_b
+$$</p>
+<p>其中 $0\le a_i&lt;b$ 且最高位 $a_n\ne0$。</p>
+</li>
+</ol>
+</div>
+  </article>
+  <a class="back" href="/posts/">← 更多笔记</a>
+</main>
+<footer class="wrap"><span>© u4E0A</span><a href="/index.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>有限域 on u4E0A</title>
+    <link>https://u4e0a.github.io/tags/finite-fields/</link>
+    <description>Recent content in 有限域 on u4E0A</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 03 Nov 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://u4e0a.github.io/tags/finite-fields/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>信息安全数学基础 第六章 有限域</title>
+      <link>https://u4e0a.github.io/math/finite-fields/</link>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0000</pubDate>
+      
+      <guid>https://u4e0a.github.io/math/finite-fields/</guid>
+      <description>非零元素与本原元 当 $p$ 是素数时，模 $p$ 剩余类集合构成 $p$ 阶有限域 $\mathrm{GF}(p)={\overline0,\overline1,\overline2,\cdots,\overline{p-1}}$ $q$ 阶有限域 $\mathrm{GF}(q)$ 的所有非零元构成 $q-1$ 阶乘法交换群 $G=\mathrm{GF}(q)\setminus{0}$ $o(a)=n$ 是使 $a^n=1$ 的最小正整数 $n$ 阶循环群 $\langle a \rangle={a^0,a^1,a^2,\dots,a^{n-1}}$ $\forall a \in G, a^{q-1}=1$ $\forall a \in F,a^q=a,a^q-a=0$ $\mathrm{GF}(q)={x|x^q-x=0}$</description>
+    </item>
+    
+  </channel>
+</rss>
